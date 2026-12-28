@@ -352,8 +352,7 @@ function secExplorar() {
   const tabs = [['suscripciones', 'Beneficios', datos.suscripciones.length],
     ['certificaciones', 'Certificaciones', datos.certificaciones.length],
     ['pasantias', 'Pasantías', datos.pasantias.length]];
-  const base = tabExplorar === 'suscripciones' ? datos.suscripciones
-    : tabExplorar === 'certificaciones' ? datos.certificaciones : datos.pasantias;
+  const base = todosItems().filter((i) => i._seccion === tabExplorar);
   const filtrados = aplicarFiltros(base);
   const conteo = (cat) => cat === 'Todas' ? base.length
     : base.filter((i) => categoriasDe(i).includes(cat)).length;
@@ -433,7 +432,7 @@ function secAprender() {
   if (tabAprender === 'certificaciones') {
     cuerpo = `<div class="toolbar">${selectOrden()}<span class="spacer"></span>${toolbarVista()}</div>
       <p class="results-count"><b>${datos.certificaciones.length}</b> certificaciones gratuitas verificadas</p>
-      ${gridHtml(ordenar(datos.certificaciones))}`;
+      ${gridHtml(ordenar(todosItems().filter((i) => i._seccion === 'certificaciones')))}`;
   } else if (tabAprender === 'mooc') cuerpo = bloqueMooc();
   else if (tabAprender === 'rutas') cuerpo = proximamente('Rutas de aprendizaje',
     'Itinerarios guiados por área (desarrollo, datos, nube) usando las certificaciones y MOOC ya verificados.');
@@ -468,7 +467,7 @@ function bloqueMooc() {
 }
 
 function secCarrera() {
-  const items = ordenar(datos.pasantias);
+  const items = ordenar(todosItems().filter((i) => i._seccion === 'pasantias'));
   const enSeguimiento = items.filter((i) => seguimiento[i._key]).length;
   let cuerpo;
   if (vistaCarrera === 'kanban') {

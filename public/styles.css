@@ -230,3 +230,7 @@ h2 .ic{color:var(--accent2)}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
   .card:hover{transform:none}
 }
+
+/* El backdrop del buscador nunca debe tapar la ficha de detalle */
+.palette-backdrop[hidden]{display:none!important}
+@media (max-width:380px){.topbar kbd,.search-trigger kbd{display:none}}

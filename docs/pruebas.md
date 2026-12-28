@@ -210,3 +210,5 @@ Pendiente honesto: prueba visual en navegador real del flujo
 Ctrl+K → «GitHub» → clic/Enter en «GitHub Foundations/Copilot voucher» →
 solo detalle visible → Escape cierra detalle y devuelve el foco; y
 actualización PWA en dispositivo con la versión anterior instalada.
+
+- 2026-12-28 (segunda corrección): `.palette-backdrop[hidden]{display:none!important}` explícito; kbd Ctrl K oculto ≤380px para que se lea «Buscar»; caché PWA `corevia-v2-shell-3`. Fechas verificadas en Node: Evoland 2 «Abre 2026-12-30» → sin vencimiento (apertura, no cierre); Movistar «del 2026-11-13 al 2027-01-15» → cierre 2027-01-15. Pendiente: prueba visual en navegador real a 320px y escritorio.

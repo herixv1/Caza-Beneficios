@@ -94,8 +94,14 @@ let vistaCarrera = 'lista';
    texto libre sin fecha no inventa vencimiento. Días de calendario en
    America/Tijuana (Mexicali), no horas transcurridas. */
 const fechaEnPlazo = (plazo) => {
-  const m = String(plazo || '').match(/(\d{4})-(\d{2})-(\d{2})/);
-  if (!m) return null;
+  const texto = String(plazo || '');
+  const fechas = [...texto.matchAll(/(\d{4})-(\d{2})-(\d{2})/g)]
+    .filter((m) => !/(abre|apertura|desde|inicia|inicio|comienza)\s*$/i
+      .test(texto.slice(Math.max(0, m.index - 14), m.index).trimEnd() + ' ')
+      && !/(abre|apertura|desde|inicia|inicio|comienza)[^0-9]{0,12}$/i
+        .test(texto.slice(Math.max(0, m.index - 20), m.index)));
+  if (!fechas.length) return null;
+  const m = fechas[fechas.length - 1]; /* en rangos, el cierre es la última */
   const f = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
   return isNaN(f) ? null : f;
 };

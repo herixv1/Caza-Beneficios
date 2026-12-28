@@ -1,0 +1,4011 @@
+{
+ "actualizado": "2026-12-27T23:21:21-08:00",
+ "pais": "México",
+ "suscripciones": [
+  {
+   "nombre": "Microsoft Azure for Students",
+   "proveedor": "Microsoft Azure",
+   "categoria": "Nube",
+   "beneficio": "$100 USD en créditos por 12 meses, sin tarjeta",
+   "valor_usd": 100,
+   "plazo": "12 meses",
+   "url": "https://azure.microsoft.com/offers/ms-azr-0170p/",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; requiere correo institucional y ser estudiante; México no confirmado explícitamente",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "microsoft-azure-for-students",
+   "usos": [
+    "Alojar una web, API o bot de Discord/Telegram encendido 24/7 en una máquina virtual pequeña",
+    "Bases de datos en la nube para proyectos y tareas de la escuela",
+    "Practicar nube de verdad (despliegues, redes, contenedores), que es lo que piden en trabajos de ingeniería",
+    "Probar servicios de IA de Microsoft (visión, voz, traducción) pagados con el crédito"
+   ],
+   "limite": "GPU para correr modelos grandes: las máquinas con GPU son caras y los $100 se irían en horas; para Ollama tu laptop con 8 GB de VRAM rinde más."
+  },
+  {
+   "nombre": "Neon Free",
+   "proveedor": "Neon",
+   "categoria": "Base de datos",
+   "beneficio": "Postgres gratis permanente sin tarjeta: 100 proyectos, 1 GB por proyecto",
+   "valor_usd": "no verificado",
+   "plazo": "permanente",
+   "url": "https://neon.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; México no confirmado explícitamente",
+   "nivel": "S",
+   "estado": "permanente",
+   "slug": "neon-free",
+   "usos": [
+    "Base de datos Postgres para tu app o web sin montar servidor propio",
+    "Crear ramas de la base de datos para probar cambios sin romper la principal",
+    "Guardar los datos de un bot o proyecto escolar de forma permanente"
+   ],
+   "limite": "1 GB por proyecto: no es para guardar archivos grandes ni para una app con mucho tráfico."
+  },
+  {
+   "nombre": "GitHub Student Developer Pack",
+   "proveedor": "GitHub",
+   "categoria": "Estudiante",
+   "beneficio": "GitHub Pro + Copilot Student gratis mientras seas estudiante, ofertas de socios",
+   "valor_usd": "no verificado",
+   "plazo": "mientras seas estudiante",
+   "url": "https://education.github.com/pack",
+   "verificado": "2026-12-27",
+   "alertas": "Verificación de estudiante; México no confirmado explícitamente",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "github-student-developer-pack",
+   "usos": [
+    "GitHub Pro y Copilot gratis para programar tareas y proyectos con ayuda de IA en el editor",
+    "Ofertas de socios del pack: dominios, nube y herramientas gratis o con crédito",
+    "Armar tu portafolio con repos privados ilimitados mientras estudias"
+   ],
+   "limite": "Se acaba cuando dejas de ser estudiante, y cada oferta de socio vence por su cuenta: hay que vigilar fechas."
+  },
+  {
+   "nombre": "JetBrains Student Pack",
+   "proveedor": "JetBrains",
+   "categoria": "Estudiante",
+   "beneficio": "Todos los IDE JetBrains gratis para estudiantes",
+   "valor_usd": "no verificado",
+   "plazo": "no verificado",
+   "url": "https://www.jetbrains.com/lp/cpp-leaflet/students/",
+   "verificado": "2026-12-27",
+   "alertas": "Correo universitario, ISIC o GitHub Student Pack",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "jetbrains-student-pack",
+   "usos": [
+    "Usar los IDE completos (IntelliJ, PyCharm, CLion, WebStorm) en tus materias de programación",
+    "Depurar, refactorizar y navegar proyectos grandes mucho mejor que en un editor básico"
+   ],
+   "limite": "Solo uso personal y educativo: no sirve para trabajo comercial o freelance pagado."
+  },
+  {
+   "nombre": "Autodesk Education Plan",
+   "proveedor": "Autodesk",
+   "categoria": "Estudiante",
+   "beneficio": "Software Autodesk gratis 1 año renovable (incl. AutoCAD)",
+   "valor_usd": "no verificado",
+   "plazo": "1 año renovable",
+   "url": "https://www.autodesk.com/education/home.html",
+   "verificado": "2026-12-27",
+   "alertas": "Verificación educativa; uso no comercial",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "autodesk-education-plan",
+   "usos": [
+    "Hacer planos y dibujo técnico en AutoCAD para tareas y proyectos",
+    "Modelar piezas en 3D con Fusion o Inventor y practicar CAD profesional",
+    "Prepararte con el mismo software que usan las empresas de ingeniería"
+   ],
+   "limite": "Uso no comercial; los archivos educativos pueden llevar marca de agua al imprimir."
+  },
+  {
+   "nombre": "Gemini API Free Tier / AI Studio",
+   "proveedor": "Google",
+   "categoria": "API IA",
+   "beneficio": "Tokens gratis en modelos seleccionados, AI Studio",
+   "valor_usd": "no verificado",
+   "plazo": "tier vigente sin fecha de fin",
+   "url": "https://aistudio.google.com/docs/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "México confirmado en lista oficial; tarjeta no verificado; el contenido puede usarse para mejorar productos Google",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "gemini-api-free-tier-ai-studio",
+   "usos": [
+    "Meter un chatbot o asistente de IA en tu propia app sin pagar tokens",
+    "Resumir documentos, extraer datos de textos o clasificar información automáticamente",
+    "Prototipar ideas de IA rápido desde AI Studio antes de programar nada"
+   ],
+   "limite": "Límites por minuto y por día, y Google puede usar el contenido para mejorar sus productos: no metas datos sensibles."
+  },
+  {
+   "nombre": "NVIDIA NIM APIs free tier",
+   "proveedor": "NVIDIA",
+   "categoria": "API IA",
+   "beneficio": "Modelos de build.nvidia.com gratis, hasta 40 req/min",
+   "valor_usd": "no verificado",
+   "plazo": "tier vigente",
+   "url": "https://build.nvidia.com",
+   "verificado": "2026-12-27",
+   "alertas": "Cuenta verificada; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "nvidia-nim-apis-free-tier",
+   "usos": [
+    "Probar modelos grandes de IA por API sin necesitar una GPU propia",
+    "Comparar modelos (Llama y otros) para elegir cuál usar en un proyecto",
+    "Montar un prototipo de chat o asistente con modelos que tu laptop no puede correr"
+   ],
+   "limite": "Hasta 40 peticiones por minuto: es para desarrollar y probar, no para una app con muchos usuarios."
+  },
+  {
+   "nombre": "OpenRouter modelos :free",
+   "proveedor": "OpenRouter",
+   "categoria": "API IA",
+   "beneficio": "Modelos :free a $0, 20 req/min y 50/día (1,000/día tras comprar $10)",
+   "valor_usd": "no verificado",
+   "plazo": "catálogo cambiante",
+   "url": "https://openrouter.ai/collections/free-models",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta para modelos free; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "openrouter-modelos-free",
+   "usos": [
+    "Probar varios modelos de IA gratis con una sola llave de API",
+    "Tener un respaldo gratuito cuando se te acaba el límite de otro servicio",
+    "Comparar respuestas de distintos modelos para la misma tarea"
+   ],
+   "limite": "50 peticiones al día en el tier gratis y los modelos :free rotan o desaparecen sin aviso."
+  },
+  {
+   "nombre": "Oracle Cloud Always Free",
+   "proveedor": "Oracle",
+   "categoria": "Nube",
+   "beneficio": "$300 USD crédito 30 días + Always Free permanente (VM AMD/Arm, 200 GB)",
+   "valor_usd": 300,
+   "plazo": "Always Free permanente; crédito 30 días",
+   "url": "https://www.oracle.com/cloud/free/",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere tarjeta e identidad; crédito solo países selectos, México no confirmado; instancias idle pueden reclamarse",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "oracle-cloud-always-free",
+   "usos": [
+    "Un servidor virtual gratis permanente para tu web, bot o servidor ligero 24/7",
+    "200 GB de almacenamiento para respaldos o archivos de proyectos",
+    "Practicar Linux y administración de servidores sin pagar mensualidad"
+   ],
+   "limite": "Pide tarjeta e identidad y México no está confirmado; el registro suele rechazar cuentas y pueden reclamar instancias sin uso."
+  },
+  {
+   "nombre": "Google Cloud Free Trial",
+   "proveedor": "Google Cloud",
+   "categoria": "Nube",
+   "beneficio": "$300 USD crédito por 90 días + Free Tier",
+   "valor_usd": 300,
+   "plazo": "90 días",
+   "url": "https://cloud.google.com/signup-faqs",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere tarjeta; solo nuevos; sin renovación automática; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "google-cloud-free-trial",
+   "usos": [
+    "Probar máquinas virtuales, bases de datos y APIs de IA de Google con $300 por 90 días",
+    "Desplegar un proyecto final completo en la nube como práctica real",
+    "Aprender la nube que más piden en ofertas de trabajo, sin pagar mientras dura el crédito"
+   ],
+   "limite": "Pide tarjeta: al acabarse los 90 días o el crédito hay que cerrar todo o empieza a cobrar; no dejes recursos encendidos olvidados."
+  },
+  {
+   "nombre": "AWS Free Tier",
+   "proveedor": "AWS",
+   "categoria": "Nube",
+   "beneficio": "Hasta $200 USD en créditos, plan Free 6 meses",
+   "valor_usd": 200,
+   "plazo": "6 meses",
+   "url": "https://aws.amazon.com/free/",
+   "verificado": "2026-12-27",
+   "alertas": "Solo nuevos; se cierra solo sin cargos; tarjeta no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "aws-free-tier",
+   "usos": [
+    "Practicar EC2, S3 y Lambda, los servicios base de la nube más usada",
+    "Alojar una API o web pequeña durante los 6 meses del plan Free",
+    "Prepararte para certificaciones de AWS con práctica real y créditos"
+   ],
+   "limite": "Dura 6 meses y lo que se salga del free tier cobra; tarjeta no verificada en la fuente."
+  },
+  {
+   "nombre": "Cloudflare Workers & Pages Free",
+   "proveedor": "Cloudflare",
+   "categoria": "Hosting",
+   "beneficio": "100k requests/día, KV, hosting estático, $0/mes",
+   "valor_usd": "no verificado",
+   "plazo": "permanente",
+   "url": "https://www.cloudflare.com/plans/developer-platform-pricing/",
+   "verificado": "2026-12-27",
+   "alertas": "México no confirmado",
+   "nivel": "A",
+   "estado": "permanente",
+   "slug": "cloudflare-workers-pages-free",
+   "usos": [
+    "Publicar tu web o portafolio gratis con HTTPS y CDN mundial",
+    "Crear una API ligera con hasta 100k peticiones al día sin servidor",
+    "Guardar datos simples con KV para un bot o una app pequeña"
+   ],
+   "limite": "No es un servidor tradicional: no corren procesos largos ni programas pesados, hay límites de CPU por petición."
+  },
+  {
+   "nombre": "Dominios gratis GitHub Student Pack",
+   "proveedor": "Name.com/Namecheap/.TECH",
+   "categoria": "Dominios",
+   "beneficio": "Dominio gratis (.me 1 año + SSL, .TECH 1 año, extensiones Name.com)",
+   "valor_usd": "no verificado",
+   "plazo": "1 año",
+   "url": "https://education.github.com/pack",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere Student Pack verificado; renovación no verificada, vigilar antes del año",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "dominios-gratis-github-student-pack",
+   "usos": [
+    "Tener tu propio dominio (.me, .TECH u otros) para tu portafolio o proyecto",
+    "Usarlo con tu web de Cloudflare/Vercel y verte profesional en el CV",
+    "Crear correos con tu dominio para proyectos escolares"
+   ],
+   "limite": "Solo el primer año es gratis: renovar cuesta, así que apunta la fecha o pierdes el dominio."
+  },
+  {
+   "nombre": "Onshape Student Plan",
+   "proveedor": "Onshape (PTC)",
+   "categoria": "Estudiante",
+   "beneficio": "CAD en nube gratis, comparable a plan de $1,500/año",
+   "valor_usd": 1500,
+   "plazo": "mientras seas estudiante",
+   "url": "https://www.onshape.com/en/education/plans",
+   "verificado": "2026-12-27",
+   "alertas": "Sin correo .edu obligatorio",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "onshape-student-plan",
+   "usos": [
+    "Diseñar piezas y ensambles en 3D desde el navegador, sin instalar nada pesado",
+    "Trabajar en equipo en el mismo modelo CAD para proyectos de la escuela",
+    "Diseñar piezas para impresión 3D o prototipos"
+   ],
+   "limite": "Necesita internet siempre y conviene revisar la privacidad de tus documentos de estudiante antes de subir algo importante."
+  },
+  {
+   "nombre": "Unity Student plan",
+   "proveedor": "Unity",
+   "categoria": "Estudiante",
+   "beneficio": "Motor Unity gratis + assets premium",
+   "valor_usd": "no verificado",
+   "plazo": "no verificado",
+   "url": "https://unity.com/solutions/education",
+   "verificado": "2026-12-27",
+   "alertas": "Verificación no detallada en página",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "unity-student-plan",
+   "usos": [
+    "Crear videojuegos 2D y 3D con el motor completo y assets premium para aprender",
+    "Hacer un portafolio de juegos para mostrar en la escuela o buscar trabajo",
+    "Prototipar ideas de juego rápido con recursos ya hechos"
+   ],
+   "limite": "Publicar comercialmente tiene condiciones del plan, y escenas pesadas piden una PC más fuerte que una básica."
+  },
+  {
+   "nombre": "Notion Education Plan",
+   "proveedor": "Notion",
+   "categoria": "Estudiante",
+   "beneficio": "Plan Education gratis individual, 10 GB, historial 30 días",
+   "valor_usd": "no verificado",
+   "plazo": "reverificar cada año",
+   "url": "https://www.notion.com/help/notion-for-education",
+   "verificado": "2026-12-27",
+   "alertas": "Correo institucional, institución en WHED",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "notion-education-plan",
+   "usos": [
+    "Organizar apuntes, tareas y fechas de todas tus materias en un solo lugar",
+    "Armar una wiki personal de estudio con 10 GB de archivos",
+    "Planear proyectos en equipo con tableros y documentos compartidos"
+   ],
+   "limite": "Hay que reverificar cada año y el historial de versiones es de 30 días."
+  },
+  {
+   "nombre": "Figma for Education",
+   "proveedor": "Figma",
+   "categoria": "Estudiante",
+   "beneficio": "Plan Professional gratis 1 año + créditos IA",
+   "valor_usd": "no verificado",
+   "plazo": "1 año, reaplicar",
+   "url": "https://help.figma.com/hc/articles/360041061214",
+   "verificado": "2026-12-27",
+   "alertas": "SheerID; regiones selectas, México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "figma-for-education",
+   "usos": [
+    "Diseñar las pantallas de una app o web para tareas y proyectos",
+    "Hacer prototipos clicables para presentar tu idea antes de programarla",
+    "Colaborar en equipo en el mismo diseño en tiempo real"
+   ],
+   "limite": "Dura 1 año y hay que reaplicar; pide verificación SheerID y México no está confirmado."
+  },
+  {
+   "nombre": "Cloudflare Workers AI",
+   "proveedor": "Cloudflare",
+   "categoria": "API IA",
+   "beneficio": "10,000 Neurons/día gratis",
+   "valor_usd": "no verificado",
+   "plazo": "permanente",
+   "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+   "verificado": "2026-12-27",
+   "alertas": "México no confirmado",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "cloudflare-workers-ai",
+   "usos": [
+    "Correr modelos pequeños de IA (texto e imagen) dentro de un Worker, cerca del usuario",
+    "Clasificar texto, resumir o generar respuestas cortas en tu app sin pagar API externa",
+    "Prototipar funciones de IA con 10,000 Neurons gratis al día"
+   ],
+   "limite": "El cupo diario alcanza para prototipos, no para un chat con muchos usuarios ni modelos grandes."
+  },
+  {
+   "nombre": "Groq Free tier",
+   "proveedor": "Groq",
+   "categoria": "API IA",
+   "beneficio": "Tier Free con límites por modelo (ej. gpt-oss-120b 100 req/día)",
+   "valor_usd": "no verificado",
+   "plazo": "tier vigente",
+   "url": "https://console.groq.com/docs/rate-limits",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta en Free; México no confirmado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "groq-free-tier",
+   "usos": [
+    "Chatbot o asistente con respuestas casi instantáneas de modelos abiertos",
+    "Resumir, traducir o generar texto rápido dentro de tu app o bot",
+    "Probar modelos como gpt-oss sin gastar tu propia GPU"
+   ],
+   "limite": "Límites diarios por modelo (ej. 100 peticiones/día): se acaba rápido si tu app tiene usuarios reales."
+  },
+  {
+   "nombre": "Cohere Trial API key",
+   "proveedor": "Cohere",
+   "categoria": "API IA",
+   "beneficio": "1,000 API calls/mes gratis",
+   "valor_usd": "no verificado",
+   "plazo": "trial vigente",
+   "url": "https://docs.cohere.com/docs/rate-limits",
+   "verificado": "2026-12-27",
+   "alertas": "México no confirmado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "cohere-trial-api-key",
+   "usos": [
+    "Búsqueda semántica sobre tus apuntes o documentos con embeddings",
+    "Prototipar un chat que responde con base en tus propios textos",
+    "Probar reranking para mejorar resultados de búsqueda en un proyecto"
+   ],
+   "limite": "1,000 llamadas al mes es muy poco: sirve para probar, no para dejarlo funcionando."
+  },
+  {
+   "nombre": "Vercel Hobby",
+   "proveedor": "Vercel",
+   "categoria": "Hosting",
+   "beneficio": "Hosting gratis: 100 GB transferencia/mes, 1M invocaciones",
+   "valor_usd": "no verificado",
+   "plazo": "permanente",
+   "url": "https://vercel.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin renovación automática",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "vercel-hobby",
+   "usos": [
+    "Publicar tu web o app (Next.js, React) con despliegue automático desde GitHub",
+    "Compartir enlaces de vista previa de cada cambio para tareas en equipo",
+    "Alojar tu portafolio gratis con HTTPS"
+   ],
+   "limite": "Plan personal/no comercial y las funciones serverless tienen límites de tiempo y uso."
+  },
+  {
+   "nombre": "Render Free",
+   "proveedor": "Render",
+   "categoria": "Hosting",
+   "beneficio": "Web services y Postgres gratis, 750 h/mes",
+   "valor_usd": "no verificado",
+   "plazo": "Postgres Free expira 30 días",
+   "url": "https://render.com/docs/free",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; se duerme tras 15 min sin tráfico",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "render-free",
+   "usos": [
+    "Subir un backend en Node o Python gratis para probar tu API o bot",
+    "Probar un proyecto completo con web service y Postgres sin pagar",
+    "Compartir una demo funcional de tu tarea con un enlace"
+   ],
+   "limite": "Se duerme tras 15 min sin tráfico (la primera visita tarda ~1 min) y el Postgres gratis expira a los 30 días."
+  },
+  {
+   "nombre": "Supabase Free",
+   "proveedor": "Supabase",
+   "categoria": "Base de datos",
+   "beneficio": "2 proyectos, 500 MB BD, 50k usuarios/mes, $0",
+   "valor_usd": "no verificado",
+   "plazo": "permanente",
+   "url": "https://supabase.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Se pausa tras 1 semana inactivo",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "supabase-free",
+   "usos": [
+    "Backend completo para tu app: base de datos, login de usuarios y archivos",
+    "Guardar datos y sincronizar en tiempo real sin montar servidor",
+    "Prototipar una app con cuentas de usuario de verdad, gratis"
+   ],
+   "limite": "El proyecto se pausa tras 1 semana sin uso y la base de datos es de 500 MB."
+  },
+  {
+   "nombre": "MongoDB Atlas Free M0",
+   "proveedor": "MongoDB",
+   "categoria": "Base de datos",
+   "beneficio": "Clúster gratis 512 MB",
+   "valor_usd": "no verificado",
+   "plazo": "permanente",
+   "url": "https://www.mongodb.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin backups en Free",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "mongodb-atlas-free-m0",
+   "usos": [
+    "Base de datos de documentos para tu app o bot, sin instalar nada",
+    "Practicar NoSQL y guardar datos en formato JSON tal cual",
+    "Respaldar datos de un proyecto escolar en la nube"
+   ],
+   "limite": "512 MB y sin respaldos en el plan gratis: si se borra algo, no hay vuelta atrás."
+  },
+  {
+   "nombre": "Cerebras Free Trial $5",
+   "proveedor": "Cerebras",
+   "categoria": "API IA",
+   "beneficio": "$5 USD créditos cuentas nuevas",
+   "valor_usd": 5,
+   "plazo": "30 días",
+   "url": "https://inference-docs.cerebras.ai/support/rate-limits",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere método de pago verificado; sin renovación automática",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "cerebras-free-trial-5",
+   "usos": [
+    "Probar inferencia ultrarrápida de modelos abiertos para chat o código",
+    "Comparar velocidad y calidad contra Groq u otros tiers gratis",
+    "Prototipar un asistente que responde casi al instante"
+   ],
+   "limite": "Son $5 por 30 días y pide método de pago verificado: con uso intenso se acaba en días."
+  },
+  {
+   "nombre": "Deepgram — crédito inicial",
+   "proveedor": "Deepgram",
+   "categoria": "API de voz",
+   "beneficio": "$200 USD de crédito gratis al empezar, ~43,000 minutos de transcripción Nova-3, sin mínimos ni tarjeta",
+   "valor_usd": 200,
+   "plazo": "Sin expiración según página oficial",
+   "url": "https://deepgram.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta, sin renovación automática; solo usuarios nuevos; México no confirmado en página oficial",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "deepgram-credito-inicial",
+   "usos": [
+    "Transcribir clases y audios de laboratorio",
+    "Prototipar asistente de voz",
+    "Narraciones TTS para videos",
+    "Subtitular exposiciones"
+   ]
+  },
+  {
+   "nombre": "Modal Starter — $30/mes cómputo",
+   "proveedor": "Modal",
+   "categoria": "GPU/cómputo",
+   "beneficio": "$30 USD/mes de cómputo incluido (GPU/CPU por segundo), 1 TiB/mes egress; no cubre Model APIs",
+   "valor_usd": 30,
+   "plazo": "Mensual recurrente",
+   "url": "https://modal.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere tarjeta para GPU; riesgo de cobro si excedes el crédito; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "modal-starter",
+   "usos": [
+    "API propia de inferencia GPU",
+    "Batch embeddings/transcripción",
+    "Fine-tuning corto en GPU grande",
+    "Sandboxes para agentes"
+   ]
+  },
+  {
+   "nombre": "AssemblyAI — créditos cuentas nuevas",
+   "proveedor": "AssemblyAI",
+   "categoria": "API de voz",
+   "beneficio": "$50 USD en créditos gratis para STT y TTS en streaming; no cubre LLM Gateway",
+   "valor_usd": 50,
+   "plazo": "Los créditos no expiran según documentación oficial",
+   "url": "https://www.assemblyai.com/docs/billing-and-pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta, sin renovación; solo usuarios nuevos; México no confirmado",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "assemblyai-creditos",
+   "usos": [
+    "Transcribir clases completas y resumirlas",
+    "Captions en vivo para demos",
+    "Analizar audios de proyectos",
+    "TTS en streaming para bot de voz"
+   ]
+  },
+  {
+   "nombre": "Google Colab gratuito GPU/TPU",
+   "proveedor": "Google",
+   "categoria": "GPU/cómputo",
+   "beneficio": "Acceso gratuito a GPUs y TPUs, restringido y no garantizado, notebooks máx. 12 horas",
+   "valor_usd": 0,
+   "plazo": "Recurrente; límites variables",
+   "url": "https://research.google.com/colaboratory/faq.html",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; México no confirmado; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "google-colab-gratis",
+   "usos": [
+    "Prácticas PyTorch/TensorFlow",
+    "Probar modelos Hugging Face",
+    "Procesar datos de sensores",
+    "Compartir notebooks de clase"
+   ]
+  },
+  {
+   "nombre": "Kaggle Notebooks — GPU gratis",
+   "proveedor": "Kaggle (Google)",
+   "categoria": "GPU/cómputo",
+   "beneficio": "GPU gratis T4 x2 (2× Tesla T4, 29 GB RAM), sesiones hasta 12 horas, 20 GB disco; disponibilidad limitada",
+   "valor_usd": 0,
+   "plazo": "Recurrente; cuota semanal exacta no publicada",
+   "url": "https://www.kaggle.com/docs/notebooks",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; México no confirmado; valor no verificado",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "kaggle-gpu-gratis",
+   "usos": [
+    "Entrenar modelos de visión",
+    "Probar LLMs que no caben en tu GPU",
+    "Fine-tuning ligero con LoRA",
+    "Experimentos ML sin gastar la laptop"
+   ]
+  },
+  {
+   "nombre": "Turso Free",
+   "proveedor": "Turso",
+   "categoria": "Base de datos",
+   "beneficio": "$0/mes sin tarjeta: 100 bases de datos, 5 GB storage, 500M filas leídas/mes",
+   "valor_usd": 0,
+   "plazo": "Mensual recurrente",
+   "url": "https://turso.tech/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta, sin renovación; valor no verificado",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "turso-free",
+   "usos": [
+    "SQLite en nube para apps",
+    "Una DB por proyecto",
+    "Sync local-nube offline-first"
+   ]
+  },
+  {
+   "nombre": "Exa Education Grants estudiantes",
+   "proveedor": "Exa",
+   "categoria": "API búsqueda IA",
+   "beneficio": "$100 USD en créditos para estudiantes; hasta $1,000 educadores",
+   "valor_usd": 100,
+   "plazo": "No verificado en página oficial",
+   "url": "https://exa.ai/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Verificación de estudiante; tarjeta no verificado; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "exa-education",
+   "usos": [
+    "Proyecto escolar con búsqueda semántica",
+    "Agente de investigación",
+    "Comparar fuentes técnicas con citas"
+   ]
+  },
+  {
+   "nombre": "Firebase Spark",
+   "proveedor": "Google Firebase",
+   "categoria": "Backend/hosting",
+   "beneficio": "Plan Spark sin costo ni datos de pago: Auth, FCM, Firestore (50k lecturas/día), Hosting",
+   "valor_usd": 0,
+   "plazo": "Recurrente, cuotas diarias/mensuales",
+   "url": "https://firebase.google.com/docs/projects/billing/firebase-pricing-plans",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "firebase-spark",
+   "usos": [
+    "Auth + Firestore para app de tareas",
+    "Push FCM en proyecto móvil",
+    "Hosting de SPA con login social"
+   ]
+  },
+  {
+   "nombre": "Exa Starter — créditos búsqueda",
+   "proveedor": "Exa",
+   "categoria": "API búsqueda IA",
+   "beneficio": "$10 USD/mes en créditos (~2,500 búsquedas Lite) más bono $10, sin método de pago",
+   "valor_usd": 10,
+   "plazo": "Mensual recurrente",
+   "url": "https://exa.ai/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "exa-starter",
+   "usos": [
+    "Búsqueda web con fuentes para chatbot de estudio",
+    "Buscar documentación y repos",
+    "Research automatizado para tareas"
+   ]
+  },
+  {
+   "nombre": "Railway Free",
+   "proveedor": "Railway",
+   "categoria": "Hosting/nube",
+   "beneficio": "Plan Free $0/mes con $5 de uso mensual sin tarjeta; apps pequeñas que duermen en idle",
+   "valor_usd": 5,
+   "plazo": "Mensual recurrente",
+   "url": "https://docs.railway.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta, sin renovación",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "railway-free",
+   "usos": [
+    "API de práctica Node/Python",
+    "Bot Discord/Telegram bajo uso",
+    "Demo con BD para clase"
+   ]
+  },
+  {
+   "nombre": "Office 365 A1 / Microsoft 365 Educación",
+   "proveedor": "Microsoft",
+   "categoria": "Estudiante",
+   "beneficio": "Office 365 A1 gratuito con correo escolar elegible: Word, Excel, PowerPoint web",
+   "valor_usd": 0,
+   "plazo": "Mientras dure matrícula/elegibilidad",
+   "url": "https://www.microsoft.com/es-mx/education/products/office",
+   "verificado": "2026-12-27",
+   "alertas": "Página México; depende de institución elegible; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "office-365-a1",
+   "usos": [
+    "Reportes y presentaciones sin pagar Office",
+    "Excel web para laboratorio",
+    "Colaboración OneNote/Teams si la institución lo habilita"
+   ]
+  },
+  {
+   "nombre": "Appwrite Cloud Free",
+   "proveedor": "Appwrite",
+   "categoria": "Backend/hosting",
+   "beneficio": "Free $0: auth, databases, storage, functions, 75K usuarios/mes, 750K ejecuciones/mes",
+   "valor_usd": 0,
+   "plazo": "Mensual recurrente",
+   "url": "https://appwrite.io/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "appwrite-cloud-free",
+   "usos": [
+    "Backend completo para hackathon",
+    "Auth + storage para entregas",
+    "Funciones serverless webhooks"
+   ]
+  },
+  {
+   "nombre": "GitHub Pages",
+   "proveedor": "GitHub",
+   "categoria": "Hosting",
+   "beneficio": "Hosting estático gratis en repos públicos: sitio hasta 1 GB, bandwidth soft 100 GB/mes",
+   "valor_usd": 0,
+   "plazo": "Recurrente",
+   "url": "https://pages.github.com",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "github-pages",
+   "usos": [
+    "Portafolio y CV online",
+    "Documentación de proyectos",
+    "Demos de simuladores"
+   ]
+  },
+  {
+   "nombre": "1Password estudiantes GitHub",
+   "proveedor": "1Password",
+   "categoria": "Estudiante",
+   "beneficio": "Dos años gratis de 1Password para estudiantes verificados por GitHub",
+   "valor_usd": 0,
+   "plazo": "2 años",
+   "url": "https://1password.com/developers/students",
+   "verificado": "2026-12-27",
+   "alertas": "Tarjeta y renovación no verificados: vigilar al terminar los 2 años; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "1password-estudiantes",
+   "usos": [
+    "Contraseñas fuertes en PC, laptop y celular",
+    "Compartir credenciales de equipo",
+    "Gestionar claves API"
+   ]
+  },
+  {
+   "nombre": "Tavily Researcher gratuito",
+   "proveedor": "Tavily",
+   "categoria": "API búsqueda IA",
+   "beneficio": "1,000 créditos API/mes sin tarjeta, se reinician el día 1",
+   "valor_usd": 0,
+   "plazo": "Mensual recurrente",
+   "url": "https://www.tavily.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; México no confirmado; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "tavily-researcher",
+   "usos": [
+    "RAG con web actualizada",
+    "Extraer texto de datasheets",
+    "Agente que busca con fuentes"
+   ]
+  },
+  {
+   "nombre": "Cloudflare R2 Free Tier",
+   "proveedor": "Cloudflare",
+   "categoria": "Almacenamiento",
+   "beneficio": "10 GB storage gratis al mes, 1M operaciones Clase A, egress gratis",
+   "valor_usd": 0,
+   "plazo": "Mensual recurrente",
+   "url": "https://developers.cloudflare.com/r2/pricing/",
+   "verificado": "2026-12-27",
+   "alertas": "Tarjeta no verificado; excedentes se cobran; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "cloudflare-r2-free",
+   "usos": [
+    "Imágenes/PDFs sin costo de egress",
+    "Backups de BD y datasets",
+    "Assets vía S3 API"
+   ]
+  },
+  {
+   "nombre": "SOLIDWORKS Design Standard estudiantes",
+   "proveedor": "Dassault Systèmes",
+   "categoria": "Estudiante",
+   "beneficio": "Design Standard gratis estudiantes: CAD 3D, solo Windows; sin Simulation/CAM",
+   "valor_usd": 0,
+   "plazo": "1 año renovable si sigue estudiante",
+   "url": "https://www.solidworks.com/es/product/students",
+   "verificado": "2026-12-27",
+   "alertas": "Confirmar México al registrarse; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "solidworks-estudiantes",
+   "usos": [
+    "CAD 3D piezas y ensambles",
+    "Planos 2D y chapa metálica",
+    "Practicar herramienta industrial"
+   ]
+  },
+  {
+   "nombre": "freeCodeCamp certificaciones",
+   "proveedor": "freeCodeCamp",
+   "categoria": "Cursos",
+   "beneficio": "100% gratis: desafíos, proyectos y certificaciones verificadas (~300 horas cada una)",
+   "valor_usd": 0,
+   "plazo": "Permanente",
+   "url": "https://www.freecodecamp.org",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "freecodecamp",
+   "usos": [
+    "Certificación Python/web para CV",
+    "Proyectos para GitHub",
+    "Práctica entre semestres"
+   ]
+  },
+  {
+   "nombre": "Termius Pro y Team estudiantes",
+   "proveedor": "Termius",
+   "categoria": "Estudiante",
+   "beneficio": "Funciones Pro y Team gratis con GitHub Student Developer Pack, sincronización entre dispositivos",
+   "valor_usd": 0,
+   "plazo": "Ligado a estatus estudiante verificado",
+   "url": "https://termius.com/education",
+   "verificado": "2026-12-27",
+   "alertas": "Tarjeta no verificado; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "termius-estudiantes",
+   "usos": [
+    "SSH sincronizado PC/laptop/celular",
+    "Acceder a Raspberry Pi o laboratorio remoto",
+    "Compartir conexiones con equipo"
+   ]
+  },
+  {
+   "nombre": "Upstash Redis Free",
+   "proveedor": "Upstash",
+   "categoria": "Base de datos",
+   "beneficio": "Free $0: 1 base Redis 250 MB, 500K comandos/mes, 10 GB bandwidth/mes",
+   "valor_usd": 0,
+   "plazo": "Mensual recurrente",
+   "url": "https://upstash.com/pricing/redis",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta en Free; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "upstash-redis-free",
+   "usos": [
+    "Cache y rate-limiting API escolar",
+    "Colas/sesiones serverless",
+    "Contadores tiempo real"
+   ]
+  },
+  {
+   "nombre": "Leonardo.Ai Free tokens diarios",
+   "proveedor": "Leonardo.Ai",
+   "categoria": "IA imagen/video",
+   "beneficio": "Free $0/mes: 150 Fast Tokens/día, creaciones públicas, licencia comercial según FAQ",
+   "valor_usd": 0,
+   "plazo": "Diario recurrente",
+   "url": "https://leonardo.ai/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Tarjeta no verificado; México no confirmado; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "leonardo-ai-free",
+   "usos": [
+    "Portadas para presentaciones",
+    "Concept art proyectos/música",
+    "Mockups rápidos",
+    "Assets videos escolares"
+   ]
+  },
+  {
+   "nombre": "Harvard CS50x 2026",
+   "proveedor": "Harvard University",
+   "categoria": "Cursos",
+   "beneficio": "CS50x gratuito: 10 problem sets y proyecto final; C, Python, SQL, HTML/CSS/JS. Certificado edX aparte de pago",
+   "valor_usd": 0,
+   "plazo": "Completar antes de 2027-06-30",
+   "url": "https://cs50.harvard.edu/x/syllabus",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; certificado de pago opcional; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "harvard-cs50x",
+   "usos": [
+    "Reforzar algoritmos y estructuras de datos",
+    "Proyecto final para portafolio",
+    "Base C y Python"
+   ]
+  },
+  {
+   "nombre": "Hugging Face Spaces ZeroGPU",
+   "proveedor": "Hugging Face",
+   "categoria": "GPU/cómputo",
+   "beneficio": "Usar Spaces ZeroGPU gratis; cuenta gratuita 5 min/día cuota GPU; alojar hasta 2 Spaces",
+   "valor_usd": 0,
+   "plazo": "Cuota diaria recurrente",
+   "url": "https://huggingface.co/docs/hub/spaces-zerogpu",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; México no confirmado; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "hf-zerogpu",
+   "usos": [
+    "Demos imagen/audio GPU grande",
+    "Publicar demo Gradio escolar",
+    "Inferencias cortas modelos grandes"
+   ]
+  },
+  {
+   "nombre": "is-a.dev subdominio",
+   "proveedor": "is-a.dev (comunidad)",
+   "categoria": "Dominios",
+   "beneficio": "Subdominio gratuito nombre.is-a.dev para sitio personal de desarrollador vía PR",
+   "valor_usd": 0,
+   "plazo": "Sin plazo publicado; sujeto a términos",
+   "url": "https://is-a.dev",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "is-a-dev",
+   "usos": [
+    "Dominio para portafolio GitHub Pages",
+    "Apuntar a demo proyecto final",
+    "Subdominio API personal"
+   ]
+  },
+  {
+   "nombre": "DaVinci Resolve gratuito",
+   "proveedor": "Blackmagic Design",
+   "categoria": "Diseño/video",
+   "beneficio": "Versión gratuita permanente: edición, color, VFX y audio; 8-bit hasta 60 fps y UHD",
+   "valor_usd": 0,
+   "plazo": "Permanente",
+   "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "davinci-resolve-gratis",
+   "usos": [
+    "Editar videos de proyectos sin marca de agua",
+    "Color y audio para contenido",
+    "Alternativa a Premiere sin suscripción"
+   ]
+  },
+  {
+   "nombre": "Blender",
+   "proveedor": "Blender Foundation",
+   "categoria": "Diseño/video",
+   "beneficio": "3D gratuito y open source: modelado, animación, simulación, render, edición video; uso comercial GPL",
+   "valor_usd": 0,
+   "plazo": "Permanente",
+   "url": "https://www.blender.org",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "blender",
+   "usos": [
+    "Modelar/renderizar prototipos 3D",
+    "Animaciones presentaciones ingeniería",
+    "Render GPU en tu PC"
+   ]
+  },
+  {
+   "nombre": "Spotify Premium 3 meses $0 México + Estudiantes",
+   "proveedor": "Spotify",
+   "categoria": "Música",
+   "beneficio": "México: Premium Individual $0 por 3 meses, luego $139 MXN/mes; Estudiantes $0 por 1 mes, luego $74 MXN/mes",
+   "valor_usd": 0,
+   "plazo": "Oferta Individual termina 2026-12-31; luego cobra si no cancela",
+   "url": "https://www.spotify.com/mx/premium/",
+   "verificado": "2026-12-27",
+   "alertas": "Renovación automática con cobro; tarjeta no verificado; página oficial México; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "spotify-premium-mx",
+   "usos": [
+    "3 meses sin anuncios y offline",
+    "Descargar playlists sin gastar datos",
+    "Pasar a Estudiantes $74 MXN si convence"
+   ]
+  },
+  {
+   "nombre": "Proton Free",
+   "proveedor": "Proton",
+   "categoria": "Software gratis",
+   "beneficio": "Plan Free permanente: VPN 1 conexión, Mail 1 GB, Drive 5 GB, Pass con alias",
+   "valor_usd": 0,
+   "plazo": "Permanente",
+   "url": "https://proton.me/support/proton-plans",
+   "verificado": "2026-12-27",
+   "alertas": "Tarjeta no verificado; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "proton-free",
+   "usos": [
+    "VPN en Wi-Fi escuela",
+    "Correo/almacenamiento cifrado respaldo",
+    "Alias para registros"
+   ]
+  },
+  {
+   "nombre": "Cisco NetAcad Networking Basics",
+   "proveedor": "Cisco",
+   "categoria": "Cursos",
+   "beneficio": "Curso sin cargo: 22 horas, principiante, 13 laboratorios, a ritmo propio, con insignias",
+   "valor_usd": 0,
+   "plazo": "A ritmo propio",
+   "url": "https://www.netacad.com/es/courses/networking-basics",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "cisco-netacad",
+   "usos": [
+    "Base redes IPv4/IPv6, DNS",
+    "Laboratorios configuración/fallas",
+    "Insignia para CV"
+   ]
+  },
+  {
+   "nombre": "NVIDIA DLI cursos gratuitos",
+   "proveedor": "NVIDIA Deep Learning Institute",
+   "categoria": "Cursos",
+   "beneficio": "Cursos autodidactas marcados Free: intro CUDA 1h, Generative AI Explained 2h, Building RAG Agents 8h, AI on Jetson Nano 8h",
+   "valor_usd": 0,
+   "plazo": "Verificar Free en cada curso",
+   "url": "https://www.nvidia.com/en-us/training/online/",
+   "verificado": "2026-12-27",
+   "alertas": "Tarjeta no verificado; confirmar curso desde México; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "nvidia-dli-gratis",
+   "usos": [
+    "Intro CUDA con tu GPU",
+    "Agentes RAG complementando Ollama",
+    "Jetson Nano IA en el borde"
+   ]
+  },
+  {
+   "nombre": "Altium Designer Student License",
+   "proveedor": "Altium",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: licencia de Altium Designer para estudiantes verificados, renovable mientras estudies",
+   "valor_usd": 0,
+   "plazo": "1 año, renovable anualmente",
+   "url": "https://www.altium.com/education/students",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: correo institucional + verificación; sin tarjeta; dominio TecNM por confirmar en formulario; valor no verificado",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "altium-student",
+   "usos": [
+    "Diseño PCB profesional",
+    "Esquemáticos y librerías",
+    "Preparación para prácticas de hardware"
+   ]
+  },
+  {
+   "nombre": "Siemens NX Student Edition",
+   "proveedor": "Siemens",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: NX CAD/CAM/CAE estudiantes; marcas de agua en impresión",
+   "valor_usd": 0,
+   "plazo": "Usualmente 12 meses renovables (no verificado)",
+   "url": "https://www.siemens.com/en-us/company/academic-future-workforce/engineering-student-resources/engineering-student-software/",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "siemens-nx-student",
+   "usos": [
+    "CAD de gabinetes y piezas",
+    "CAM para CNC",
+    "Certificaciones NX"
+   ]
+  },
+  {
+   "nombre": "OrCAD X Academic + PSpice",
+   "proveedor": "Cadence",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: licencia académica OrCAD X Professional Plus con PSpice, sin datos de pago",
+   "valor_usd": 0,
+   "plazo": "6 meses, extensible mientras estés matriculado",
+   "url": "https://www.cadence.com/en_US/home/tools/pcb-design-and-analysis/orcad/academic.html",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: correo institucional; sin tarjeta; valor no verificado",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "orcad-academic",
+   "usos": [
+    "Simulación con PSpice (Monte Carlo, worst-case)",
+    "Esquemáticos y diseño PCB",
+    "Análisis antes de montar en protoboard"
+   ]
+  },
+  {
+   "nombre": "Heroku for GitHub Students",
+   "proveedor": "Heroku",
+   "categoria": "Estudiante",
+   "beneficio": "$13 USD/mes por 24 meses ($312 total) para Dynos y Postgres; crédito mensual no acumulable",
+   "valor_usd": 312,
+   "plazo": "24 meses desde aprobación",
+   "url": "https://www.heroku.com/github-students",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: GitHub Pack; REQUIERE TARJETA, riesgo de cobro por exceso; solo nuevos",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "heroku-github-students",
+   "usos": [
+    "Desplegar API/backend escolar",
+    "Postgres para prácticas",
+    "Bot/servicio 24/7 pequeño"
+   ]
+  },
+  {
+   "nombre": "CST Studio Suite Learning Edition",
+   "proveedor": "Dassault Systèmes",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: edición Learning de CST Studio Suite, restricciones de tamaño/solver",
+   "valor_usd": 0,
+   "plazo": "Vigente versión 2026",
+   "url": "https://www.3ds.com/edu/education/students/solutions/cst-le",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "cst-learning-edition",
+   "usos": [
+    "Simulación EM 3D",
+    "Antenas y EMC",
+    "Tutoriales oficiales"
+   ]
+  },
+  {
+   "nombre": "PTC Creo Education Free Edition",
+   "proveedor": "PTC",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: Creo para estudiantes universitarios, edición académica",
+   "valor_usd": 0,
+   "plazo": "1 año, renovable reaplicando",
+   "url": "https://www.ptc.com/en/education/free-software",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: correo institucional; sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "ptc-creo-education",
+   "usos": [
+    "CAD paramétrico 3D",
+    "Simulación de piezas",
+    "Habilidad CAD manufactura"
+   ]
+  },
+  {
+   "nombre": "Google AI Plus para estudiantes",
+   "proveedor": "Google",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS 12 meses en México: límites Gemini 2x y 400 GB (normal $99 MXN/mes). Canjear a más tardar 2026-12-31",
+   "valor_usd": 0,
+   "plazo": "Canje hasta 2026-12-31; 12 meses desde el canje",
+   "url": "https://one.google.com/ai-student",
+   "verificado": "2026-12-27",
+   "alertas": "URGENTE: canje vence 2026-12-31; requiere forma de pago y renueva cobrando si no cancelas; México sí aplica",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "google-ai-plus-estudiantes",
+   "usos": [
+    "Estudiar con Gemini límites 2x",
+    "400 GB Drive/Fotos/Gmail",
+    "Resúmenes de apuntes",
+    "NotebookLM límites ampliados"
+   ]
+  },
+  {
+   "nombre": "Ansys Electronics Desktop Student",
+   "proveedor": "Ansys (Synopsys)",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: HFSS, Maxwell, Q3D e Icepak para estudiantes; también Ansys Student (Workbench)",
+   "valor_usd": 0,
+   "plazo": "Licencia válida hasta 2027-07-31; verificación 1 año",
+   "url": "https://ansys.synopsys.com/academic/students/ansys-electronics-desktop-student",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: SheerID + correo institucional; sin tarjeta; valor no verificado",
+   "nivel": "S",
+   "estado": "hoy",
+   "slug": "ansys-electronics-student",
+   "usos": [
+    "Simulación EM HFSS de antenas/PCB",
+    "Motores y actuadores con Maxwell",
+    "Análisis térmico Icepak"
+   ]
+  },
+  {
+   "nombre": "Power BI Desktop",
+   "proveedor": "Microsoft",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: uso local de Power BI Desktop; compartir en servicio puede requerir licencia",
+   "valor_usd": 0,
+   "plazo": "Permanente mientras sea gratuito",
+   "url": "https://powerbi.microsoft.com/desktop/",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "power-bi-desktop",
+   "usos": [
+    "Reportes de prácticas",
+    "Modelado de datos",
+    "DAX y visualizaciones"
+   ]
+  },
+  {
+   "nombre": "Datadog Student Developer Program",
+   "proveedor": "Datadog",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS hasta 2 años: 10 hosts Infra/APM, 500 GB logs, 50 contenedores",
+   "valor_usd": 0,
+   "plazo": "Hasta 2 años con GitHub Student Pack",
+   "url": "https://studentpack.datadoghq.com/",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: GitHub Pack; sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "datadog-student",
+   "usos": [
+    "Monitorear servidor/IoT",
+    "Dashboards y alertas",
+    "Aprender observabilidad"
+   ]
+  },
+  {
+   "nombre": "Tableau Desktop Public Edition",
+   "proveedor": "Tableau",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: Tableau Desktop Public para aprender, sin renovación; publicación solo en Tableau Public",
+   "valor_usd": 0,
+   "plazo": "Sin renovación requerida",
+   "url": "https://www.tableau.com/academic/students",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "tableau-public-estudiantes",
+   "usos": [
+    "Dashboards de laboratorio",
+    "Visualizar datos de sensores",
+    "Portafolio público"
+   ]
+  },
+  {
+   "nombre": "MongoDB Student Pack",
+   "proveedor": "MongoDB",
+   "categoria": "Estudiante",
+   "beneficio": "$50 USD crédito Atlas + certificación gratis valorada en $150 al completar learning path",
+   "valor_usd": 200,
+   "plazo": "Código Atlas aplicar en 90 días",
+   "url": "https://www.mongodb.com/students",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: GitHub Pack; requiere tarjeta/PayPal en Atlas, riesgo de cobro",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "mongodb-student-pack",
+   "usos": [
+    "BD cloud para proyectos",
+    "Certificación para CV",
+    "Prácticas de bases de datos"
+   ]
+  },
+  {
+   "nombre": "NI LabVIEW Community Edition",
+   "proveedor": "NI (Emerson)",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: LabVIEW Professional + LINX (Arduino/Raspberry Pi) uso personal no comercial; no para aula",
+   "valor_usd": 0,
+   "plazo": "No verificado",
+   "url": "https://www.ni.com/en/shop/labview/select-edition/labview-community-edition.html",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "labview-community",
+   "usos": [
+    "Instrumentación virtual personal",
+    "Control Arduino/Raspberry Pi",
+    "Practicar fuera del laboratorio"
+   ]
+  },
+  {
+   "nombre": "Lucid for Education",
+   "proveedor": "Lucid",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS cuenta educativa Lucidchart/Lucidspark educación superior",
+   "valor_usd": 0,
+   "plazo": "Sin fecha de fin publicada",
+   "url": "https://help.lucid.co/hc/en-us/articles/360049831771-Sign-up-for-a-free-Educational-account",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: correo institucional; sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "lucid-education",
+   "usos": [
+    "Diagramas de flujo y máquinas de estados",
+    "Diagramas de sistemas",
+    "Mapas conceptuales en equipo"
+   ]
+  },
+  {
+   "nombre": "IBM SkillsBuild",
+   "proveedor": "IBM",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: 1,000+ cursos y credenciales digitales IBM en IA, datos, ciberseguridad, cloud",
+   "valor_usd": 0,
+   "plazo": "Acceso continuo",
+   "url": "https://skillsbuild.org/about",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "ibm-skillsbuild",
+   "usos": [
+    "Credenciales CV/LinkedIn",
+    "IA y datos",
+    "Ciberseguridad"
+   ]
+  },
+  {
+   "nombre": "MATLAB Online (basic)",
+   "proveedor": "MathWorks",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: MATLAB, Simulink y 9 toolboxes en navegador, 20 horas/mes",
+   "valor_usd": 0,
+   "plazo": "20 horas por mes",
+   "url": "https://www.mathworks.com/products/matlab-online.html",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "matlab-online-basic",
+   "usos": [
+    "Simulink y control",
+    "Señales y procesamiento",
+    "Tareas sin instalar"
+   ]
+  },
+  {
+   "nombre": "Bootstrap Studio for Students",
+   "proveedor": "Bootstrap Studio",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS licencia educativa, 1 computadora, 1 slot hosting",
+   "valor_usd": 0,
+   "plazo": "1 año renovable",
+   "url": "https://bootstrapstudio.io/students",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "bootstrap-studio-students",
+   "usos": [
+    "Prototipar sitios responsivos",
+    "Proyectos de clase",
+    "Portafolio"
+   ]
+  },
+  {
+   "nombre": "AWS Academy",
+   "proveedor": "AWS",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS vía institución: currículo cloud/IA, labs y Skill Builder 12 meses",
+   "valor_usd": 0,
+   "plazo": "Según curso/institución",
+   "url": "https://aws.amazon.com/training/awsacademy/faq",
+   "verificado": "2026-12-27",
+   "alertas": "Depende de TecNM/docente miembro; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "aws-academy",
+   "usos": [
+    "Cloud foundations",
+    "Labs consola AWS",
+    "Ruta certificación"
+   ]
+  },
+  {
+   "nombre": "Keysight EDA Student License",
+   "proveedor": "Keysight",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS condicionado: ADS, SystemVue, Genesys, EMPro solo si tu universidad participa en el programa; vía tu profesor",
+   "valor_usd": 0,
+   "plazo": "No verificado",
+   "url": "https://www.keysight.com/il/en/lib/resources/technical-specifications/keysight-eesof-eda--resources-for-students-2175659.html",
+   "verificado": "2026-12-27",
+   "alertas": "Depende de que TecNM Mexicali participe, no confirmado; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "keysight-eda-student",
+   "usos": [
+    "Diseño RF/microondas ADS",
+    "Simulación SystemVue",
+    "Diseño EM EMPro"
+   ]
+  },
+  {
+   "nombre": "Arduino para estudiantes vía GitHub",
+   "proveedor": "Arduino",
+   "categoria": "Estudiante",
+   "beneficio": "6 meses gratis Arduino Cloud, 50% certificación, 25-50% en placas seleccionadas",
+   "valor_usd": 0,
+   "plazo": "6 meses Cloud",
+   "url": "https://www.arduino.cc/education/github-students",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: GitHub Pack; envío a México por verificar; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "arduino-github-students",
+   "usos": [
+    "IoT con Arduino Cloud",
+    "Certificación a mitad de precio",
+    "Placas con descuento"
+   ]
+  },
+  {
+   "nombre": "GitKraken Student Pack",
+   "proveedor": "GitKraken",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS 6 meses Pro en GitKraken Desktop, GitLens y CLI",
+   "valor_usd": 0,
+   "plazo": "6 meses",
+   "url": "https://help.gitkraken.com/gk-dev/gk-dev-student-pack/",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: GitHub Pack; sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "gitkraken-student",
+   "usos": [
+    "Cliente Git visual",
+    "GitLens Pro VS Code",
+    "Repos privados en equipo"
+   ]
+  },
+  {
+   "nombre": "SAS OnDemand for Academics",
+   "proveedor": "SAS",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: SAS Studio cloud, 5 GB, cursos Programming 1 y Statistics 1",
+   "valor_usd": 0,
+   "plazo": "Acceso continuo aprendizaje",
+   "url": "https://www.sas.com/en_sa/software/on-demand-for-academics.html",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "sas-ondemand",
+   "usos": [
+    "Estadística aplicada",
+    "Programación SAS",
+    "Datos experimentales"
+   ]
+  },
+  {
+   "nombre": "New Relic for Students",
+   "proveedor": "New Relic",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: 500 GB/mes ingesta, 3 usuarios full-platform, certificaciones",
+   "valor_usd": 0,
+   "plazo": "Mientras seas estudiante",
+   "url": "https://newrelic.com/students",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: GitHub Education; sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "new-relic-students",
+   "usos": [
+    "Observabilidad de APIs",
+    "Dashboards proyectos",
+    "Certificación"
+   ]
+  },
+  {
+   "nombre": "Sentry for Education",
+   "proveedor": "Sentry",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS 1 año: miembros ilimitados, 50K errores, $20/mes créditos Seer",
+   "valor_usd": 0,
+   "plazo": "1 año",
+   "url": "https://sentry.io/for/education/",
+   "verificado": "2026-12-27",
+   "alertas": "Requisito: GitHub Pack; sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "sentry-education",
+   "usos": [
+    "Detectar errores en apps",
+    "Monitoreo en equipo",
+    "Debugging"
+   ]
+  },
+  {
+   "nombre": "edX Audit Track",
+   "proveedor": "edX",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: auditar cursos, acceso temporal a materiales; sin certificado",
+   "valor_usd": 0,
+   "plazo": "Acceso temporal por curso",
+   "url": "https://support.edx.org/hc/en-us/articles/1500003964681-What-is-the-audit-track",
+   "verificado": "2026-12-27",
+   "alertas": "Certificado de pago; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "edx-audit",
+   "usos": [
+    "Cursos universitarios ingeniería",
+    "IA y datos",
+    "Explorar antes de pagar"
+   ]
+  },
+  {
+   "nombre": "Oracle Academy",
+   "proveedor": "Oracle",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS vía institución: currículo, software, Oracle APEX y Cloud Program",
+   "valor_usd": 0,
+   "plazo": "Membresía institucional continua",
+   "url": "https://academy.oracle.com/en/membership-benefits.html",
+   "verificado": "2026-12-27",
+   "alertas": "Depende de institución miembro; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "oracle-academy",
+   "usos": [
+    "Bases de datos y SQL",
+    "Java",
+    "Oracle Cloud y APEX"
+   ]
+  },
+  {
+   "nombre": "Mendeley Reference Manager",
+   "proveedor": "Elsevier",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: gestor de referencias con 2 GB almacenamiento",
+   "valor_usd": 0,
+   "plazo": "Permanente",
+   "url": "https://www.mendeley.com/",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "mendeley",
+   "usos": [
+    "Guardar y anotar PDFs 2 GB",
+    "Citar en Word",
+    "Colecciones por materia"
+   ]
+  },
+  {
+   "nombre": "Khan Academy",
+   "proveedor": "Khan Academy",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS: cursos y práctica sin paywall",
+   "valor_usd": 0,
+   "plazo": "Permanente",
+   "url": "https://www.khanacademy.org",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "khan-academy",
+   "usos": [
+    "Cálculo y álgebra lineal",
+    "Física y circuitos",
+    "Repaso exámenes"
+   ]
+  },
+  {
+   "nombre": "Adobe Creative Cloud estudiantes México",
+   "proveedor": "Adobe",
+   "categoria": "Estudiante",
+   "beneficio": "DESCUENTO, no gratis: $249 MXN/mes sin IVA primer año (73% off), luego $499/mes",
+   "valor_usd": 0,
+   "plazo": "Precio reducido primer año",
+   "url": "https://www.adobe.com/mx/education.html",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere tarjeta y renueva cobrando; solo descuento; valor no verificado",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "adobe-estudiantes-mx",
+   "usos": [
+    "Photoshop e Illustrator",
+    "Premiere proyectos",
+    "Acrobat Pro"
+   ]
+  },
+  {
+   "nombre": "Zotero",
+   "proveedor": "Corporation for Digital Scholarship",
+   "categoria": "Estudiante",
+   "beneficio": "GRATIS permanente: app completa, 300 MB, referencias ilimitadas",
+   "valor_usd": 0,
+   "plazo": "Permanente",
+   "url": "https://www.zotero.org/support/individual_storage",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; valor no verificado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "zotero",
+   "usos": [
+    "Bibliografía automática Word/Docs",
+    "Organizar papers",
+    "Citas reportes y tesis"
+   ]
+  },
+  {
+   "nombre": "TiDB Cloud Starter",
+   "proveedor": "PingCAP",
+   "categoria": "Base de datos",
+   "beneficio": "Hasta 5 instancias MySQL-compatibles gratis por organización: 5 GiB row + 5 GiB columnar + 50M Request Units/mes cada una. Modo PostgreSQL en preview: 10 instancias con 50 GiB + 500M RU/mes.",
+   "valor_usd": "no verificado",
+   "plazo": "Cuota mensual renovable, sin fecha de fin declarada (Postgres es preview)",
+   "url": "https://docs.tidb.io/tidbcloud/select-cluster-tier/",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta para empezar; al agotar cuota rechaza conexiones hasta el mes siguiente, sin cobro sorpresa. Región MX: sin restricción declarada, canje no probado.",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "tidb-cloud-starter",
+   "usos": [
+    "BD MySQL para proyectos web o de Estructura de Datos sin instalar servidor",
+    "Una instancia por materia o proyecto",
+    "Practicar SQL distribuido/HTAP",
+    "Backend de app escolar con TLS"
+   ],
+   "limite": "No rinde para: MySQL 100% idéntico (es compatible) ni guardar más de 5 GiB por instancia MySQL gratis."
+  },
+  {
+   "nombre": "Voyage AI — 200M tokens gratis por modelo",
+   "proveedor": "Voyage AI (MongoDB)",
+   "categoria": "API IA",
+   "beneficio": "Primeros 200M tokens gratis por cuenta en voyage-4-large, voyage-4, voyage-4-lite, voyage-context-4, voyage-code-4, rerank-3 y rerank-3-lite; 50M en finance/law.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin vencimiento publicado; cupo único por cuenta/modelo",
+   "url": "https://docs.voyageai.com/docs/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "No aplica a Batch API ni modelos antiguos; uso posterior se cobra por token. Tarjeta no declarada. México no confirmado.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "voyage-ai-tokens-gratis",
+   "usos": [
+    "RAG sobre tus apuntes y PDFs de la carrera",
+    "Buscador semántico de código",
+    "Reranking para un chatbot escolar",
+    "Embeddings de imágenes"
+   ],
+   "limite": "No rinde para: chat/generación de texto ni batch masivo."
+  },
+  {
+   "nombre": "Red Hat Developer Subscription (RHEL gratis)",
+   "proveedor": "Red Hat",
+   "categoria": "Software",
+   "beneficio": "RHEL sin costo en hasta 16 sistemas físicos/virtuales para desarrollo, QA, demos y producción pequeña, con actualizaciones y portal.",
+   "valor_usd": "no verificado",
+   "plazo": "Suscripción renovable; duración exacta no declarada en FAQ",
+   "url": "https://developers.redhat.com/articles/faqs-no-cost-red-hat-enterprise-linux",
+   "verificado": "2026-12-27",
+   "alertas": "Solo individuos, una suscripción por cuenta, auto-soporte sin SLA. Tarjeta no declarada. No requiere ser estudiante.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "red-hat-developer-rhel",
+   "usos": [
+    "Homelab RHEL real para practicar administración Linux",
+    "VMs para sistemas operativos/redes",
+    "Preparar certificación RHCSA",
+    "Servidor personal pequeño"
+   ],
+   "limite": "No rinde para: uso de organización/empresa ni soporte oficial."
+  },
+  {
+   "nombre": "Prisma Postgres + Compute Free",
+   "proveedor": "Prisma",
+   "categoria": "Base de datos",
+   "beneficio": "Free $0/mes: 200k operaciones/mes, 2 GB, 50 bases por workspace, PITR 12 h; Compute incluido: 1M requests, 360 GB-h memoria, 10 GB salida/mes.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin límite de tiempo declarado; reseteo mensual",
+   "url": "https://www.prisma.io/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta, sin billing por uso en Free (tope duro $0). Sin backups diarios. Región MX sin restricción declarada.",
+   "nivel": "A",
+   "estado": "permanente",
+   "slug": "prisma-postgres-compute-free",
+   "usos": [
+    "Postgres para app Next.js/Node de clase",
+    "50 BDs para prácticas separadas",
+    "Desplegar la app junto a la BD"
+   ],
+   "limite": "No rinde para: apps con muchas consultas pequeñas (200k sentencias se agotan con N+1) ni respaldo serio."
+  },
+  {
+   "nombre": "AMD AI Developer Program — crédito GPU $100",
+   "proveedor": "AMD",
+   "categoria": "GPU / cómputo",
+   "beneficio": "$100 USD de crédito (≈50 h) en AMD Instinct Developer Cloud (GPU Instinct, vLLM/SGLang/PyTorch) o alternativa Token Lab; se elige una opción introductoria.",
+   "valor_usd": 100,
+   "plazo": "Vence 30 días tras activación; sin fecha límite de canje publicada",
+   "url": "https://developer.amd.com/cloud-credit/",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere unirse al programa y aprobación/verificación de cuenta; crédito sujeto a revisión. Tarjeta no mencionada. México no confirmado.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "amd-ai-developer-cloud-credit",
+   "usos": [
+    "Correr un LLM abierto grande en GPU Instinct",
+    "Fine-tuning corto",
+    "Probar vLLM/SGLang a escala",
+    "Benchmark ROCm vs tu RX 6500 XT"
+   ],
+   "limite": "No rinde para: producción continua; la VM puede destruirse al vencer sin método de pago."
+  },
+  {
+   "nombre": "Alibaba Cloud Model Studio (Qwen) cuota gratis",
+   "proveedor": "Alibaba Cloud",
+   "categoria": "API IA",
+   "beneficio": "Cuota gratis automática al activar por primera vez, típicamente 1M tokens por modelo (cada modelo independiente), solo inferencia en tiempo real.",
+   "valor_usd": "no verificado",
+   "plazo": "90 días desde activación",
+   "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/new-free-quota",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Al agotarse pasa a pay-as-you-go automático salvo activar «Free Quota Only» (apagado por defecto). Solo región Singapur; México no confirmado. Usuario nuevo.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "alibaba-model-studio-cuota-gratis",
+   "usos": [
+    "Probar Qwen/DeepSeek/GLM/Kimi vía API compatible OpenAI",
+    "Prototipo de agente",
+    "Comparar modelos con el mismo prompt"
+   ],
+   "limite": "No rinde para: dejarlo corriendo sin «Free Quota Only» ni batch/fine-tuning."
+  },
+  {
+   "nombre": "Netlify Free (300 créditos/mes)",
+   "proveedor": "Netlify",
+   "categoria": "Hosting",
+   "beneficio": "$0 free forever, 300 créditos/mes en un pool (deploys, cómputo, bandwidth), previews ilimitados, dominio propio, CDN.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin vencimiento; reseteo por ciclo",
+   "url": "https://www.netlify.com/pricing/",
+   "verificado": "2026-12-27",
+   "alertas": "Tope duro: al acabarse los créditos los proyectos pausan, sin cobro sorpresa. Tarjeta no declarada como requisito.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "netlify-free",
+   "usos": [
+    "Portafolio y sitios de materias",
+    "Previews por PR para trabajo en equipo",
+    "Formularios/funciones ligeras"
+   ],
+   "limite": "No rinde para: mucho tráfico o deploys de producción frecuentes."
+  },
+  {
+   "nombre": "Convex Free",
+   "proveedor": "Convex",
+   "categoria": "Base de datos",
+   "beneficio": "1M function calls/mes, 0.5 GB BD, 1 GB archivos, 1 GB egress/mes, crons, auth, búsqueda texto/vectorial.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin vencimiento declarado; topes mensuales",
+   "url": "https://www.convex.dev/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Hard caps: errores al exceder, no factura (evitar plan Starter pay-as-you-go). Tarjeta no declarada.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "convex-free",
+   "usos": [
+    "App reactiva en tiempo real para clase",
+    "Chat/tareas colaborativas",
+    "Cron jobs y prototipo full-stack TypeScript"
+   ],
+   "limite": "No rinde para: SQL relacional clásico ni datos >0.5 GB."
+  },
+  {
+   "nombre": "Lightning AI plan Free (CPU Studio)",
+   "proveedor": "Lightning AI",
+   "categoria": "GPU / cómputo",
+   "beneficio": "Plan $0: 1 Studio CPU gratis 24/7 (reinicio cada 4 h), 50 GB persistentes; GPU pay-as-you-go por segundo (T4 $0.55/h).",
+   "valor_usd": "no verificado",
+   "plazo": "Sin vencimiento publicado",
+   "url": "https://lightning.ai/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta para empezar; teléfono requerido anti-abuso. GPU se cobra si la lanzas. México no confirmado.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "lightning-ai-free",
+   "usos": [
+    "Notebook/VS Code en la nube persistente",
+    "Entrenar modelos chicos en CPU",
+    "Preparar entorno y rentar GPU por minutos"
+   ],
+   "limite": "No rinde para: entrenamiento GPU gratis sostenido (se cobra)."
+  },
+  {
+   "nombre": "SambaNova SambaCloud Free Tier",
+   "proveedor": "SambaNova",
+   "categoria": "API IA",
+   "beneficio": "Free Tier automático mientras no haya método de pago vinculado; modelos Preview solo para evaluación. Límites numéricos no verificados en oficial.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin; modelos pueden retirarse con poco aviso",
+   "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta (vincularla termina lo gratis); prohibido producción según docs. México no confirmado.",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "sambanova-sambacloud-free",
+   "usos": [
+    "Probar gpt-oss-120b rápido",
+    "Comparar velocidad de inferencia",
+    "Demo pequeña"
+   ],
+   "limite": "No rinde para: producción ni uso diario intensivo."
+  },
+  {
+   "nombre": "AI21 Labs crédito de prueba $10",
+   "proveedor": "AI21",
+   "categoria": "API IA",
+   "beneficio": "Cuentas nuevas reciben $10 USD de crédito para API/SDK/playground.",
+   "valor_usd": 10,
+   "plazo": "Conflicto oficial: docs 3 meses, precios 7 días; planear 7 días",
+   "url": "https://docs.ai21.com/docs/usage-cost",
+   "verificado": "2026-12-27",
+   "alertas": "Al agotarse/vencer hay que dar datos de facturación para seguir. Usuario nuevo. México no confirmado.",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "ai21-credito-prueba-10",
+   "usos": [
+    "Probar Jamba con documentos largos",
+    "Benchmark rápido contra Gemini/Groq"
+   ],
+   "limite": "No rinde para: uso continuo, sin tier gratis permanente."
+  },
+  {
+   "nombre": "Fly.io Free plan $5/mes",
+   "proveedor": "Fly.io",
+   "categoria": "Hosting",
+   "beneficio": "$1 de crédito único sin tarjeta (expira 7 días) o $5 USD de uso cada mes agregando tarjeta; cubre Machines, volúmenes, transferencia y 1 Managed Postgres Developer.",
+   "valor_usd": 5,
+   "plazo": "Plan sin expiración; $1 sin tarjeta expira en 7 días",
+   "url": "https://docs.fly.io/about/free-plan",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Tarjeta requerida para los $5; si excedes $5 pasa a Developer y factura todo el mes desde el primer centavo. Máx. 3 Machines, volúmenes ≤5 GB.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "fly-io-free-plan",
+   "usos": [
+    "Bot/API pequeña 24/7 dentro de $5",
+    "Contenedor Docker propio",
+    "Postgres Developer incluido"
+   ],
+   "limite": "No rinde para: quien no quiera dar tarjeta ni vigilar consumo."
+  },
+  {
+   "nombre": "Aiven for PostgreSQL Free",
+   "proveedor": "Aiven",
+   "categoria": "Base de datos",
+   "beneficio": "Postgres gestionado always-free: 1 CPU, 1 GB RAM, 1 GB disco, backups, extensiones PostGIS/TimescaleDB/pgvector.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin límite de tiempo declarado",
+   "url": "https://aiven.io/free-postgresql-database",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta. Se apaga tras inactividad (avisan). El free de MySQL se retiró el 2026-12-21; Postgres sigue vivo.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "aiven-postgresql-free",
+   "usos": [
+    "Practicar Postgres/PostGIS/pgvector",
+    "BD de hackathon",
+    "Probar migraciones"
+   ],
+   "limite": "No rinde para: producción ni servicios siempre despiertos."
+  },
+  {
+   "nombre": "Windscribe Free VPN",
+   "proveedor": "Windscribe",
+   "categoria": "VPN",
+   "beneficio": "10 GB/mes con correo confirmado (2 GB sin correo), servidores en 10 países, dispositivos ilimitados, bloqueador R.O.B.E.R.T.",
+   "valor_usd": "no verificado",
+   "plazo": "Gratis permanente, cuota mensual",
+   "url": "https://windscribe.com/features/use-for-free",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta. Solo 10 países en Free.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "windscribe-free",
+   "usos": [
+    "Wi-Fi público de escuela/café",
+    "Probar tu app como si estuvieras en otro país",
+    "Proteger laptop y celular a la vez"
+   ],
+   "limite": "No rinde para: streaming/descargas diarias (10 GB) ni ciudad específica."
+  },
+  {
+   "nombre": "Ubuntu Pro personal gratis",
+   "proveedor": "Canonical",
+   "categoria": "Software",
+   "beneficio": "Ubuntu Pro gratis para uso personal en hasta 5 máquinas: ESM, Kernel Livepatching y Landscape.",
+   "valor_usd": "no verificado",
+   "plazo": "Personal sin trial; LTS desde 16.04",
+   "url": "https://ubuntu.com/pro/free-trial",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ No confundir con el trial empresarial de 30 días: ese pide método de pago y cobra automáticamente. El personal es la ruta sin trial.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "ubuntu-pro-personal",
+   "usos": [
+    "Parches extendidos en laptop/servidor Ubuntu LTS",
+    "Livepatch sin reiniciar",
+    "Practicar hardening"
+   ],
+   "limite": "No rinde para: flotas >5 máquinas ni soporte telefónico."
+  },
+  {
+   "nombre": "Memoria gratis en GOG",
+   "proveedor": "GOG",
+   "categoria": "Juegos",
+   "beneficio": "Copia DRM-free de Memoria para tu biblioteca GOG, Windows/macOS, instalador offline. Ficha oficial con precio 0 USD.",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2026-12-28 06:00 Mexicali (hora según fuentes secundarias)",
+   "url": "https://www.gog.com/en/game/memoria?page=7",
+   "verificado": "2026-12-27",
+   "alertas": "Cuenta GOG gratuita; reclamo desde el banner de la home. Idiomas inglés/ruso, español no confirmado. Sin renovación.",
+   "nivel": "B",
+   "estado": "por_vencer",
+   "slug": "memoria-gog-gratis",
+   "usos": [
+    "Aventura narrativa de ~8.5 h",
+    "Jugar offline sin DRM",
+    "Corre en laptop modesta"
+   ],
+   "limite": "No rinde para: acción, español garantizado o multijugador."
+  },
+  {
+   "nombre": "Airtable Student plan",
+   "proveedor": "Airtable",
+   "categoria": "Estudiante",
+   "beneficio": "Cuenta Team gratis para un workspace, 6–24 meses según graduación: 50,000 registros/base, 20 GB adjuntos/base.",
+   "valor_usd": "no verificado",
+   "plazo": "6–24 meses desde aprobación",
+   "url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ La fuente habla de correo .edu; no verificado que acepte dominio institucional mexicano .mx. Si agregas método de pago en trial, se convierte a Team facturado.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "airtable-student-plan",
+   "usos": [
+    "Seguimiento de proyecto en equipo",
+    "Base de datos visual para materias",
+    "Formularios y automatizaciones"
+   ],
+   "limite": "No rinde para: BD transaccional ni scripts de automatización."
+  },
+  {
+   "nombre": "Cloudinary Free",
+   "proveedor": "Cloudinary",
+   "categoria": "Almacenamiento",
+   "beneficio": "$0 free forever, 25 créditos/mes (1 crédito = 1,000 transformaciones o 1 GB storage o 1 GB bandwidth), CDN y transcoding.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin vencimiento declarado",
+   "url": "https://cloudinary.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta. Pool compartido entre storage, bandwidth y transformaciones.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "cloudinary-free",
+   "usos": [
+    "Subir/optimizar imágenes de tus apps",
+    "Avatares con transformaciones por URL",
+    "Video corto de proyecto"
+   ],
+   "limite": "No rinde para: respaldo general ni video con muchas vistas."
+  },
+  {
+   "nombre": "Navicat Academic (estudiantes)",
+   "proveedor": "Navicat",
+   "categoria": "Estudiante",
+   "beneficio": "Licencias NFR gratis por 1 año: Navicat Premium, Data Modeler, Monitor y Cloud Pro.",
+   "valor_usd": "no verificado",
+   "plazo": "1 año; cada estudiante aplica solo 1 vez",
+   "url": "https://www.navicat.com/en/sponsorship/education/student.html",
+   "verificado": "2026-12-27",
+   "alertas": "Institución acreditada + correo de estudiante válido; solo fines educativos, no comercial.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "navicat-academic-students",
+   "usos": [
+    "Modelado de BD para proyecto final",
+    "Administrar/monitorear MySQL/Postgres",
+    "Diseño visual de esquemas"
+   ],
+   "limite": "No rinde para: freelance/comercial ni reaplicar cada año sin extensión."
+  },
+  {
+   "nombre": "Backblaze B2 — 10 GB gratis",
+   "proveedor": "Backblaze",
+   "categoria": "Almacenamiento",
+   "beneficio": "Primeros 10 GB de storage gratis y primer 1 GB de descarga/día gratis; excedente $0.005/GB-mes.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin vencimiento declarado",
+   "url": "https://help.backblaze.com/hc/en-us/articles/217667478-Understanding-B2-Pricing-Structure",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Excedente se cobra por uso, sin tope duro declarado. Es storage tipo S3, no carpeta sincronizada.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "backblaze-b2-free",
+   "usos": [
+    "Backup de proyectos/datasets ≤10 GB",
+    "Bucket S3-compatible para practicar APIs",
+    "Respaldo con rclone/restic"
+   ],
+   "limite": "No rinde para: compartir tipo Drive ni descargas masivas diarias."
+  },
+  {
+   "nombre": "DBeaver Academic License",
+   "proveedor": "DBeaver",
+   "categoria": "Estudiante",
+   "beneficio": "Licencia académica gratis de DBeaver Enterprise o CloudBeaver Enterprise, con acceso a nuevas versiones por 1 año.",
+   "valor_usd": "no verificado",
+   "plazo": "1 año, sin soporte técnico",
+   "url": "https://dbeaver.com/academic-license/",
+   "verificado": "2026-12-27",
+   "alertas": "Solo estudiantes/docentes, uso académico; verificación con correo universitario real.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "dbeaver-academic-license",
+   "usos": [
+    "Cliente universal para Postgres/MySQL/TiDB de tus prácticas",
+    "Diagramas ER",
+    "Importar/exportar datos"
+   ],
+   "limite": "No rinde para: uso corporativo/comercial."
+  },
+  {
+   "nombre": "Telnor: Netflix o HBO Max 6 meses sin costo",
+   "proveedor": "Telnor",
+   "categoria": "Video",
+   "beneficio": "6 meses sin costo de Netflix Estándar con anuncios o HBO Max Básico con anuncios al domiciliar por primera vez el recibo Telnor; desde el mes 7 se cobra en el recibo.",
+   "valor_usd": "no verificado",
+   "plazo": "Promo hasta 2026-12-31; activar en 30 días",
+   "url": "https://downloads.telnor.com/pdf/terminos_promo_Netflix.pdf",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Requiere Infinitum residencial + domiciliación; renovación automática al mes 7. Planes con anuncios, una vez por servicio.",
+   "nivel": "A",
+   "estado": "por_vencer",
+   "slug": "telnor-netflix-hbomax-6-meses",
+   "usos": [
+    "Series/películas en 2 dispositivos",
+    "Maratón de vacaciones"
+   ],
+   "limite": "No rinde para: quien no tenga Infinitum, ya domicilie, o quiera sin anuncios/4K."
+  },
+  {
+   "nombre": "YouTube Premium 3 meses vía Movistar",
+   "proveedor": "Movistar México",
+   "categoria": "Video",
+   "beneficio": "3 meses de YouTube Premium; luego $159 MXN/mes a factura.",
+   "valor_usd": "no verificado",
+   "plazo": "Contratar antes de 2027-01-15",
+   "url": "https://www.movistar.com.mx/tyc/youtube-premium",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Línea pospago Movistar, nuevo suscriptor (o 36 meses desde cancelación); renovación automática.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "youtube-premium-movistar-3-meses",
+   "usos": [
+    "Sin anuncios y segundo plano",
+    "Descargas offline",
+    "YouTube Music incluido"
+   ],
+   "limite": "No rinde para: prepago, otra compañía o Premium reciente."
+  },
+  {
+   "nombre": "CyberArena gratis en Steam",
+   "proveedor": "Steam",
+   "categoria": "Juegos",
+   "beneficio": "Hoy gratis; quien lo obtenga antes del cambio se queda el juego completo y actualizaciones futuras. Precio esperado $1.99 USD.",
+   "valor_usd": 1.99,
+   "plazo": "Cambio a pago tentativo 2026-12-29",
+   "url": "https://store.steampowered.com/app/3751810",
+   "verificado": "2026-12-27",
+   "alertas": "Cuenta Steam; añadir a biblioteca, no basta wishlist. Early Access incompleto.",
+   "nivel": "C",
+   "estado": "por_vencer",
+   "slug": "cyberarena-steam-gratis",
+   "usos": [
+    "Partidas cortas de arena",
+    "Asegurar actualizaciones gratis"
+   ],
+   "limite": "No rinde para: quien espere juego pulido/terminado."
+  },
+  {
+   "nombre": "Spotify Premium 4 meses vía Walmart México",
+   "proveedor": "Spotify / Walmart",
+   "categoria": "Música",
+   "beneficio": "4 meses de Spotify Premium para usuarios nuevos; vencimiento no declarado en la página oficial.",
+   "valor_usd": "no verificado",
+   "plazo": "No verificado en página oficial",
+   "url": "https://www.spotify.com/mx/ppt/walmart-mx/",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Solo usuarios nuevos de Premium. Verificar antes de reclamar el de 3 meses que vence 2026-12-31: uno puede quemar la elegibilidad del otro.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "spotify-premium-walmart-4-meses",
+   "usos": [
+    "Música sin anuncios y offline por 4 meses"
+   ],
+   "limite": "No rinde para: quien ya tuvo Premium o ya canjeó prueba."
+  },
+  {
+   "nombre": "Train Simulator Holiday Express + TSW7 Holiday Pack gratis",
+   "proveedor": "Steam / Dovetail",
+   "categoria": "Juegos",
+   "beneficio": "Reclamo gratis permanente: Train Simulator Classic: The Holiday Express ($6.99) y Train Sim World 7: Metrolink Holiday Train Pack ($5.99) a $0.",
+   "valor_usd": 12.98,
+   "plazo": "Hasta 2027-01-04",
+   "url": "https://store.steampowered.com/news/app/4678800/view/398169224348959066",
+   "verificado": "2026-12-27",
+   "alertas": "Cuenta Steam. El pack TSW7 requiere Train Sim World 7 + ruta San Bernardino Line de pago.",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "train-simulator-holiday-steam",
+   "usos": [
+    "Misiones navideñas tranquilas",
+    "Colección sin costo"
+   ],
+   "limite": "No rinde para: quien no tenga interés en trenes ni el juego base del pack."
+  },
+  {
+   "nombre": "TotalPass primer mes $0 (cupón SZI6QSRJ)",
+   "proveedor": "TotalPass",
+   "categoria": "Cupones",
+   "beneficio": "100% en primer mes de planes TP GO/TP1/TP1+/TP2/TP3 al activar por primera vez o reactivar, con cupón SZI6QSRJ.",
+   "valor_usd": "no verificado",
+   "plazo": "Hasta 2026-12-31 23:59 centro de México o 15,000 cupones",
+   "url": "https://cloud.info.totalpass.com.mx/tyc-diciembre-cero-pesos",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Solo colaborador/dependiente de empresa con TotalPass (excluye varias). Renovación automática a precio regular desde el mes 2.",
+   "nivel": "C",
+   "estado": "por_vencer",
+   "slug": "totalpass-primer-mes-cero",
+   "usos": [
+    "Probar gimnasios un mes",
+    "Reactivar sin pagar el primero"
+   ],
+   "limite": "No rinde para: quien no tenga TotalPass por empresa/familiar titular."
+  },
+  {
+   "nombre": "Disney+ Estándar con anuncios 3 meses vía Telcel",
+   "proveedor": "Telcel",
+   "categoria": "Video",
+   "beneficio": "3 meses de Disney+ Estándar con anuncios; luego $159 MXN/mes en factura.",
+   "valor_usd": "no verificado",
+   "plazo": "Contratar antes de 2027-01-31",
+   "url": "https://www.telcel.com/promociones/planes/promocion-disney-estandar-con-anuncios",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Plan pospago Telcel al corriente, primera vez con cargo a línea; los 3 meses corren desde activación.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "disney-plus-telcel-3-meses",
+   "usos": [
+    "Marvel/Star Wars/Pixar 1080p en 2 pantallas"
+   ],
+   "limite": "No rinde para: prepago, otra compañía o sin anuncios."
+  },
+  {
+   "nombre": "Canva Pro prueba 30 días",
+   "proveedor": "Canva",
+   "categoria": "Diseño",
+   "beneficio": "Prueba de Canva Pro por 30 días; IA limitada al nivel Gratis durante la prueba.",
+   "valor_usd": "no verificado",
+   "plazo": "30 días desde activación",
+   "url": "https://www.canva.com/es_mx/aprende/canva-pro-vs-canva-enterprise/",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Método de pago y renovación automática si no cancelas.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "canva-pro-prueba-30-dias",
+   "usos": [
+    "Diseños y presentaciones con recursos Pro",
+    "Quitar fondos y redimensionar"
+   ],
+   "limite": "No rinde para: IA intensiva durante la prueba."
+  },
+  {
+   "nombre": "Adobe Express Premium prueba 30 días",
+   "proveedor": "Adobe",
+   "categoria": "Diseño",
+   "beneficio": "Prueba Premium de Adobe Express por 30 días; precio oficial US$9.99/mes después.",
+   "valor_usd": "no verificado",
+   "plazo": "30 días desde activación",
+   "url": "https://www.adobe.com/express/?promo",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Método de pago y renovación automática si no cancelas.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "adobe-express-premium-prueba",
+   "usos": [
+    "Diseño rápido para redes y tareas",
+    "Video corto y PDFs"
+   ],
+   "limite": "No rinde para: edición profesional Photoshop/Premiere."
+  },
+  {
+   "nombre": "Deezer Premium 1 mes gratis México",
+   "proveedor": "Deezer",
+   "categoria": "Música",
+   "beneficio": "1 mes gratis de Deezer Premium en México para quien nunca tuvo prueba o plan.",
+   "valor_usd": "no verificado",
+   "plazo": "1 mes desde activación",
+   "url": "https://www.deezer.com/mx/offers/premium",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Método de pago; pasa a pago si no cancelas ≥48 h antes. Aviso 7 días antes del fin.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "deezer-premium-1-mes-mexico",
+   "usos": [
+    "Música sin anuncios y offline un mes"
+   ],
+   "limite": "No rinde para: quien ya probó Deezer."
+  },
+  {
+   "nombre": "Apple Music 3 meses con dispositivo de audio",
+   "proveedor": "Apple",
+   "categoria": "Música",
+   "beneficio": "3 meses gratis para nuevos suscriptores con AirPods/Beats/HomePod elegible; luego $139 MXN/mes. Plan Estudiantes $75 MXN/mes incluye Apple TV.",
+   "valor_usd": "no verificado",
+   "plazo": "Canjear dentro de 3 meses de activar el dispositivo",
+   "url": "https://www.apple.com/mx/music/",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Requiere hardware elegible y método de pago; renovación automática.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "apple-music-3-meses-dispositivo",
+   "usos": [
+    "Música sin anuncios 3 meses",
+    "Plan estudiante con Apple TV incluido"
+   ],
+   "limite": "No rinde para: quien no tenga hardware elegible."
+  },
+  {
+   "nombre": "Monument Valley 3 gratis en Epic",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Juego completo gratis (-100%, antes MX$133.99) para tu biblioteca Epic al reclamarlo antes del fin de la oferta.",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2026-12-28 08:00 PST (Mexicali)",
+   "url": "https://store.epicgames.com/p/monument-valley-3-e8f642",
+   "verificado": "2026-12-27",
+   "alertas": "Cuenta Epic gratuita; hay que reclamarlo, no basta wishlist. Sin tarjeta ni renovación.",
+   "nivel": "B",
+   "estado": "por_vencer",
+   "slug": "monument-valley-3-epic-gratis",
+   "usos": [
+    "Puzzle de arquitectura imposible, corto y relajante",
+    "Jugarlo en PC cuando quieras tras reclamarlo",
+    "Corre en equipo modesto"
+   ],
+   "limite": "No rinde para: quien busque acción o multijugador."
+  },
+  {
+   "nombre": "Tagah Character Pack gratis en Steam",
+   "proveedor": "Steam",
+   "categoria": "Juegos",
+   "beneficio": "DLC de Avatar Legends gratis para conservar (-100%, $6.99 USD): personaje Tagah, variantes de color y HUD único.",
+   "valor_usd": 6.99,
+   "plazo": "Reclamar antes de 2026-12-28 09:00 Mexicali",
+   "url": "https://store.steampowered.com/app/5557680/",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Requiere el juego base de pago (no incluido). Cuenta Steam; sin tarjeta ni renovación.",
+   "nivel": "C",
+   "estado": "por_vencer",
+   "slug": "tagah-dlc-steam-gratis",
+   "usos": [
+    "Desbloquear a Tagah si tienes el juego base",
+    "Guardarlo por si compras el juego en rebaja"
+   ],
+   "limite": "No rinde para: quien no tenga ni planee comprar el juego base."
+  },
+  {
+   "nombre": "Affinity by Canva gratis",
+   "proveedor": "Affinity / Canva",
+   "categoria": "Diseño",
+   "beneficio": "Suite profesional todo en uno gratis para particulares: vectores, píxeles/foto y maquetación, Mac/Windows/iPad, actualizaciones gratis.",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente, sin fecha de fin publicada",
+   "url": "https://www.affinity.studio/es_419/get-affinity",
+   "verificado": "2026-12-27",
+   "alertas": "Cuenta Canva gratuita para descargar/activar; herramientas IA de Canva solo con plan premium. Sin tarjeta ni renovación.",
+   "nivel": "A",
+   "estado": "permanente",
+   "slug": "affinity-canva-gratis",
+   "usos": [
+    "Editar fotos y portadas sin Photoshop",
+    "Logos y vectores para proyectos",
+    "Maquetar reportes y folletos"
+   ],
+   "limite": "No rinde para: IA generativa de Canva sin plan premium."
+  },
+  {
+   "nombre": "Apple TV prueba 7 días",
+   "proveedor": "Apple",
+   "categoria": "Video",
+   "beneficio": "7 días gratis en México, luego $199 MXN/mes.",
+   "valor_usd": "no verificado",
+   "plazo": "7 días desde activación",
+   "url": "https://www.apple.com/mx/apple-tv/",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Renovación automática con cobro si no cancelas; método de pago probablemente requerido (no verificado).",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "apple-tv-prueba-7-dias",
+   "usos": [
+    "Maratón de una serie Apple Original en una semana",
+    "Compartir con familia"
+   ],
+   "limite": "No rinde para: quien olvide cancelar antes del día 7."
+  },
+  {
+   "nombre": "Movistar Navegación Prepago (bono por recarga)",
+   "proveedor": "Movistar México",
+   "categoria": "Cupones",
+   "beneficio": "Bono de navegación libre según recarga: $50→5 GB/5 días, $100→10 GB/10 días, $150→15 GB/15 días, $200→20 GB/20 días.",
+   "valor_usd": "no verificado",
+   "plazo": "Recargas del 2026-11-13 al 2027-01-15",
+   "url": "https://movistar.com.mx/crt/2990215",
+   "verificado": "2026-12-27",
+   "alertas": "Solo prepago Movistar activo (excepto Plan Elektra); requiere gasto en recarga; solo México.",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "movistar-navegacion-prepago",
+   "usos": [
+    "Datos extra si recargas de todos modos",
+    "Evitar quedarte sin datos en traslados"
+   ],
+   "limite": "No rinde para: quien no sea Movistar prepago."
+  },
+  {
+   "nombre": "Speechmatics — $100 USD de crédito STT",
+   "proveedor": "Speechmatics",
+   "categoria": "API IA",
+   "beneficio": "Plan Free con $100 USD de crédito para cuentas nuevas; transcripción desde $0.16/h, 55+ idiomas incluido español.",
+   "valor_usd": 100,
+   "plazo": "Sin expiración publicada",
+   "url": "https://docs.speechmatics.com/administration/plans",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; solo usuarios nuevos; México no confirmado explícitamente. Descuento por entrenar con tus datos es opcional.",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "speechmatics-100-credito",
+   "usos": [
+    "Transcribir clases completas y resumirlas",
+    "Subtitular exposiciones",
+    "Prototipar asistente de voz"
+   ],
+   "limite": "No rinde para: audios sensibles si activas el descuento por entrenamiento."
+  },
+  {
+   "nombre": "You.com API — $100 USD + 100 consultas/día",
+   "proveedor": "You.com",
+   "categoria": "API IA",
+   "beneficio": "$100 USD de crédito inicial para Web Search/Contents/Research APIs + 100 consultas/día gratis en Web Search API.",
+   "valor_usd": 100,
+   "plazo": "Expiración del crédito no publicada (no verificado)",
+   "url": "https://about.you.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Tarjeta no mencionada en página oficial (no verificado); México no confirmado; pay-as-you-go después.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "you-com-api-100-credito",
+   "usos": [
+    "Búsqueda web con fuentes para chatbot de estudio",
+    "RAG con noticias actuales",
+    "Extraer texto de páginas y datasheets"
+   ],
+   "limite": "No rinde para: confirmar expiración/tarjeta hasta registrarse."
+  },
+  {
+   "nombre": "Nebius Builder Program — hasta $125 USD",
+   "proveedor": "Nebius",
+   "categoria": "GPU / Cómputo",
+   "beneficio": "$25 AI Cloud GPU Spot sin tarjeta + $25 Token Factory + $25 Tavily + $50 Toloka; garantizados al registrarse: Token Factory y Tavily.",
+   "valor_usd": 125,
+   "plazo": "Créditos expiran 90 días desde emisión",
+   "url": "https://dev.nebius.com/builders",
+   "verificado": "2026-12-27",
+   "alertas": "Registro gratis (nombre, correo, universidad, país, proyecto); solo aprendizaje/prototipado; México no confirmado explícitamente.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "nebius-builder-program",
+   "usos": [
+    "Fine-tuning corto en H100/B300",
+    "Probar modelos abiertos grandes",
+    "Batch de embeddings"
+   ],
+   "limite": "No rinde para: producción ni monto total garantizado."
+  },
+  {
+   "nombre": "Zed Student Plan — Pro gratis 1 año",
+   "proveedor": "Zed",
+   "categoria": "Estudiante",
+   "beneficio": "Plan Student gratis 1 año: $10 USD/mes en créditos IA dentro de Zed, edit predictions ilimitadas, colaboración en tiempo real.",
+   "valor_usd": 120,
+   "plazo": "1 año desde aprobación",
+   "url": "https://zed.dev/education",
+   "verificado": "2026-12-27",
+   "alertas": "Estudiante universitario verificado 18+, mundial; dominio TecNM por confirmar. Créditos solo dentro de Zed, no API exportable.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "zed-student-plan",
+   "usos": [
+    "Programar tareas con agente IA en el editor",
+    "Pair programming con tu equipo",
+    "Conectar tus propias llaves Gemini/OpenRouter"
+   ],
+   "limite": "No rinde para: usar los créditos fuera de Zed."
+  },
+  {
+   "nombre": "Vercel AI Gateway — $5 USD/mes gratis",
+   "proveedor": "Vercel",
+   "categoria": "API IA",
+   "beneficio": "$5 USD cada mes en crédito AI Gateway para modelos elegibles, con rate limits.",
+   "valor_usd": 5,
+   "plazo": "Mensual recurrente",
+   "url": "https://vercel.com/mattermost/docs/ai-gateway/quick-start",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Requiere verificación con tarjeta (dice que no cobra); México no confirmado.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "vercel-ai-gateway-5",
+   "usos": [
+    "Un solo saldo para varios modelos en tu app",
+    "Prototipar sin llaves por proveedor"
+   ],
+   "limite": "No rinde para: quien no quiera verificar tarjeta."
+  },
+  {
+   "nombre": "Cartesia Free — 20k créditos/mes TTS/STT",
+   "proveedor": "Cartesia",
+   "categoria": "API IA",
+   "beneficio": "Plan Free permanente: 20,000 créditos/mes (≈27 min TTS o ~1h51 STT) + $1/mes para agentes de voz.",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente",
+   "url": "https://www.cartesia.ai/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin licencia comercial en Free; sin overages (se bloquea, no cobra); tarjeta no mencionada (no verificado).",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "cartesia-free",
+   "usos": [
+    "Narraciones para videos escolares",
+    "Prototipo de bot de voz",
+    "Comparar voces vs ElevenLabs"
+   ],
+   "limite": "No rinde para: uso comercial en plan Free."
+  },
+  {
+   "nombre": "GitHub Codespaces estudiantes",
+   "proveedor": "GitHub",
+   "categoria": "Estudiante",
+   "beneficio": "Hasta 180 core-hours/mes en cuenta personal para estudiantes verificados; almacenamiento equivalente a Pro.",
+   "valor_usd": "no verificado",
+   "plazo": "Mientras dure verificación de estudiante",
+   "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/about-github-education-for-students",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere verificación GitHub Education; repos de Classroom se cargan a la organización.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "github-codespaces-estudiantes",
+   "usos": [
+    "Programar desde el navegador sin instalar entorno",
+    "Entorno Linux reproducible para prácticas",
+    "Trabajar igual desde laptop y PC"
+   ],
+   "limite": "No rinde para: cómputo pesado continuo."
+  },
+  {
+   "nombre": "Northflank Sandbox",
+   "proveedor": "Northflank",
+   "categoria": "Hosting",
+   "beneficio": "Gratis: 2 servicios + 2 jobs + 1 base de datos, hasta $20 USD/mes de recursos, siempre encendido.",
+   "valor_usd": 20,
+   "plazo": "Mensual recurrente",
+   "url": "https://northflank.com/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Método de pago válido requerido anti-abuso; riesgo si pasas a pay-as-you-go.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "northflank-sandbox",
+   "usos": [
+    "API/backend 24/7 sin sleep",
+    "Bot de Discord/Telegram",
+    "Cron jobs y demo con BD"
+   ],
+   "limite": "No rinde para: quien no quiera registrar método de pago."
+  },
+  {
+   "nombre": "Deno Deploy Free",
+   "proveedor": "Deno",
+   "categoria": "Hosting",
+   "beneficio": "$0/mes: 1M requests/mes, 20 GiB egress, 10 apps, 5 dominios, 10 h CPU activa, KV 1 GiB.",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente",
+   "url": "https://deno.com/deploy/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Uso personal/proyectos pequeños; apps idle se apagan; sin tarjeta límites restringidos (no detallado).",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "deno-deploy-free",
+   "usos": [
+    "API TypeScript en el edge",
+    "Webhook de bot",
+    "KV para datos simples"
+   ],
+   "limite": "No rinde para: procesos siempre encendidos."
+  },
+  {
+   "nombre": "PythonAnywhere cuenta gratuita",
+   "proveedor": "PythonAnywhere",
+   "categoria": "Hosting",
+   "beneficio": "Hosting Python gratuito para aprender y desplegar proyectos.",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente con límites",
+   "url": "https://blog.pythonanywhere.com/221/",
+   "verificado": "2026-12-27",
+   "alertas": "Desde ene-2026 tareas programadas y MySQL pasan a pago para usuarios nuevos; web apps sin uso expiran al mes.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "pythonanywhere-free",
+   "usos": [
+    "Flask/Django de tarea con enlace público",
+    "Practicar Python desde el navegador"
+   ],
+   "limite": "No rinde para: tareas programadas ni MySQL gratis."
+  },
+  {
+   "nombre": "Akamai Cloud (Linode) $100 de crédito",
+   "proveedor": "Akamai",
+   "categoria": "Nube",
+   "beneficio": "$100 USD de crédito para clientes nuevos, excluye GPU.",
+   "valor_usd": 100,
+   "plazo": "Expira 60 días desde activación",
+   "url": "https://www.linode.com/lp/free-credit-100-5000/",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Método de pago requerido; el exceso y servicios restantes se cobran.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "akamai-linode-100",
+   "usos": [
+    "VPS Linux temporal para prácticas",
+    "Probar Kubernetes (LKE)",
+    "Servidor de proyecto por 2 meses"
+   ],
+   "limite": "No rinde para: dejar servicios encendidos tras el crédito."
+  },
+  {
+   "nombre": "IBM Cloud $200 + Lite/Free",
+   "proveedor": "IBM",
+   "categoria": "Nube",
+   "beneficio": "$200 USD para productos usados en los primeros 30 días + planes Lite/Free.",
+   "valor_usd": 200,
+   "plazo": "30 días el crédito",
+   "url": "https://cloud.ibm.com/docs/overview?topic=overview-tutorial-try-for-free",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Cuenta Pay-As-You-Go con tarjeta para identidad; excedentes se cobran.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "ibm-cloud-200",
+   "usos": [
+    "Probar Watson/IA y BD en la nube",
+    "POC de proyecto",
+    "Servicios Lite sin costo en límites"
+   ],
+   "limite": "No rinde para: olvidar recursos encendidos."
+  },
+  {
+   "nombre": "Azure SQL Database free tier",
+   "proveedor": "Microsoft",
+   "categoria": "Base de datos",
+   "beneficio": "Hasta 10 BD por suscripción: 100,000 vCore-segundos/mes + 32 GB datos + 32 GB backup cada una, renovable mensual.",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual durante la suscripción",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/free-tier?view=azuresql",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Azure for Students Starter no soportado; elige auto-pause al límite para evitar cobros; pausa tras 15 min inactiva; sin SLA.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "azure-sql-free-tier",
+   "usos": [
+    "Backend SQL Server/T-SQL para proyecto",
+    "Practicar BD relacional en nube",
+    "Prototipo de búsqueda vectorial"
+   ],
+   "limite": "No rinde para: suscripción Students Starter."
+  },
+  {
+   "nombre": "Pinecone Starter",
+   "proveedor": "Pinecone",
+   "categoria": "Base de datos",
+   "beneficio": "Plan gratis: 2 GB, 2M write units y 1M read units/mes, 5 índices serverless, AWS us-east-1.",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente",
+   "url": "https://www.pinecone.io/pinecone-answers/",
+   "verificado": "2026-12-27",
+   "alertas": "Al pasar límites se bloquea, no se factura; tarjeta no mencionada.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "pinecone-starter",
+   "usos": [
+    "RAG sobre apuntes y PDFs",
+    "Búsqueda semántica en una app",
+    "Memoria para un agente"
+   ],
+   "limite": "No rinde para: datos grandes o baja latencia desde México."
+  },
+  {
+   "nombre": "Neo4j AuraDB Free",
+   "proveedor": "Neo4j",
+   "categoria": "Base de datos",
+   "beneficio": "1 BD de grafos gratis permanente: 200,000 nodos y 400,000 relaciones, sin tarjeta.",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente",
+   "url": "https://support.neo4j.com:443/s/article/16094506528787-Support-resources-and-FAQ-for-Aura-Free-Tier",
+   "verificado": "2026-12-27",
+   "alertas": "⚠️ Pausa tras 3 días sin escrituras y se borra tras 30 días pausada; sin backup automático.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "neo4j-auradb-free",
+   "usos": [
+    "Practicar grafos y Cypher",
+    "Grafo de conocimiento para IA",
+    "Proyecto de estructuras avanzadas"
+   ],
+   "limite": "No rinde para: guardar datos únicos sin respaldo."
+  },
+  {
+   "nombre": "MEGA Free 20 GB",
+   "proveedor": "MEGA",
+   "categoria": "Almacenamiento",
+   "beneficio": "20 GB con cifrado zero-knowledge, transferencia limitada y versionado.",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente",
+   "url": "https://mega.io/storage",
+   "verificado": "2026-12-27",
+   "alertas": "Cuota de transferencia gratuita limitada; guarda bien la clave de recuperación.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "mega-free-20gb",
+   "usos": [
+    "Respaldo cifrado de proyectos",
+    "Compartir archivos grandes",
+    "Sincronizar PC/laptop/celular"
+   ],
+   "limite": "No rinde para: transferencias grandes frecuentes."
+  },
+  {
+   "nombre": "Filen Free 10 GB",
+   "proveedor": "Filen",
+   "categoria": "Almacenamiento",
+   "beneficio": "10 GB de almacenamiento cifrado extremo a extremo.",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente",
+   "url": "https://filen.io/knowledgebase",
+   "verificado": "2026-12-27",
+   "alertas": "Condiciones de bono/inactividad no verificadas en página oficial abierta.",
+   "nivel": "C",
+   "estado": "permanente",
+   "slug": "filen-free-10gb",
+   "usos": [
+    "Respaldo privado de apuntes",
+    "Sincronizar carpeta de proyectos"
+   ],
+   "limite": "No rinde para: condiciones confirmadas de enlaces públicos."
+  },
+  {
+   "nombre": "JMP Student Edition",
+   "proveedor": "JMP (SAS)",
+   "categoria": "Estudiante",
+   "beneficio": "Licencia gratuita 12 meses renovable sin costo, basada en JMP Pro: estadística y visualización completa.",
+   "valor_usd": "no verificado",
+   "plazo": "12 meses renovable",
+   "url": "https://www.jmp.com/en/academic/licensing-for-students",
+   "verificado": "2026-12-27",
+   "alertas": "Estudiante de institución que otorga grados; verificación por confirmar; Windows/Mac.",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "jmp-student-edition",
+   "usos": [
+    "Probabilidad/estadística e investigación de operaciones",
+    "Análisis exploratorio de datos",
+    "Gráficas para reportes"
+   ],
+   "limite": "No rinde para: uso comercial."
+  },
+  {
+   "nombre": "Abaqus Learning Edition",
+   "proveedor": "Dassault Systèmes",
+   "categoria": "Estudiante",
+   "beneficio": "Gratis personal/educativo: modelos estructurales hasta 1,000 nodos, documentación completa.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin publicada",
+   "url": "https://www.3ds.com/edu/education/students/solutions/abaqus-le",
+   "verificado": "2026-12-27",
+   "alertas": "Solo Windows 64-bit, 10.5 GB, cuenta 3DEXPERIENCE gratuita; no comercial.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "abaqus-learning-edition",
+   "usos": [
+    "Aprender FEA/simulación estructural",
+    "Prácticas de mecánica de materiales"
+   ],
+   "limite": "No rinde para: modelos grandes o uso comercial."
+  },
+  {
+   "nombre": "hide.me Free VPN",
+   "proveedor": "hide.me",
+   "categoria": "VPN",
+   "beneficio": "Datos ilimitados, 8 ubicaciones a elegir, 1 dispositivo, sin registro ni tarjeta.",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente",
+   "url": "https://hide.me/en/free-vpn",
+   "verificado": "2026-12-27",
+   "alertas": "Velocidad restringida en free; streaming solo Premium; México no confirmado.",
+   "nivel": "A",
+   "estado": "permanente",
+   "slug": "hideme-free-vpn",
+   "usos": [
+    "Wi-Fi de escuela y cafeterías",
+    "Elegir país sin cuenta",
+    "Respaldo de Proton/Windscribe"
+   ],
+   "limite": "No rinde para: streaming ni máxima velocidad."
+  },
+  {
+   "nombre": "PrivadoVPN Free",
+   "proveedor": "PrivadoVPN",
+   "categoria": "VPN",
+   "beneficio": "10 GB cada 30 días, 12 ubicaciones, 1 conexión, kill switch.",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente",
+   "url": "https://blog.privadovpn.com/free-vs-premium-privadovpn-whats-the-difference/",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere cuenta; tarjeta no mencionada en oficial.",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "privadovpn-free",
+   "usos": [
+    "VPN de respaldo con elección de servidor",
+    "Protegerte en redes públicas"
+   ],
+   "limite": "No rinde para: uso intensivo de datos."
+  },
+  {
+   "nombre": "AdGuard VPN Free",
+   "proveedor": "AdGuard",
+   "categoria": "VPN",
+   "beneficio": "3 GB/mes, 10 ubicaciones, hasta 2 dispositivos; tras agotar baja la velocidad.",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente",
+   "url": "https://adguard-vpn.com/en/free-vpn.html",
+   "verificado": "2026-12-27",
+   "alertas": "Cupo pequeño; ubicación CDMX en el servicio sin confirmar en plan gratis.",
+   "nivel": "C",
+   "estado": "permanente",
+   "slug": "adguard-vpn-free",
+   "usos": [
+    "Emergencia en Wi-Fi público",
+    "2 dispositivos a la vez"
+   ],
+   "limite": "No rinde para: streaming o uso diario intensivo."
+  },
+  {
+   "nombre": "Daytona — $200 de cómputo gratis",
+   "proveedor": "Daytona",
+   "categoria": "GPU/cómputo",
+   "beneficio": "$200 USD de cómputo gratis incluido, pay-as-you-go por segundo; el saldo gratis no cubre sandboxes GPU",
+   "valor_usd": 200,
+   "plazo": "Sin vencimiento publicado",
+   "url": "https://www.daytona.io/",
+   "verificado": "2026-12-27",
+   "alertas": "Tier 1 solo correo verificado; Tier 2 exige tarjeta + recarga $25; riesgo de cobro solo si agregas método de pago y excedes el crédito; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "daytona-200-computo",
+   "usos": [
+    "Correr agentes o código generado en sandboxes aislados",
+    "Ejecutar scripts largos sin usar tu laptop",
+    "Probar entornos Linux/Windows/macOS",
+    "Automatizar tareas de programación"
+   ],
+   "limite": "El crédito gratis no sirve para sandboxes con GPU."
+  },
+  {
+   "nombre": "E2B Hobby — $100 de crédito",
+   "proveedor": "E2B",
+   "categoria": "GPU/cómputo",
+   "beneficio": "Plan Hobby $0 con $100 USD de crédito único, sesiones hasta 1 hora, 10 sandboxes concurrentes, hasta 8 vCPU y 8 GiB RAM",
+   "valor_usd": 100,
+   "plazo": "Crédito único; vencimiento no publicado",
+   "url": "https://e2b.dev/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Algunas cuentas deben verificar con pago único de $5 con tarjeta (se suma como crédito, no reembolsable); México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "e2b-hobby-100",
+   "usos": [
+    "Intérprete de código para un agente propio",
+    "Ejecutar código no confiable de forma aislada",
+    "Prototipar herramientas de IA",
+    "Análisis de datos puntuales"
+   ],
+   "limite": "Sesiones máximo 1 hora y crédito único, no mensual."
+  },
+  {
+   "nombre": "Civo — $250 de crédito primer mes",
+   "proveedor": "Civo",
+   "categoria": "Nube",
+   "beneficio": "$250 USD de crédito introductorio para cualquier servicio (Kubernetes, VMs, GPU)",
+   "valor_usd": 250,
+   "plazo": "Hasta fin del mes siguiente a su aplicación; agregar tarjeta en 21 días",
+   "url": "https://www.civo.com/docs/faq",
+   "verificado": "2026-12-27",
+   "alertas": "TARJETA crédito/débito obligatoria (no virtuales/prepagadas); si el crédito vence antes de la factura, el uso se cobra a la tarjeta; solo usuarios nuevos; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "civo-250-credito",
+   "usos": [
+    "Levantar un clúster Kubernetes para practicar",
+    "Probar una VM o GPU por un mes",
+    "Desplegar un proyecto escolar",
+    "Aprender k3s en nube real"
+   ],
+   "limite": "Ventana corta y tarjeta obligatoria: pon alarma para apagar todo antes de que venza el crédito."
+  },
+  {
+   "nombre": "Gladia — 50€ en créditos STT",
+   "proveedor": "Gladia",
+   "categoria": "API de voz",
+   "beneficio": "50€ en créditos para cuentas nuevas, ~294 h de transcripción async o ~142 h en tiempo real según la página oficial",
+   "valor_usd": "no verificado",
+   "plazo": "Válidos 1 año",
+   "url": "https://www.gladia.io/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Entrenamiento de modelos activado por defecto en Free (opt-out disponible); no activar auto-recarga; tarjeta no mencionada para el crédito inicial; México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "gladia-50-creditos",
+   "usos": [
+    "Transcribir clases y grabaciones",
+    "Subtitular videos",
+    "Diarización: identificar quién habla",
+    "Traducción y resumen de audio"
+   ],
+   "limite": "Revisa el opt-out de entrenamiento antes de subir audios sensibles."
+  },
+  {
+   "nombre": "Evoland 2 gratis en Steam (Lenovo)",
+   "proveedor": "Lenovo Legion",
+   "categoria": "Juegos",
+   "beneficio": "Voucher de Gamesplanet canjeable por clave de Steam de Evoland 2 para quedártelo; solo 9,500 claves",
+   "valor_usd": "no verificado",
+   "plazo": "Abre 2026-12-30 09:00 Mexicali; hasta agotar",
+   "url": "https://gaming.lenovo.com/game-key-drops/post/evoland-2---game-key-drop-hygM5g1eose8A6Z",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; requiere cuenta Legion Gaming Community + Twitch con correo verificado y canje en Gamesplanet; drops anteriores se agotaron en menos de 3 horas",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "evoland-2-lenovo-steam",
+   "usos": [
+    "Jugar un RPG que cambia de género y era gráfica por época",
+    "Sumarlo permanente a tu biblioteca de Steam",
+    "Jugarlo en laptop modesta"
+   ],
+   "limite": "Cupo de 9,500 claves con cola: entra a las 09:00 en punto el 30 dic."
+  },
+  {
+   "nombre": "Unreal Engine gratis",
+   "proveedor": "Epic Games",
+   "categoria": "Diseño/video",
+   "beneficio": "Motor completo gratis para estudiantes, hobbyists y empresas con menos de $1M USD de ingresos anuales; incluye código fuente",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente mientras se cumplan los umbrales",
+   "url": "https://www.unrealengine.com:443/license-5.8",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta ni verificación de estudiante; royalty 5% solo si un juego supera $1M USD de ingresos de por vida",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "unreal-engine-gratis",
+   "usos": [
+    "Crear un juego 3D para tu portafolio",
+    "Practicar C++ con el código fuente del motor",
+    "Renders y video lineal",
+    "Prototipar simulaciones o gemelos digitales"
+   ],
+   "limite": "Proyectos pesados piden PC fuerte; tu RX 6500 XT sirve para aprender, no para escenas AAA."
+  },
+  {
+   "nombre": "Microsoft Applied Skills",
+   "proveedor": "Microsoft Learn",
+   "categoria": "Cursos",
+   "beneficio": "Microcredenciales gratuitas evaluadas con laboratorio interactivo (ej. IA con Azure Database for PostgreSQL, lab de 2 h)",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de cierre publicada; reintento tras 72 h",
+   "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/build-ai-powered-solutions-by-using-microsoft-azure-database-for-postgresql",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere cuenta Microsoft al hacerlo; sin tarjeta indicada; algunas credenciales solo en inglés; no confundir con certificaciones por examen de pago",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "microsoft-applied-skills",
+   "usos": [
+    "Credencial verificable para CV y LinkedIn",
+    "Practicar Azure + PostgreSQL + RAG sin pagar examen",
+    "Prepararte para certificaciones de rol"
+   ],
+   "limite": "Es microcredencial por habilidad, no la certificación completa de rol."
+  },
+  {
+   "nombre": "Bolt.new Free — 1M tokens/mes",
+   "proveedor": "Bolt (StackBlitz)",
+   "categoria": "API IA",
+   "beneficio": "Plan Free: hasta 300K tokens/día y 1 millón/mes para crear apps con IA; resetea el día 1 UTC sin rollover",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente",
+   "url": "https://support.bolt.new/account/tokens",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; sitios publicados con branding y límites del plan Free; México no confirmado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "bolt-new-free",
+   "usos": [
+    "Prototipar una web o app escolar",
+    "Generar landing pages",
+    "Publicar un demo rápido"
+   ],
+   "limite": "1M tokens/mes se va rápido iterando; úsalo para prototipos, no producción."
+  },
+  {
+   "nombre": "GitHub Copilot Free",
+   "proveedor": "GitHub",
+   "categoria": "API IA",
+   "beneficio": "Plan Free: 2,000 completions/mes y asignación de GitHub AI Credits, selección automática de modelo",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente",
+   "url": "https://docs.github.com/api/article?pathname=/en/copilot/get-started/plans",
+   "verificado": "2026-12-27",
+   "alertas": "Solo cuentas individuales sin Copilot por organización; como estudiante verificado te conviene más Copilot Student del Student Pack",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "github-copilot-free",
+   "usos": [
+    "Autocompletado en VS Code",
+    "Chat para explicar errores",
+    "Ediciones asistidas de código"
+   ],
+   "limite": "Muy por debajo de Copilot Student: si verificas el Student Pack, usa ese."
+  },
+  {
+   "nombre": "Z.ai — modelos GLM Flash gratis",
+   "proveedor": "Z.AI",
+   "categoria": "API IA",
+   "beneficio": "GLM-4.7-Flash, GLM-4.5-Flash y GLM-4.6V-Flash (visión) a $0 por token según precios oficiales",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha publicada",
+   "url": "https://docs.z.ai/guides/overview/pricing?utm_source=chatgpt.com",
+   "verificado": "2026-12-27",
+   "alertas": "Modelos de generación anterior; límites de velocidad y tarjeta no confirmados en la página; México no confirmado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "zai-glm-flash-gratis",
+   "usos": [
+    "Chatbot o prototipo sin costo por token",
+    "Clasificar texto",
+    "Visión básica con GLM-4.6V-Flash",
+    "Respaldo cuando se agoten otros free tiers"
+   ],
+   "limite": "Límites de velocidad no publicados: no lo dejes como única API de algo importante."
+  },
+  {
+   "nombre": "Firecrawl Free — 1,000 créditos/mes",
+   "proveedor": "Firecrawl",
+   "categoria": "API búsqueda IA",
+   "beneficio": "1,000 créditos/mes (≈1,000 páginas scrapeadas o 500 búsquedas), 2 requests concurrentes, sin tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente, sin rollover",
+   "url": "https://www.firecrawl.dev/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta; no activar pay-as-you-go para evitar cobros; formatos JSON/pregunta cuestan créditos extra; México no confirmado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "firecrawl-free",
+   "usos": [
+    "Convertir páginas a Markdown para un LLM",
+    "Alimentar un RAG con sitios web",
+    "Extraer datos para tareas",
+    "Monitorear cambios en una página"
+   ],
+   "limite": "1,000 créditos/mes y solo 2 en paralelo: para proyectos personales, no scraping masivo."
+  },
+  {
+   "nombre": "Qdrant Cloud Free Tier",
+   "proveedor": "Qdrant",
+   "categoria": "Base de datos",
+   "beneficio": "Gratis permanente: un nodo 0.5 vCPU / 1 GB RAM / 4 GB disco + inferencia gratis en modelos seleccionados",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente según pricing",
+   "url": "https://qdrant.tech/pricing/",
+   "verificado": "2026-12-27",
+   "alertas": "La página cloud indica agregar tarjeta para crear el clúster gratis y suspensión por inactividad: verificar antes de registrarse; México no confirmado",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "qdrant-cloud-free",
+   "usos": [
+    "RAG con tus apuntes y documentos",
+    "Búsqueda semántica en un proyecto",
+    "Prototipo de recomendaciones",
+    "Practicar embeddings"
+   ],
+   "limite": "Un solo nodo sin alta disponibilidad y posible tarjeta al crear el clúster."
+  },
+  {
+   "nombre": "Asana Starter estudiantes 12 meses",
+   "proveedor": "Asana",
+   "categoria": "Estudiante",
+   "beneficio": "100% de descuento por 12 meses en Starter, hasta 50 asientos, estudiantes 18+ verificados por Goodstack",
+   "valor_usd": "no verificado",
+   "plazo": "12 meses desde activación",
+   "url": "https://asana.com/industry/students",
+   "verificado": "2026-12-27",
+   "alertas": "TARJETA requerida en checkout aunque no cobra al inicio; al vencer cobra precio vigente si no cancelas; pide credencial o constancia",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "asana-starter-estudiantes",
+   "usos": [
+    "Organizar un proyecto en equipo de hasta 50 personas",
+    "Seguimiento de tareas y entregas de varias materias",
+    "Coordinar un club u organización estudiantil"
+   ],
+   "limite": "Renovación con cobro al mes 12: apunta cancelar antes si no lo vas a pagar."
+  },
+  {
+   "nombre": "Databricks Academy + Free Edition",
+   "proveedor": "Databricks",
+   "categoria": "Cursos",
+   "beneficio": "Cursos en línea gratuitos en Databricks Academy y Free Edition completamente gratis para practicar",
+   "valor_usd": "no verificado",
+   "plazo": "Sin vencimiento publicado",
+   "url": "https://www.databricks.com/resources/student-resources",
+   "verificado": "2026-12-27",
+   "alertas": "Requiere registro al usarlo; exámenes de certificación no incluidos gratis",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "databricks-academy-free",
+   "usos": [
+    "Aprender fundamentos de datos e IA",
+    "Practicar notebooks y pipelines en Free Edition",
+    "Preparar una certificación futura",
+    "Proyecto de datos para portafolio"
+   ],
+   "limite": "Formación y práctica gratis; la certificación formal es examen de pago."
+  },
+  {
+   "nombre": "Salesforce Trailhead",
+   "proveedor": "Salesforce",
+   "categoria": "Cursos",
+   "beneficio": "Plataforma de aprendizaje gratuita: módulos, proyectos, superbadges y Playground de práctica sin cuenta CRM",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente",
+   "url": "https://www.salesforce.com/blog/what-is-trailhead/?bc=WA",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta indicada; las insignias no son certificación oficial (examen aparte)",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "salesforce-trailhead",
+   "usos": [
+    "Aprender Salesforce admin y desarrollo",
+    "Practicar en un org seguro",
+    "Ruta de agentes de IA",
+    "Perfil Trailblazer para CV"
+   ],
+   "limite": "Insignias de aprendizaje, no certificación; el examen formal se paga aparte."
+  },
+  {
+   "nombre": "Juegos PC diciembre con Prime (Amazon Luna)",
+   "proveedor": "Amazon Luna",
+   "categoria": "Juegos",
+   "beneficio": "Con Prime: reclamar y conservar Bloodshed, Warhammer 40,000: Space Marine Master Crafted, ABRISS, The Coma 2B, Unrailed! y Construction Simulator 3 desde 2026-12-29",
+   "valor_usd": "no verificado",
+   "plazo": "Diciembre 2026; cierres por juego no verificados en oficial",
+   "url": "https://www.amazongamestudios.com/es-mx/news/articles/luna-december-2026",
+   "verificado": "2026-12-27",
+   "alertas": "REQUIERE Amazon Prime de paga (o prueba con renovación automática); elegibilidad de reclamos PC con Prime México no confirmada en el anuncio oficial; streaming Luna no disponible en México",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "amazon-luna-juegos-prime-diciembre",
+   "usos": [
+    "Space Marine remasterizado con DLC en Epic",
+    "FPS retro Bloodshed",
+    "Co-op caótico de trenes en Unrailed!",
+    "Construction Simulator 3 en GOG sin DRM"
+   ],
+   "limite": "Solo rinde si ya pagas Prime; contratar Prime solo por esto se come el valor."
+  },
+  {
+   "nombre": "Brave Search API — $5/mes",
+   "proveedor": "Brave",
+   "categoria": "API búsqueda IA",
+   "beneficio": "$5 USD en créditos gratis cada mes (≈1,000 búsquedas/mes a $5 por 1,000 requests)",
+   "valor_usd": 5,
+   "plazo": "Mensual recurrente, no acumula",
+   "url": "https://api-dashboard.search.brave.com/documentation/pricing",
+   "verificado": "2026-12-27",
+   "alertas": "TARJETA requerida como anti-fraude; poner prepago en $0 y límite de uso para no pagar; cuidado con auto-recarga; México no confirmado",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "brave-search-api-5",
+   "usos": [
+    "Búsqueda web para un agente",
+    "Grounding con noticias",
+    "Buscador propio"
+   ],
+   "limite": "Valor bajo y pide tarjeta: Tavily/Exa sin tarjeta rinden más."
+  },
+  {
+   "nombre": "LangSmith Developer — 5,000 trazas/mes",
+   "proveedor": "LangChain",
+   "categoria": "API IA",
+   "beneficio": "Organizaciones personales: 5,000 trazas gratis/mes hasta agregar tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente",
+   "url": "https://docs.langchain.com/langsmith/billing",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta solo se limita; al agregar tarjeta el exceso se cobra; México no confirmado",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "langsmith-developer",
+   "usos": [
+    "Depurar un agente LangChain",
+    "Ver prompts y respuestas",
+    "Evaluar salidas del modelo"
+   ],
+   "limite": "Solo útil si ya usas LangChain; 5,000 trazas/mes es poco para producción."
+  },
+  {
+   "nombre": "XENO PULSE + Mangyoku Fever gratis (itch.io)",
+   "proveedor": "itch.io / Big Vacuole",
+   "categoria": "Juegos",
+   "beneficio": "Ediciones completas de Windows de ambos juegos al 100% off para quedártelos",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2027-01-01 07:59 Mexicali",
+   "url": "https://itch.io/s/245808/big-vacuole-holiday-giveaway-100-off",
+   "verificado": "2026-12-27",
+   "alertas": "Cuenta gratuita de itch.io; sin tarjeta (reclamo $0 sin aporte opcional); solo Windows",
+   "nivel": "C",
+   "estado": "por_vencer",
+   "slug": "xeno-pulse-itchio-gratis",
+   "usos": [
+    "Carreras antigravedad tipo F-Zero/Wipeout",
+    "Partidas LAN/online con amigos",
+    "Pachinko arcade japonés en el segundo título"
+   ],
+   "limite": "Indie de valor bajo; cero fricción, pero no es un AAA."
+  },
+  {
+   "nombre": "Bitdefender Antivirus Free",
+   "proveedor": "Bitdefender",
+   "categoria": "Software gratis",
+   "beneficio": "Antivirus gratuito para Windows sin trials: escaneo, Advanced Threat Defense, protección web y ransomware básico",
+   "valor_usd": "no verificado",
+   "plazo": "Sin vencimiento publicado",
+   "url": "https://www.bitdefender.com/pages/consumer/en/new/av-free",
+   "verificado": "2026-12-27",
+   "alertas": "Solo Windows; requiere cuenta Bitdefender Central al instalar; funciones avanzadas de pago",
+   "nivel": "C",
+   "estado": "permanente",
+   "slug": "bitdefender-antivirus-free",
+   "usos": [
+    "Segunda capa en PC/laptop Windows",
+    "Escanear descargas",
+    "Protección web contra phishing"
+   ],
+   "limite": "Windows Defender ya cubre lo básico: valor incremental bajo."
+  }
+ ],
+ "certificaciones": [
+  {
+   "nombre": "SAP Joule Studio Developer (C_JSD) gratis",
+   "proveedor": "SAP",
+   "categoria": "Certificación",
+   "beneficio": "1 intento de certificación sin costo + sistema de práctica preconfigurado 24 h + roleplay con IA, sin SAP Learning Hub.",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar voucher a más tardar 2026-12-31",
+   "url": "https://learning.sap.com/helpcenter/certification-support/free-joule-studio",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta ni renovación; sin restricción de geografía (válido desde México). Al activar la práctica corren 24 h para ejercicios + examen; un solo intento.",
+   "nivel": "A",
+   "estado": "por_vencer",
+   "slug": "sap-joule-studio-certificacion-gratis",
+   "usos": [
+    "Construir agentes empresariales en Joule Studio",
+    "Credencial SAP para LinkedIn/CV",
+    "Práctica hands-on sin cuenta BTP propia"
+   ],
+   "limite": "No rinde para: quien no vaya a tocar SAP; no es certificación general de IA/ML."
+  },
+  {
+   "nombre": "Oracle OCI Foundations + Architect Associate gratis",
+   "proveedor": "Oracle University",
+   "categoria": "Certificación",
+   "beneficio": "Todas las certificaciones Foundations (curso + examen) gratis y también curso + examen de OCI Architect Associate; incluye Agentic AI Foundations. Credencial válida 24 meses.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin publicada",
+   "url": "https://blogs.oracle.com/oracleuniversity/oci-certification-learning-paths-and-exams-2026-updates-now-available",
+   "verificado": "2026-12-27",
+   "alertas": "Sin tarjeta, sin renovación sorpresa, sin requisito de estudiante o empresa. Niveles Professional son de pago.",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "oracle-oci-certificaciones-gratis",
+   "usos": [
+    "Primera certificación cloud para el CV",
+    "Base transferible a AWS/Azure",
+    "Ruta de agentes de IA",
+    "Preparación para prácticas cloud/DevOps"
+   ],
+   "limite": "No rinde para: especialización profunda ni como único diferenciador frente a AWS/Azure."
+  },
+  {
+   "nombre": "AWS Student Rewards (Builder Center)",
+   "proveedor": "AWS",
+   "categoria": "Estudiante",
+   "beneficio": "Al verificar estudiante: 1 año de AWS Skill Builder (900+ cursos y labs). 7 badges = $10 USD en créditos, 14 = $20 USD más, 21 = voucher de $100 USD para certificación AWS (Cloud o AI Practitioner).",
+   "valor_usd": 130,
+   "plazo": "Sin fecha de fin publicada; voucher exige 21 badges",
+   "url": "https://builder.aws.com/student-rewards",
+   "verificado": "2026-12-27",
+   "alertas": "Verificación SheerID con correo escolar; sin tarjeta para aprender. México no excluido, pero depende de que SheerID valide la institución.",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "aws-student-rewards",
+   "usos": [
+    "Presentar Cloud/AI Practitioner sin pagar el examen",
+    "Labs para proyectos de la carrera",
+    "Créditos AWS para experimentar",
+    "Perfil público en Builder Center"
+   ],
+   "limite": "No rinde para: certificación inmediata sin actividad en la comunidad (21 badges)."
+  },
+  {
+   "nombre": "AWS Microcredentials gratis",
+   "proveedor": "AWS",
+   "categoria": "Certificación",
+   "beneficio": "Evaluaciones hands-on cronometradas en AWS real, gratis sin suscripción, con badge Credly (Serverless, Agentic AI, MLOps, Data Analytics).",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin publicada",
+   "url": "https://aws.amazon.com/blogs/training-and-certification/prove-your-data-analytics-skills-three-new-microcredentials-now-available",
+   "verificado": "2026-12-27",
+   "alertas": "Nivel intermedio; no sustituye AWS Certification.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "aws-microcredentials",
+   "usos": [
+    "Demostrar habilidad práctica con badge verificable",
+    "Practicar en AWS real sin pagar"
+   ],
+   "limite": "No rinde para: principiantes ni como sustituto de certificación AWS."
+  },
+  {
+   "nombre": "Microsoft Applied Skills gratis",
+   "proveedor": "Microsoft Learn",
+   "categoria": "Certificación",
+   "beneficio": "Microcredenciales gratuitas por laboratorio en navegador (Power Automate, Copilot Studio, Entra ID); reintento tras 72 h.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin publicada",
+   "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/create-and-manage-automated-processes-with-power-automate/",
+   "verificado": "2026-12-27",
+   "alertas": "No es certificación role-based completa.",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "microsoft-applied-skills",
+   "usos": [
+    "Credencial práctica para CV/LinkedIn",
+    "Aprender Power Automate/Copilot Studio haciendo"
+   ],
+   "limite": "No rinde para: quien necesite peso de certificación Microsoft completa."
+  },
+  {
+   "nombre": "Claude Academy (Anthropic)",
+   "proveedor": "Anthropic",
+   "categoria": "Cursos",
+   "beneficio": "Cursos gratis (Claude 101, Claude Code, MCP, API, AI Fluency) con badge verificable sin expiración.",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin publicada",
+   "url": "https://academy.claude.com/help",
+   "verificado": "2026-12-27",
+   "alertas": "No es certificación (las certificaciones son de pago, solo partners).",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "claude-academy",
+   "usos": [
+    "Aprender Claude Code y MCP con badge",
+    "Base para proyectos con agentes"
+   ],
+   "limite": "No rinde para: acreditarse como «Claude Certified»."
+  },
+  {
+   "nombre": "AWS Cloud Practitioner/AI Practitioner voucher",
+   "proveedor": "AWS",
+   "categoria": "Certificación",
+   "beneficio": "Voucher $100 examen tras 21 badges + Skill Builder Premium 12 meses, SheerID",
+   "url": "https://builder.aws.com/student-rewards",
+   "nivel": "S",
+   "slug": "aws-cloud-practitioner-ai-practitioner-voucher",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "AWS Academy voucher",
+   "proveedor": "AWS",
+   "categoria": "Certificación",
+   "beneficio": "Institución miembro puede dar voucher 100%",
+   "url": "https://aws.amazon.com/training/awsacademy/faq",
+   "nivel": "S",
+   "slug": "aws-academy-voucher",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "MongoDB Associate",
+   "proveedor": "MongoDB",
+   "categoria": "Certificación",
+   "beneficio": "Examen gratis estudiantes tras Learning Path",
+   "url": "https://learn.mongodb.com/pages/mongodb-database-administrator-exam",
+   "nivel": "S",
+   "slug": "mongodb-associate",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "CCNA descuento NetAcad",
+   "proveedor": "Cisco",
+   "categoria": "Certificación",
+   "beneficio": "Descuento examen lista $300 tras CCNA 3 ENSA",
+   "url": "https://www.netacad.com/resources/program-info/certification-discount-information",
+   "nivel": "S",
+   "slug": "ccna-descuento-netacad",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "OCI Foundations",
+   "proveedor": "Oracle",
+   "categoria": "Certificación",
+   "beneficio": "Gratis total curso y examen",
+   "url": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-foundations-associate-2026/163541",
+   "nivel": "A",
+   "slug": "oci-foundations",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "OCI AI Foundations",
+   "proveedor": "Oracle",
+   "categoria": "Certificación",
+   "beneficio": "Gratis total examen",
+   "url": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-ai-foundations-associate-oci-exam-subscription/131280",
+   "nivel": "A",
+   "slug": "oci-ai-foundations",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Microsoft Fundamentals descuento estudiante",
+   "proveedor": "Microsoft",
+   "categoria": "Certificación",
+   "beneficio": "AZ-900/AI-901/DP-900/SC-900/PL-300 precio académico",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/student-discounts",
+   "nivel": "A",
+   "slug": "microsoft-fundamentals-descuento-estudiante",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Google Career Certificates",
+   "proveedor": "Google",
+   "categoria": "Certificación",
+   "beneficio": "$49/mes Coursera, ayuda financiera",
+   "url": "https://grow.google/certificates",
+   "nivel": "A",
+   "slug": "google-career-certificates",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "JNCIA-Junos",
+   "proveedor": "Juniper",
+   "categoria": "Certificación",
+   "beneficio": "75% descuento a ~$50 tras curso gratis",
+   "url": "https://networking-training.hpe.com",
+   "nivel": "A",
+   "slug": "jncia-junos",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "GitHub Foundations/Copilot voucher",
+   "proveedor": "GitHub",
+   "categoria": "Certificación",
+   "beneficio": "Voucher gratis examen $99 vía Student Pack",
+   "url": "https://learn.github.com/credentials",
+   "nivel": "A",
+   "slug": "github-foundations-copilot-voucher",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Terraform Associate",
+   "proveedor": "HashiCorp",
+   "categoria": "Certificación",
+   "beneficio": "Examen $70.50",
+   "url": "https://docs.hashicorp.com/certifications/terraform-associate",
+   "nivel": "A",
+   "slug": "terraform-associate",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "RHCSA Red Hat Academy",
+   "proveedor": "Red Hat",
+   "categoria": "Certificación",
+   "beneficio": "Descuento si institución es Academy",
+   "url": "https://rhtapps.redhat.com/academy",
+   "nivel": "A",
+   "slug": "rhcsa-red-hat-academy",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "freeCodeCamp",
+   "proveedor": "freeCodeCamp",
+   "categoria": "Certificación",
+   "beneficio": "Gratis verificadas",
+   "url": "https://www.freecodecamp.org/espanol/",
+   "nivel": "A",
+   "slug": "freecodecamp",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "HackerRank Skills",
+   "proveedor": "HackerRank",
+   "categoria": "Certificación",
+   "beneficio": "Gratis con certificado",
+   "url": "https://help.hackerrank.com/articles/2563639100",
+   "nivel": "A",
+   "slug": "hackerrank-skills",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "DataCamp 3 meses",
+   "proveedor": "DataCamp",
+   "categoria": "Certificación",
+   "beneficio": "3 meses gratis Student Pack",
+   "url": "https://www.datacamp.com/github-students",
+   "nivel": "A",
+   "slug": "datacamp-3-meses",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Ayuda financiera Coursera",
+   "proveedor": "Coursera",
+   "categoria": "Certificación",
+   "beneficio": "Descuento a certificado",
+   "url": "https://www.coursera.support/s/article/learner-000001455",
+   "nivel": "A",
+   "slug": "ayuda-financiera-coursera",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Ayuda financiera edX",
+   "proveedor": "edX",
+   "categoria": "Certificación",
+   "beneficio": "Descuento certificado verificado",
+   "url": "https://support.edx.org/hc/en-us/articles/215167857-What-does-it-cost-to-take-a-course",
+   "nivel": "A",
+   "slug": "ayuda-financiera-edx",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "SAS estudiantes",
+   "proveedor": "SAS",
+   "categoria": "Certificación",
+   "beneficio": "Examen $75",
+   "url": "https://www.sas.com/en_my/learn/academic-programs/resources/academic-discounts.html",
+   "nivel": "A",
+   "slug": "sas-estudiantes",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "IBM SkillsBuild",
+   "proveedor": "IBM",
+   "categoria": "Certificación",
+   "beneficio": "Gratis 1000+ cursos",
+   "url": "https://skillsbuild.org/about",
+   "nivel": "B",
+   "slug": "ibm-skillsbuild",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Databricks badges",
+   "proveedor": "Databricks",
+   "categoria": "Certificación",
+   "beneficio": "Badge gratis",
+   "url": "https://www.databricks.com/learn/training/certification",
+   "nivel": "B",
+   "slug": "databricks-badges",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Snowflake Essentials",
+   "proveedor": "Snowflake",
+   "categoria": "Certificación",
+   "beneficio": "Gratis badges Credly",
+   "url": "https://www.snowflake.com/en/resources/learn/snowflake-essentials-training/",
+   "nivel": "B",
+   "slug": "snowflake-essentials",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "NVIDIA DLI",
+   "proveedor": "NVIDIA",
+   "categoria": "Certificación",
+   "beneficio": "Certificado cursos selectos",
+   "url": "https://www.nvidia.com/en-us/training/self-paced-courses",
+   "nivel": "B",
+   "slug": "nvidia-dli",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Fortinet NSE 3",
+   "proveedor": "Fortinet",
+   "categoria": "Certificación",
+   "beneficio": "Curso y examen gratis en práctica",
+   "url": "https://www.fortinet.com/uk/training-certification",
+   "nivel": "B",
+   "slug": "fortinet-nse-3",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Kaggle Learn",
+   "proveedor": "Kaggle",
+   "categoria": "Certificación",
+   "beneficio": "Gratis certificado por curso",
+   "url": "https://www.kaggle.com/learn-course-certificates",
+   "nivel": "B",
+   "slug": "kaggle-learn",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "SOLIDWORKS CSWA/CSWP",
+   "proveedor": "SOLIDWORKS",
+   "categoria": "Certificación",
+   "beneficio": "$60/año incluye CSWA y CSWP",
+   "url": "https://www.solidworks.com/product/students",
+   "nivel": "B",
+   "slug": "solidworks-cswa-cswp",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Platzi cursos gratis",
+   "proveedor": "Platzi",
+   "categoria": "Certificación",
+   "beneficio": "Selección gratis con certificado",
+   "url": "https://platzi.com/blog/cursos-gratis/",
+   "nivel": "B",
+   "slug": "platzi-cursos-gratis",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "EDteam cursos gratis",
+   "proveedor": "EDteam",
+   "categoria": "Certificación",
+   "beneficio": "Gratis con certificado",
+   "url": "https://ed.team/blog/que-puedes-estudiar-completamente-gratis-en-edteam-incluye-certificado",
+   "nivel": "B",
+   "slug": "edteam-cursos-gratis",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Capacítate para el Empleo",
+   "proveedor": "Fundación Carlos Slim",
+   "categoria": "Certificación",
+   "beneficio": "Gratis certificado de ruta",
+   "url": "https://capacitateparaelempleo.org/interna-ruta/10",
+   "nivel": "B",
+   "slug": "capacitate-para-el-empleo",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Adobe Certified Professional",
+   "proveedor": "Adobe",
+   "categoria": "Certificación",
+   "beneficio": "Examen ~$150 posible descuento escolar",
+   "url": "https://certifiedprofessional.adobe.com/en/faq",
+   "nivel": "B",
+   "slug": "adobe-certified-professional",
+   "estado": "hoy"
+  }
+ ],
+ "pasantias": [
+  {
+   "nombre": "Qualcomm Intern SoC Tijuana",
+   "proveedor": "Qualcomm",
+   "categoria": "Pasantía",
+   "beneficio": "Presencial Tijuana sin visa",
+   "url": "https://careers.qualcomm.com/careers/job/446722688529?domain=qualcomm.com",
+   "nivel": "S",
+   "slug": "qualcomm-intern-soc-tijuana",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Practicante Innovación Digital Mexicali",
+   "proveedor": "Collins Aerospace",
+   "categoria": "Pasantía",
+   "beneficio": "Presencial Mexicali ISC desde 5.º semestre",
+   "url": "https://careers.rtx.com/global/en/job/01894104/Practicante-de-Innovación-Digital-1er-turno-En-sitio-Aeroestructuras",
+   "nivel": "S",
+   "slug": "practicante-innovacion-digital-mexicali",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Practicante Informática Avionics",
+   "proveedor": "Collins Aerospace",
+   "categoria": "Pasantía",
+   "beneficio": "Mexicali apoyo semanal",
+   "url": "https://careers.rtx.com/global/en/job/RAYTGLOBAL01891894EXTERNALENGLOBAL/Practicante-de-Informática-1er-turno-Avionics",
+   "nivel": "S",
+   "slug": "practicante-informatica-avionics",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Practicantes IT Mexicali",
+   "proveedor": "Skyworks",
+   "categoria": "Pasantía",
+   "beneficio": "Medio tiempo con apoyo 5.º-7.º semestre",
+   "url": "https://www.skyworksinc.com/Articles/Careers-Mexicali-FAQs",
+   "nivel": "S",
+   "slug": "practicantes-it-mexicali",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Encora Spark remoto",
+   "proveedor": "Encora",
+   "categoria": "Pasantía",
+   "beneficio": "Remoto México 6 meses con beca",
+   "url": "https://builtin.com/job/encora-spark-software-engineer-intern/2677333",
+   "nivel": "S",
+   "slug": "encora-spark-remoto",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Amazon SDE Intern",
+   "proveedor": "Amazon",
+   "categoria": "Pasantía",
+   "beneficio": "Zapopan sin visa",
+   "url": "https://www.amazon.jobs/en/jobs/10574927",
+   "nivel": "S",
+   "slug": "amazon-sde-intern",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Oracle Intern SWE",
+   "proveedor": "Oracle",
+   "categoria": "Pasantía",
+   "beneficio": "Zapopan inicio jul 2027",
+   "url": "https://careers.oracle.com",
+   "nivel": "S",
+   "slug": "oracle-intern-swe",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "LFX/CNCF Mentorship",
+   "proveedor": "Linux Foundation",
+   "categoria": "Pasantía",
+   "beneficio": "Remoto pagado México $3,500 USD aplicaciones feb 2027",
+   "url": "https://mentorship.linuxfoundation.org/docs/stipends/stipend-amounts",
+   "nivel": "S",
+   "slug": "lfx-cncf-mentorship",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Practicante Avionics",
+   "proveedor": "Gulfstream",
+   "categoria": "Pasantía",
+   "beneficio": "Presencial Mexicali",
+   "url": "https://jobfeed.gulfstream.com/job/Mexicali-Practicante-%28Avionics%29-BCN/1426690200/",
+   "nivel": "A",
+   "slug": "practicante-avionics",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Bosch Intern Mexicali",
+   "proveedor": "Bosch",
+   "categoria": "Pasantía",
+   "beneficio": "30 h/sem $8,000 MXN/mes inglés avanzado",
+   "url": "https://www.bosch.com.mx/carreras/",
+   "nivel": "A",
+   "slug": "bosch-intern-mexicali",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Intel Intern Guadalajara",
+   "proveedor": "Intel",
+   "categoria": "Pasantía",
+   "beneficio": "Híbrido silicio/AI",
+   "url": "https://www.intel-jobs.com/en/job/guadalajara/silicon-design-flows-and-methodology-intern/41147/100626777120",
+   "nivel": "A",
+   "slug": "intel-intern-guadalajara",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "IBM Intern Guadalajara",
+   "proveedor": "IBM",
+   "categoria": "Pasantía",
+   "beneficio": "Automatización/QA",
+   "url": "https://www.ibm.com/careers/search",
+   "nivel": "A",
+   "slug": "ibm-intern-guadalajara",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "HP Intern México",
+   "proveedor": "HP",
+   "categoria": "Pasantía",
+   "beneficio": "1 año pagado Tlaquepaque",
+   "url": "https://apply.hp.com/careers/job/44750387",
+   "nivel": "A",
+   "slug": "hp-intern-mexico",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "SAP Intern México",
+   "proveedor": "SAP",
+   "categoria": "Pasantía",
+   "beneficio": "18 meses híbrido MTY/CDMX",
+   "url": "https://jobs.sap.com",
+   "nivel": "A",
+   "slug": "sap-intern-mexico",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "MLH Fellowship",
+   "proveedor": "MLH",
+   "categoria": "Pasantía",
+   "beneficio": "Remoto 12 semanas Spring 2027",
+   "url": "https://fellowship.mlh.com/programs/open-source",
+   "nivel": "A",
+   "slug": "mlh-fellowship",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Google Summer of Code 2027",
+   "proveedor": "Google",
+   "categoria": "Pasantía",
+   "beneficio": "Remoto pagado $750-$3,000 USD aplicaciones marzo",
+   "url": "https://developers.google.com/open-source/gsoc/help/student-stipends",
+   "nivel": "A",
+   "slug": "google-summer-of-code-2027",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Summer of Bitcoin",
+   "proveedor": "Summer of Bitcoin",
+   "categoria": "Pasantía",
+   "beneficio": "Remoto pagado aplicaciones feb",
+   "url": "https://www.summerofbitcoin.org/how-it-works",
+   "nivel": "A",
+   "slug": "summer-of-bitcoin",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Residencia Profesional TecNM",
+   "proveedor": "TecNM Mexicali",
+   "categoria": "Pasantía",
+   "beneficio": "10 créditos 500 h",
+   "url": "https://mexicali.tecnm.mx/departamentos/Residencia/residencias.html",
+   "nivel": "A",
+   "slug": "residencia-profesional-tecnm",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Honeywell Practicante Mexicali",
+   "proveedor": "Honeywell",
+   "categoria": "Pasantía",
+   "beneficio": "~$5,400 MXN/mes esperar IT",
+   "url": "https://www.honeywell.com/us/en/careers",
+   "nivel": "B",
+   "slug": "honeywell-practicante-mexicali",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Salesforce Futureforce",
+   "proveedor": "Salesforce",
+   "categoria": "Pasantía",
+   "beneficio": "1 año CDMX part-time",
+   "url": "https://www.salesforce.com/company/careers/university-recruiting/summer-internship.html",
+   "nivel": "B",
+   "slug": "salesforce-futureforce",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "KPMG Becarios",
+   "proveedor": "KPMG México",
+   "categoria": "Pasantía",
+   "beneficio": "Desde 4.º semestre incl. IT",
+   "url": "https://kpmg.com/mx/es/carrera/programa-de-becarios-y-becarias.html",
+   "nivel": "B",
+   "slug": "kpmg-becarios",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "PwC Future Ready",
+   "proveedor": "PwC México",
+   "categoria": "Pasantía",
+   "beneficio": "Remunerado CDMX/MTY",
+   "url": "https://www.pwc.com/mx/es/programa-future-ready.html",
+   "nivel": "B",
+   "slug": "pwc-future-ready",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Get on Board",
+   "proveedor": "Get on Board",
+   "categoria": "Pasantía",
+   "beneficio": "Plataforma tech Latam",
+   "url": "https://www.getonbrd.com.mx/empleos",
+   "nivel": "B",
+   "slug": "get-on-board",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Servicio Social TecNM",
+   "proveedor": "TecNM Mexicali",
+   "categoria": "Pasantía",
+   "beneficio": "10 créditos 480-500 h",
+   "url": "https://mexicali.tecnm.mx/departamentos/ss/ss.html",
+   "nivel": "B",
+   "slug": "servicio-social-tecnm",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Nu Becarios",
+   "proveedor": "Nu México",
+   "categoria": "Pasantía",
+   "beneficio": "12 meses híbrido CDMX",
+   "url": "https://building.nu.com/es/programa-de-becarios-nu-mexico-2026/",
+   "nivel": "C",
+   "slug": "nu-becarios",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Santander Linkers",
+   "proveedor": "Santander",
+   "categoria": "Pasantía",
+   "beneficio": "9 meses CDMX/Toluca",
+   "url": "https://www.santander.com.mx/ceb/2026/programa-linkers-2026.html",
+   "nivel": "C",
+   "slug": "santander-linkers",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Outreachy",
+   "proveedor": "Conservancy",
+   "categoria": "Pasantía",
+   "beneficio": "Remoto $7,000 USD elegibilidad específica",
+   "url": "https://www.outreachy.org/docs/applicant/",
+   "nivel": "C",
+   "slug": "outreachy",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Explore Microsoft",
+   "proveedor": "Microsoft",
+   "categoria": "Pasantía",
+   "beneficio": "En EE. UU. requiere autorización allá",
+   "url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
+   "nivel": "C",
+   "slug": "explore-microsoft",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Google SWE Intern",
+   "proveedor": "Google",
+   "categoria": "Pasantía",
+   "beneficio": "Sin vacante México confirmada",
+   "url": "https://www.google.com/about/careers/applications/jobs/results?target_level=INTERN_AND_APPRENTICE",
+   "nivel": "C",
+   "slug": "google-swe-intern",
+   "estado": "hoy"
+  },
+  {
+   "nombre": "Jóvenes Construyendo el Futuro",
+   "proveedor": "STPS",
+   "categoria": "Pasantía",
+   "beneficio": "No aplica a estudiantes activos",
+   "url": "https://www.gob.mx/stps/articulos/preguntas-frecuentes-jovenes-construyendo-el-futuro",
+   "nivel": "C",
+   "slug": "jovenes-construyendo-el-futuro",
+   "estado": "hoy"
+  }
+ ],
+ "mooc": {
+  "plataforma": "MOOC TecNM",
+  "url": "https://mooc.tecnm.mx/",
+  "catalogo": "http://mooc.tecnm.mx/portal/",
+  "ayuda": "mooc_ayuda@tecnm.mx",
+  "reglas": [
+   "5 créditos complementarios en total",
+   "1 crédito = 20 horas verificables",
+   "Máximo 2 créditos por actividad",
+   "Cumplir dentro de los primeros 6 semestres",
+   "La lengua extranjera no cuenta como actividad complementaria"
+  ],
+  "aviso": "El campus Mexicali no publica una lista oficial de cursos MOOC válidos por carrera: confirma antes de cursar en Desarrollo Académico o en la Coordinación de Sistemas Computacionales, y regístrate en la plataforma con tu correo institucional, porque sin eso el crédito puede no valer.",
+  "contactos": [
+   {
+    "area": "Desarrollo Académico",
+    "correo": "desarrollo@itmexicali.edu.mx"
+   },
+   {
+    "area": "Coordinación Ing. Sistemas Computacionales",
+    "correo": "csistemas@itmexicali.edu.mx"
+   }
+  ],
+  "cursos": [
+   {
+    "nombre": "Introducción a la Inteligencia Artificial",
+    "horas": 20
+   },
+   {
+    "nombre": "Introducción a Fundamentos de Java",
+    "horas": 20
+   },
+   {
+    "nombre": "Introducción al Cómputo en la Nube",
+    "horas": 20
+   },
+   {
+    "nombre": "Introducción en Ciberseguridad",
+    "horas": 20
+   },
+   {
+    "nombre": "Introducción al Análisis de Datos",
+    "horas": 20
+   },
+   {
+    "nombre": "Programación básica en Python",
+    "horas": 30
+   },
+   {
+    "nombre": "Fundamentos de las Redes inalámbricas y sus aplicaciones",
+    "horas": 30
+   },
+   {
+    "nombre": "Álgebra Lineal",
+    "horas": 30
+   },
+   {
+    "nombre": "Probabilidad y estadística",
+    "horas": 40
+   },
+   {
+    "nombre": "Gestión de Datos en Excel Básico 1",
+    "horas": 40
+   }
+  ],
+  "proceso": [
+   "Confirma en el campus qué cursos MOOC aceptan para crédito complementario.",
+   "Regístrate en MOOC TecNM con tu correo institucional.",
+   "Elige cursos de 20 h (1 crédito) o suma 40 h (2 créditos).",
+   "Completa el curso y obtén la constancia (aprobación ≥70%).",
+   "Entrega la constancia donde indique el campus y verifica el registro."
+  ]
+ }
+}

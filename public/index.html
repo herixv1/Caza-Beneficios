@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de Beneficios Gratuitos — Suscripciones, certificaciones y pasantías gratis en México</title>
+<meta name="description" content="Beneficios gratuitos verificados en fuente oficial para México: suscripciones y créditos de IA, nube, GPU, certificaciones online, pasantías y cursos MOOC del TecNM con crédito complementario.">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="./">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centro de Beneficios Gratuitos">
+<meta property="og:description" content="Suscripciones, certificaciones, pasantías y MOOC gratuitos verificados en fuente oficial, canjeables desde México.">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Tema antes del primer pintado (evita destello)
+  (function () {
+    var t = localStorage.getItem('cbg-tema');
+    if (t) document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>Centro de Beneficios Gratuitos</h1>
+        <p class="sub">Verificado en fuente oficial · México · <span id="actualizado">cargando…</span></p>
+      </div>
+      <button id="tema" class="tema" type="button" aria-label="Cambiar modo oscuro o claro">🌗</button>
+    </div>
+    <nav class="secciones" aria-label="Secciones">
+      <button data-sec="suscripciones" class="activa">Suscripciones <span class="count" id="count-suscripciones"></span></button>
+      <button data-sec="certificaciones">Certificaciones <span class="count" id="count-certificaciones"></span></button>
+      <button data-sec="pasantias">Pasantías <span class="count" id="count-pasantias"></span></button>
+      <button data-sec="mooc">MOOC TecNM</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="panel-lista">
+    <div class="controles">
+      <input id="buscador" type="search" placeholder="Buscar beneficio, proveedor, categoría…" aria-label="Buscar">
+      <select id="filtro-nivel" aria-label="Filtrar por nivel">
+        <option value="">Nivel: todos</option>
+        <option value="S">S — lo mejor</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+      </select>
+      <select id="filtro-categoria" aria-label="Filtrar por categoría">
+        <option value="">Categoría: todas</option>
+      </select>
+    </div>
+    <div class="subfiltros" id="subfiltros" role="tablist" aria-label="Filtros rápidos">
+      <button data-sub="todos" class="activa">Todos</button>
+      <button data-sub="hoy">Hoy</button>
+      <button data-sub="destacado">Destacados S</button>
+      <button data-sub="estudiante">🎓 Estudiantiles</button>
+      <button data-sub="por_vencer">⏰ Por vencer</button>
+      <button data-sub="permanente">Gratis permanente</button>
+      <button data-sub="favoritos">⭐ Favoritos</button>
+      <button data-sub="canjeados">✅ Canjeados</button>
+    </div>
+    <p class="resumen" id="resumen" role="status"></p>
+    <div class="grid" id="grid"></div>
+    <p class="vacio" id="vacio" hidden>Nada coincide con ese filtro. Prueba con otra búsqueda.</p>
+  </section>
+
+  <section id="panel-mooc" hidden>
+    <div id="mooc-contenido"></div>
+  </section>
+</main>
+
+<footer class="wrap pie">
+  <p>Beneficios confirmados en la fuente oficial de cada proveedor; lo no confirmado se marca «no verificado».
+     Revisa siempre las condiciones en el enlace oficial antes de canjear. Tus favoritos y canjeados se guardan solo en tu navegador.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

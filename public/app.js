@@ -21,7 +21,7 @@ const favoritos = store.getSet('cbg-favoritos');
 const canjeados = store.getSet('cbg-canjeados');
 const seguimiento = store.getJSON('corevia-pasantias', {}); // slug -> estado
 let recientes = store.getJSON('corevia-recientes', []);
-let vista = localStorage.getItem('corevia-vista') === 'lista' ? 'lista' : 'cuadricula';
+let vista = localStorage.getItem('corevia-vista') === 'cuadricula' ? 'cuadricula' : 'lista';
 
 const ICONS = {
   inicio: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
@@ -49,6 +49,14 @@ const ICONS = {
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M2 14h4M10 8h4M18 16h4"/>',
+  layers: '<path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  sparkle: '<path d="M12 2c.7 5.8 3.5 8.6 9.3 9.3-5.8.7-8.6 3.5-9.3 9.3-.7-5.8-3.5-8.6-9.3-9.3C8.5 10.6 11.3 7.8 12 2z" fill="currentColor" stroke="none"/>',
+  grad: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/>',
   inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
 };
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
@@ -89,6 +97,8 @@ const filtros = { categoria: 'Todas', nivel: 'Todos', sinTarjeta: false, sinReno
 let tabAprender = 'certificaciones';
 let tabEspacio = 'favoritos';
 let vistaCarrera = 'lista';
+let tabExplorar = 'suscripciones';
+let filtrosAbiertos = false;
 
 /* Solo una fecha ISO explícita en el plazo cuenta como fecha límite;
    texto libre sin fecha no inventa vencimiento. Días de calendario en
@@ -222,40 +232,80 @@ const selectOrden = () => `<label class="muted" style="font-size:13px">Ordenar
   </select></label>`;
 
 /* ---------- Secciones ---------- */
-function secInicio() {
-  const s = datos.suscripciones, c = datos.certificaciones, p = datos.pasantias;
-  const novedades = ordenar(s.filter((i) => i.estado === 'hoy' || i.estado === 'destacado')).slice(0, 6);
-  const vencen = ordenar([...s, ...c].filter(porVencer)).slice(0, 6);
-  const nivelS = ordenar(s.filter((i) => i.nivel === 'S')).slice(0, 6);
-  const certs = ordenar(c).slice(0, 3);
-  const act = new Date(datos.actualizado);
-  const actTxt = isNaN(act) ? datos.actualizado
-    : act.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
-  const bloque = (titulo, icono, items, destino) => items.length ? `
-    <div class="section-head"><h2>${ic(icono)}${titulo}</h2>
-      <button type="button" class="link-btn" data-ir="${destino}">Ver todo ${ic('arrow')}</button></div>
-    ${gridHtml(items)}` : '';
-  return `<section class="hero">
-      <p class="slogan">Del conocimiento a las oportunidades</p>
-      <h1>Beneficios gratuitos, verificados.</h1>
-      <p class="lede">Suscripciones, software estudiantil, IA, hosting, certificaciones y pasantías
-        confirmados en la fuente oficial. Sin registro para explorar; tu progreso se guarda solo en este dispositivo.</p>
-      <div class="stats">
-        <div class="stat"><b>${s.length}</b><span>Beneficios y suscripciones</span></div>
-        <div class="stat"><b>${c.length}</b><span>Certificaciones gratuitas</span></div>
-        <div class="stat"><b>${p.length}</b><span>Pasantías</span></div>
-        <div class="stat"><b>${s.filter((i) => i.nivel === 'S').length + c.filter((i) => i.nivel === 'S').length}</b><span>Nivel S (máximo valor)</span></div>
-      </div>
-      <p class="muted" style="margin:16px 0 0;font-size:13px">${ic('shield')} Última actualización:
-        <span class="mono">${esc(actTxt)}</span> · País: ${esc(datos.pais || 'México')} ·
-        ${favoritos.size} favoritos · ${canjeados.size} canjeados</p>
-    </section>
-    ${bloque('Por vencer pronto', 'clock', vencen, 'explorar')}
-    ${bloque('Destacadas nivel S', 'spark', nivelS, 'explorar')}
-    ${bloque('Novedades', 'star', novedades, 'explorar')}
-    ${bloque('Certificaciones destacadas', 'award', certs, 'aprender')}`;
-}
 
+const COLORES_LOGO = { azure:'#2B7CD3', microsoft:'#2B7CD3', github:'#24292F', mongo:'#1E7A46',
+  heroku:'#5B3FA8', google:'#3B82C4', jetbrains:'#7B2D8E', oracle:'#C74634', aws:'#E07B24',
+  amazon:'#E07B24', cloudflare:'#E07B24', notion:'#111111', figma:'#7B2D8E', vercel:'#111111',
+  supabase:'#1E7A46', neon:'#0E7A5F', firebase:'#D97706', spotify:'#1DB954', steam:'#2A475E',
+  epic:'#2F2F2F', collins:'#8B1E2D', qualcomm:'#3253DC', skyworks:'#0057A8', encora:'#0F766E' };
+const logoTile = (item) => {
+  const prov = norm(item.proveedor || item.nombre);
+  const clave = Object.keys(COLORES_LOGO).find((k) => prov.includes(k));
+  const inicial = esc((item.proveedor || item.nombre || '?').trim().charAt(0).toUpperCase());
+  return `<span class="logo-tile" aria-hidden="true" style="background:${clave ? COLORES_LOGO[clave] : '#33404F'}">${inicial}</span>`;
+};
+const vigenciaTxt = (item) => {
+  const d = diasParaVencer(item);
+  if (d !== null && d >= 0 && d <= 60) {
+    const f = fechaEnPlazo(item.plazo);
+    return { txt: `Vence el ${f.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`, warn: d <= 14 };
+  }
+  return { txt: item.plazo || 'Consultar', warn: false };
+};
+const saveBtn = (item, clase = 'save-btn') => {
+  const fav = favoritos.has(item._key);
+  return `<button type="button" class="${clase}" data-save="${esc(item._key)}" aria-pressed="${fav}"
+    aria-label="${fav ? 'Quitar de guardados' : 'Guardar'} ${esc(item.nombre)}">${ic('bookmark')}</button>`;
+};
+function fila(item) {
+  const v = vigenciaTxt(item);
+  return `<div class="row" role="button" tabindex="0" data-detalle="${esc(item._key)}"
+      aria-label="Ver detalle de ${esc(item.nombre)}">
+    <span class="row-main">${logoTile(item)}<span>
+      <span class="row-name">${esc(item.nombre)}</span>
+      <span class="row-sub">${esc(item.categoria || item._tipo)} · ${esc(v.txt)}</span></span></span>
+    <span class="row-cat">${esc(item.categoria || item._tipo)}</span>
+    <span class="row-vig ${v.warn ? 'warn' : ''}">${ic('clock')}${esc(v.txt)}</span>
+    ${saveBtn(item)}
+  </div>`;
+}
+const DESTACADOS_PREF = [
+  { slug: 'github-student-developer-pack', img: 'assets/destacado-github.png', sub: 'Herramientas para tus proyectos.' },
+  { slug: 'google-ai-plus-estudiantes', img: 'assets/destacado-google.png', sub: '12 meses para estudiantes.' },
+  { slug: 'jetbrains-student-pack', img: 'assets/destacado-jetbrains.png', sub: 'IDEs profesionales para programar.' },
+];
+function destacados() {
+  const items = todosItems().filter((i) => i._seccion === 'suscripciones');
+  const activo = (i) => { const d = diasParaVencer(i); return d === null || d >= 0; };
+  const elegidos = [];
+  for (const pref of DESTACADOS_PREF) {
+    const it = items.find((i) => i.slug === pref.slug && activo(i));
+    if (it) elegidos.push({ item: it, img: pref.img, sub: pref.sub });
+  }
+  if (elegidos.length < 3) {
+    const resto = ordenar(items.filter((i) => activo(i) && !elegidos.some((e) => e.item._key === i._key)
+      && (i.nivel === 'S' || esEstudiantil(i))));
+    for (const it of resto) {
+      if (elegidos.length >= 3) break;
+      elegidos.push({ item: it, img: null, sub: (it.beneficio || '').slice(0, 64) });
+    }
+  }
+  return elegidos.slice(0, 3);
+}
+function tarjetaDestacada({ item, img, sub }) {
+  const v = vigenciaTxt(item);
+  const chip = v.warn || /Vence el/.test(v.txt)
+    ? `<span class="dest-chip warn">${ic('clock')}${esc(v.txt)}</span>`
+    : esEstudiantil(item) ? `<span class="dest-chip">${ic('grad')}Estudiantes</span>`
+    : `<span class="dest-chip">${ic('sparkle')}Nivel ${esc(item.nivel || '—')}</span>`;
+  const arte = img ? `<img src="${img}" alt="" loading="lazy">`
+    : `<span class="art-fallback" style="background:linear-gradient(135deg,#3B2E6B,#14532D)">${esc((item.proveedor || '?').charAt(0).toUpperCase())}</span>`;
+  return `<article class="dest-card" data-detalle="${esc(item._key)}" role="button" tabindex="0"
+      aria-label="Ver detalle de ${esc(item.nombre)}">
+    <span class="dest-art">${arte}${saveBtn(item, 'dest-save')}</span>
+    <span class="dest-body"><b>${esc(item.nombre)}</b><span class="sub">${esc(sub)}</span>${chip}</span>
+  </article>`;
+}
 function aplicarFiltros(items) {
   const q = norm(filtros.texto.trim());
   return ordenar(items.filter((i) =>
@@ -269,35 +319,82 @@ function aplicarFiltros(items) {
     (!q || q.split(/\s+/).every((w) => textoItem(i).includes(w)))));
 }
 function secExplorar() {
-  const items = datos.suscripciones;
-  const conteo = (cat) => cat === 'Todas' ? items.length
-    : items.filter((i) => categoriasDe(i).includes(cat)).length;
-  const filtrados = aplicarFiltros(items);
+  const total = datos.suscripciones.length + datos.certificaciones.length + datos.pasantias.length;
+  const dest = destacados();
+  const tabs = [['suscripciones', 'Beneficios', datos.suscripciones.length],
+    ['certificaciones', 'Certificaciones', datos.certificaciones.length],
+    ['pasantias', 'Pasantías', datos.pasantias.length]];
+  const base = tabExplorar === 'suscripciones' ? datos.suscripciones
+    : tabExplorar === 'certificaciones' ? datos.certificaciones : datos.pasantias;
+  const filtrados = aplicarFiltros(base);
+  const conteo = (cat) => cat === 'Todas' ? base.length
+    : base.filter((i) => categoriasDe(i).includes(cat)).length;
   const toggles = [['sinTarjeta', 'Sin tarjeta'], ['sinRenovacion', 'Sin renovación'],
     ['permanente', 'Gratis permanente'], ['estudiantil', 'Estudiantil'], ['porVencer', 'Por vencer']];
-  return `<h1>Explorar</h1>
-    <p class="lede">Todos los beneficios y suscripciones gratuitas verificadas. Combina categoría, nivel y condiciones.</p>
-    <div class="filter-chips" role="group" aria-label="Categorías">
-      ${['Todas', ...CATEGORIAS].map((cat) => `<button type="button" class="fchip" data-categoria="${esc(cat)}"
-        aria-pressed="${filtros.categoria === cat}">${esc(cat)} <span class="n">${conteo(cat)}</span></button>`).join('')}
-    </div>
-    <div class="toolbar">
-      <input class="text-input" id="filtroTexto" type="search" placeholder="Filtrar por texto…" value="${esc(filtros.texto)}" aria-label="Filtrar por texto">
-      <label class="muted" style="font-size:13px">Nivel
-        <select class="select" id="nivelSel" aria-label="Filtrar por nivel">
-          ${['Todos', 'S', 'A', 'B', 'C'].map((n) => `<option ${filtros.nivel === n ? 'selected' : ''}>${n}</option>`).join('')}
-        </select></label>
-      ${selectOrden()}
-      <span class="spacer"></span>
-      <button type="button" class="btn" id="limpiarFiltros" style="height:36px">${ic('x')}Limpiar filtros</button>
+  const panelFiltros = filtrosAbiertos ? `<div class="filters-panel" id="filtersPanel">
+      <div class="filter-chips" role="group" aria-label="Categorías">
+        ${['Todas', ...CATEGORIAS].map((cat) => `<button type="button" class="fchip" data-categoria="${esc(cat)}"
+          aria-pressed="${filtros.categoria === cat}">${esc(cat)} <span class="n">${conteo(cat)}</span></button>`).join('')}
+      </div>
+      <div class="filter-chips" role="group" aria-label="Condiciones">
+        ${toggles.map(([k, l]) => `<button type="button" class="fchip" data-toggle="${k}" aria-pressed="${filtros[k]}">${l}</button>`).join('')}
+      </div>
+      <div class="toolbar">
+        <input class="text-input" id="filtroTexto" type="search" placeholder="Filtrar por texto…" value="${esc(filtros.texto)}" aria-label="Filtrar por texto">
+        <label class="muted" style="font-size:13px">Nivel
+          <select class="select" id="nivelSel" aria-label="Filtrar por nivel">
+            ${['Todos', 'S', 'A', 'B', 'C'].map((n) => `<option ${filtros.nivel === n ? 'selected' : ''}>${n}</option>`).join('')}
+          </select></label>
+        ${selectOrden()}
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="limpiarFiltros">${ic('x')}Limpiar filtros</button>
+      </div>
+    </div>` : '';
+  const cuerpo = !filtrados.length
+    ? vacio('Sin resultados', 'Nada cumple esos filtros. Prueba limpiándolos.')
+    : vista === 'lista'
+      ? `<div class="list-head" aria-hidden="true"><span>Recurso</span><span>Categoría</span><span>Vigencia</span><span></span></div>
+         <div class="rows">${filtrados.map(fila).join('')}</div>`
+      : gridHtml(filtrados);
+  return `<div class="explore-head"><h1>Explorar</h1><span class="total">${total} oportunidades</span></div>
+    <div class="dest-head">${ic('sparkle')}Destacados de hoy</div>
+    <div class="carousel" id="destCarousel">${dest.map(tarjetaDestacada).join('')}</div>
+    <div class="dots" id="destDots" aria-hidden="true">${dest.map((_, i) => `<span class="${i === 0 ? 'on' : ''}"></span>`).join('')}</div>
+    <div class="tabs-row">
+      <div class="tabs" role="tablist" aria-label="Tipo de oportunidad">
+        ${tabs.map(([id, l, n]) => `<button type="button" role="tab" data-tab-explorar="${id}"
+          aria-selected="${tabExplorar === id}">${l}<span class="n">${n}</span></button>`).join('')}
+      </div>
+      <button type="button" class="filtros-btn" id="filtrosBtn" aria-expanded="${filtrosAbiertos}"
+        aria-controls="filtersPanel">${ic('sliders')}Filtros</button>
       ${toolbarVista()}
     </div>
-    <div class="filter-chips" role="group" aria-label="Condiciones">
-      ${toggles.map(([k, l]) => `<button type="button" class="fchip" data-toggle="${k}" aria-pressed="${filtros[k]}">${l}</button>`).join('')}
-    </div>
-    <p class="results-count"><b>${filtrados.length}</b> de ${items.length} beneficios</p>
-    ${filtrados.length ? gridHtml(filtrados)
-      : vacio('Sin resultados', 'Ningún beneficio cumple esos filtros. Prueba limpiándolos.')}`;
+    ${panelFiltros}
+    <p class="results-count"><b>${filtrados.length}</b> de ${base.length}</p>
+    ${cuerpo}`;
+}
+function secInicio() { return secExplorar(); }
+function secCalendario() {
+  const conFecha = todosItems()
+    .map((i) => ({ i, f: fechaEnPlazo(i.plazo), d: diasParaVencer(i) }))
+    .filter((x) => x.f && x.d >= 0)
+    .sort((a, b) => a.f - b.f);
+  if (!conFecha.length) return `<h1>Calendario</h1>${vacio('Sin vencimientos con fecha', 'Ningún beneficio del catálogo tiene fecha límite explícita próxima.')}`;
+  let mesActual = '';
+  const filas = conFecha.map(({ i, f, d }) => {
+    const mes = f.toLocaleDateString('es-MX', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const head = mes !== mesActual ? `<h3>${esc(mes.charAt(0).toUpperCase() + mes.slice(1))}</h3>` : '';
+    mesActual = mes;
+    return `${head}<button type="button" class="cal-row" data-detalle="${esc(i._key)}">
+      <span class="cal-date"><b>${f.getUTCDate()}</b><span>${f.toLocaleDateString('es-MX', { month: 'short', timeZone: 'UTC' })}</span></span>
+      <span style="flex:1;min-width:0"><b>${esc(i.nombre)}</b><br>
+      <span class="muted" style="font-size:13px">${esc(i._tipo)} · ${esc(i.proveedor || '')}</span></span>
+      <span class="${d <= 14 ? '' : 'muted'}" style="${d <= 14 ? 'color:var(--warn);font-weight:650' : ''}">${d === 0 ? 'Vence hoy' : `en ${d} d`}</span>
+    </button>`;
+  }).join('');
+  return `<h1>Calendario</h1>
+    <p class="lede">Vencimientos reales del catálogo con fecha límite explícita, en días de calendario de Mexicali.</p>
+    <div class="cal-group">${filas}</div>`;
 }
 
 function secAprender() {
@@ -415,31 +512,95 @@ function secEspacio() {
     </div>${cuerpo}`;
 }
 
-const RENDER = { inicio: secInicio, explorar: secExplorar, aprender: secAprender,
-  carrera: secCarrera, universidad: secUniversidad, espacio: secEspacio };
+const RENDER = { inicio: secExplorar, explorar: secExplorar, aprender: secAprender,
+  carrera: secCarrera, universidad: secUniversidad, espacio: secEspacio, calendario: secCalendario };
 
+const NAV_SIDE = [
+  { grupo: 'MENÚ', items: [
+    { id: 'explorar', label: 'Explorar', icon: 'explorar' },
+    { id: 'certificaciones', label: 'Certificaciones', icon: 'award' },
+    { id: 'pasantias', label: 'Pasantías', icon: 'carrera' },
+    { id: 'universidad', label: 'TecNM', icon: 'layers' },
+  ]},
+  { grupo: 'MI ESPACIO', items: [
+    { id: 'guardados', label: 'Guardados', icon: 'bookmark' },
+    { id: 'postulaciones', label: 'Postulaciones', icon: 'inbox' },
+    { id: 'calendario', label: 'Calendario', icon: 'calendar' },
+  ]},
+];
+const NAV_BOTTOM = [
+  { id: 'explorar', label: 'Explorar', icon: 'explorar' },
+  { id: 'aprender', label: 'Aprender', icon: 'aprender' },
+  { id: 'carrera', label: 'Carrera', icon: 'carrera' },
+  { id: 'guardados', label: 'Guardados', icon: 'bookmark' },
+  { id: 'mas', label: 'Más', icon: 'more' },
+];
+const NAV_TODAS = [
+  { id: 'explorar', label: 'Explorar', icon: 'explorar' },
+  { id: 'certificaciones', label: 'Certificaciones', icon: 'award' },
+  { id: 'pasantias', label: 'Pasantías', icon: 'carrera' },
+  { id: 'aprender', label: 'Aprender', icon: 'aprender' },
+  { id: 'carrera', label: 'Carrera', icon: 'carrera' },
+  { id: 'universidad', label: 'TecNM / Mi Universidad', icon: 'layers' },
+  { id: 'guardados', label: 'Guardados', icon: 'bookmark' },
+  { id: 'postulaciones', label: 'Postulaciones', icon: 'inbox' },
+  { id: 'calendario', label: 'Calendario', icon: 'calendar' },
+  { id: 'espacio', label: 'Mi Espacio', icon: 'espacio' },
+  { id: 'configuracion', label: 'Configuración', icon: 'settings' },
+];
+function navActiva(id) {
+  if (id === 'explorar') return seccion === 'explorar' || seccion === 'inicio';
+  if (id === 'certificaciones') return seccion === 'aprender' && tabAprender === 'certificaciones';
+  if (id === 'pasantias') return seccion === 'carrera' && vistaCarrera === 'lista';
+  if (id === 'postulaciones') return seccion === 'carrera' && vistaCarrera === 'kanban';
+  if (id === 'guardados') return seccion === 'espacio' && tabEspacio === 'favoritos';
+  if (id === 'configuracion') return seccion === 'espacio' && tabEspacio === 'configuracion';
+  return seccion === id;
+}
 function renderNav() {
-  const conteos = datos ? { explorar: datos.suscripciones.length, aprender: datos.certificaciones.length,
-    carrera: datos.pasantias.length, espacio: favoritos.size + canjeados.size } : {};
-  $('#sideNav').innerHTML = SECCIONES.map((s) => `<button type="button" data-ir="${s.id}"
-    aria-current="${seccion === s.id ? 'page' : 'false'}" title="${s.label}">${ic(s.icon)}
-    <span class="nav-label">${s.label}</span>
-    ${conteos[s.id] ? `<span class="nav-count">${conteos[s.id]}</span>` : ''}</button>`).join('');
-  $('#bottomNav').innerHTML = SECCIONES.map((s) => `<button type="button" data-ir="${s.id}"
-    aria-current="${seccion === s.id ? 'page' : 'false'}">${ic(s.icon)}<span>${s.label.replace('Mi ', '')}</span></button>`).join('');
+  $('#sideNav').innerHTML = NAV_SIDE.map((g) => `<div class="side-group"><h4>${g.grupo}</h4>
+    ${g.items.map((n) => `<button type="button" data-ir="${n.id}"
+      aria-current="${navActiva(n.id) ? 'page' : 'false'}" title="${n.label}">${ic(n.icon)}
+      <span class="nav-label">${n.label}</span></button>`).join('')}</div>`).join('');
+  $('#bottomNav').innerHTML = NAV_BOTTOM.map((n) => `<button type="button" data-ir="${n.id}"
+    aria-current="${navActiva(n.id) ? 'page' : 'false'}">${ic(n.icon)}<span>${n.label}</span></button>`).join('');
+  $('#sheetNav').innerHTML = NAV_TODAS.map((n) => `<button type="button" data-ir="${n.id}"
+    aria-current="${navActiva(n.id) ? 'page' : 'false'}">${ic(n.icon)}<span>${n.label}</span></button>`).join('');
 }
 function render(focoTexto = false) {
   renderNav();
   $('#main').innerHTML = datos ? RENDER[seccion]()
     : `<div class="grid">${'<div class="skel"><div style="height:20px;width:55%"></div><div style="height:14px"></div><div style="height:14px;width:75%"></div><div style="height:34px;width:45%"></div></div>'.repeat(6)}</div>`;
+  const car = $('#destCarousel');
+  if (car) car.addEventListener('scroll', () => {
+    const idx = Math.round(car.scrollLeft / (car.firstElementChild.offsetWidth + 16));
+    $$('#destDots span').forEach((d, i) => d.classList.toggle('on', i === idx));
+  }, { passive: true });
   if (focoTexto) { const el = $('#filtroTexto'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
 }
 function irA(id) {
-  seccion = id;
-  history.replaceState(null, '', `#${id}`);
+  cerrarSheet();
+  if (id === 'mas') return abrirSheet();
+  if (id === 'inicio') id = 'explorar';
+  if (id === 'certificaciones') { seccion = 'aprender'; tabAprender = 'certificaciones'; }
+  else if (id === 'pasantias') { seccion = 'carrera'; vistaCarrera = 'lista'; }
+  else if (id === 'postulaciones') { seccion = 'carrera'; vistaCarrera = 'kanban'; }
+  else if (id === 'guardados') { seccion = 'espacio'; tabEspacio = 'favoritos'; }
+  else if (id === 'configuracion') { seccion = 'espacio'; tabEspacio = 'configuracion'; }
+  else seccion = id;
+  history.replaceState(null, '', `#${seccion}`);
   render();
   $('#main').focus({ preventScroll: true });
   window.scrollTo({ top: 0 });
+}
+function abrirSheet() {
+  $('#sheetBackdrop').hidden = false;
+  $('#masSheet').hidden = false;
+  $('#sheetClose').focus();
+}
+function cerrarSheet() {
+  $('#sheetBackdrop').hidden = true;
+  $('#masSheet').hidden = true;
 }
 
 /* ---------- Drawer detalle ---------- */
@@ -598,9 +759,19 @@ function borrarDatos() {
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-ir],[data-fav],[data-canj],[data-detalle],[data-categoria],' +
     '[data-toggle],[data-vista],[data-tab-aprender],[data-tab-espacio],[data-vista-carrera],[data-tema],' +
-    '[data-paleta],[data-reciente],#limpiarFiltros,#exportarBtn,#borrarBtn');
+    '[data-paleta],[data-reciente],[data-save],[data-tab-explorar],#limpiarFiltros,#exportarBtn,#borrarBtn,#filtrosBtn');
   if (!t) return;
   if (t.dataset.ir) return irA(t.dataset.ir);
+  if (t.dataset.save) {
+    const k = t.dataset.save;
+    favoritos.has(k) ? favoritos.delete(k) : favoritos.add(k);
+    store.setSet('cbg-favoritos', favoritos);
+    toast(favoritos.has(k) ? 'Guardado.' : 'Quitado de guardados.');
+    render();
+    return;
+  }
+  if (t.dataset.tabExplorar) { tabExplorar = t.dataset.tabExplorar; return render(); }
+  if (t.id === 'filtrosBtn') { filtrosAbiertos = !filtrosAbiertos; return render(); }
   if (t.dataset.fav) {
     const s = t.dataset.fav;
     favoritos.has(s) ? favoritos.delete(s) : favoritos.add(s);
@@ -665,6 +836,13 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!$('#paletteBackdrop').hidden) cerrarPaleta();
     else if (!$('#drawer').hidden) cerrarDetalle();
+    else if (!$('#masSheet').hidden) cerrarSheet();
+    return;
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches &&
+      e.target.matches('.row[data-detalle],.dest-card[data-detalle]')) {
+    e.preventDefault();
+    abrirDetalle(e.target.dataset.detalle, e.target);
     return;
   }
   if (!$('#paletteBackdrop').hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter')) {
@@ -684,6 +862,12 @@ document.addEventListener('keydown', (e) => {
   }
 });
 $('#searchTrigger').addEventListener('click', abrirPaleta);
+$('#profileBtn').addEventListener('click', () => irA('espacio'));
+$('#configBtn').innerHTML = ic('settings');
+$('#configBtn').addEventListener('click', () => irA('configuracion'));
+$('#sheetClose').innerHTML = ic('x');
+$('#sheetClose').addEventListener('click', cerrarSheet);
+$('#sheetBackdrop').addEventListener('click', cerrarSheet);
 $('#paletteBackdrop').addEventListener('click', (e) => { if (e.target.id === 'paletteBackdrop') cerrarPaleta(); });
 $('#drawerClose').addEventListener('click', cerrarDetalle);
 $('#drawerBackdrop').addEventListener('click', cerrarDetalle);
@@ -691,23 +875,11 @@ $('#themeBtn').addEventListener('click', () => {
   aplicarTema(document.documentElement.dataset.theme === 'light' ? 'oscuro' : 'claro');
   if (seccion === 'espacio') render();
 });
-$('#collapseBtn').addEventListener('click', () => {
-  const sb = $('#sidebar');
-  sb.classList.toggle('collapsed');
-  const colapsada = sb.classList.contains('collapsed');
-  $('#collapseBtn').setAttribute('aria-expanded', !colapsada);
-  try { localStorage.setItem('corevia-sidebar', colapsada ? 'plegada' : 'abierta'); } catch {}
-});
 
 /* ---------- Arranque ---------- */
 $('.search-ico', $('#searchTrigger')).innerHTML = ic('search');
 $$('.palette-input-row .search-ico').forEach((el) => { el.innerHTML = ic('search'); });
 $('#drawerClose').innerHTML = ic('x');
-$('#collapseBtn').innerHTML = ic('panel');
-if (localStorage.getItem('corevia-sidebar') === 'plegada') {
-  $('#sidebar').classList.add('collapsed');
-  $('#collapseBtn').setAttribute('aria-expanded', 'false');
-}
 aplicarTema(localStorage.getItem('cbg-tema') === 'claro' ? 'claro' : 'oscuro');
 const hashInicial = location.hash.replace('#', '');
 if (RENDER[hashInicial]) seccion = hashInicial;
@@ -719,8 +891,12 @@ fetch('beneficios.json', { cache: 'no-cache' })
     datos = d;
     migrarClaves();
     const act = new Date(d.actualizado);
-    $('#sideUpdated').textContent = isNaN(act) ? '' :
-      `Actualizado ${act.toLocaleDateString('es-MX', { dateStyle: 'medium' })}`;
+    if (!isNaN(act)) {
+      const dias = Math.round((hoyMexicali() - Date.UTC(act.getFullYear(), act.getMonth(), act.getDate())) / 864e5);
+      $('#sideUpdated').textContent = dias <= 0 ? 'Actualizado hoy'
+        : dias === 1 ? 'Actualizado ayer'
+        : `Actualizado ${act.toLocaleDateString('es-MX', { dateStyle: 'medium' })}`;
+    }
     render();
   })
   .catch(() => {

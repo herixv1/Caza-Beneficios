@@ -1,9 +1,10 @@
 'use strict';
 /* Corevia PWA: shell cache-first, beneficios.json network-first. */
-const CACHE = 'corevia-v2-shell-3';
+const CACHE = 'corevia-v2-shell-4';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js',
   'assets/logo.svg', 'assets/icon.svg', 'assets/manifest.webmanifest',
-  'assets/icon-192.png', 'assets/icon-512.png'];
+  'assets/icon-192.png', 'assets/icon-512.png',
+  'assets/destacado-github.png', 'assets/destacado-google.png', 'assets/destacado-jetbrains.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

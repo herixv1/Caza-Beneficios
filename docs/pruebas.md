@@ -212,3 +212,10 @@ solo detalle visible → Escape cierra detalle y devuelve el foco; y
 actualización PWA en dispositivo con la versión anterior instalada.
 
 - 2026-12-28 (segunda corrección): `.palette-backdrop[hidden]{display:none!important}` explícito; kbd Ctrl K oculto ≤380px para que se lea «Buscar»; caché PWA `corevia-v2-shell-3`. Fechas verificadas en Node: Evoland 2 «Abre 2026-12-30» → sin vencimiento (apertura, no cierre); Movistar «del 2026-11-13 al 2027-01-15» → cierre 2027-01-15. Pendiente: prueba visual en navegador real a 320px y escritorio.
+
+## Rediseño según maqueta (2026-12-28, pendiente de subir)
+- Ilustraciones de destacados recortadas del arte de la maqueta del usuario (sin texto ni botón; zona del bookmark recuperada por interpolación de fondo) en `public/assets/destacado-*.png`.
+- Pruebas reales: `node --check` app.js/sw.js OK; servidor local 14 rutas HTTP 200 (incl. 3 ilustraciones); conteos 168+35+30=233; `beneficios.json` idéntico a producción (`cmp`); grep de privacidad limpio en código.
+- Lógica probada en Node con DOM mínimo y datos reales: destacados = GitHub Student Developer Pack, Google AI Plus («Vence el 31 dic»), JetBrains; sustitución automática al quitar Google → Heroku for GitHub Students; Explorar renderiza 233 oportunidades y 168 filas; Calendario 17 vencimientos con fecha (incluye Alien, excluye Evoland por ser apertura).
+- Caché PWA `corevia-v2-shell-4`.
+- Pendiente visual honesto: comparación pixel a pixel con la maqueta en navegador real (escritorio y 320–767px), carrusel táctil/dots, tema claro, flujo Ctrl+K→ficha→Escape tras el rediseño.

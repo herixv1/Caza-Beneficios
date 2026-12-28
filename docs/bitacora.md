@@ -176,3 +176,9 @@ no puedas evidenciar. Sin datos personales ni credenciales.
   observados de hipótesis.
 - **Commit:** `hash` o «—» si no hubo commit, indicando por qué.
 ```
+
+## 2026-12-28 — Rediseño según maqueta de Hery (pendiente de subir, sin hash)
+- Problema: la V2.0 no coincidía con la maqueta aprobada (sidebar por grupos, destacados horizontales, lista compacta, lima #C1F86B sobre #0C0F14).
+- Decisión: reescribir presentación (index/styles y render de Explorar/nav) conservando comportamiento V2, datos y claves locales; ilustraciones recortadas del arte de la maqueta recuperando el fondo bajo el botón.
+- Prueba: node --check, servidor local 14×200, lógica de destacados/sustitución/calendario en Node con datos reales, JSON intacto.
+- Resultado: listo para subir solo a redesign-v2 y revisar en vista previa. Aprendizaje: separar presentación de comportamiento permite rediseñar sin romper datos locales.

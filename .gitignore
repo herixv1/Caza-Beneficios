@@ -1,0 +1,18 @@
+# Credenciales y secretos: nunca al repositorio
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*
+credentials*.json
+
+# Datos privados locales
+*.private.json
+datos-personales/
+
+# Sistema y editores
+.DS_Store
+.vscode/
+.idea/
+*.log

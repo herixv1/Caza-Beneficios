@@ -784,6 +784,31 @@ function borrarDatos() {
   toast('Datos locales borrados.');
 }
 
+/* Sincroniza TODOS los marcadores del mismo recurso (destacado, lista,
+   cuadrícula y ficha) sin re-renderizar: conserva scroll y foco. */
+const sincronizarGuardado = (key) => {
+  const fav = favoritos.has(key);
+  document.querySelectorAll(`[data-save="${CSS.escape(key)}"],[data-fav="${CSS.escape(key)}"]`)
+    .forEach((b) => {
+      b.setAttribute('aria-pressed', String(fav));
+      b.classList.toggle('on', fav);
+      if (b.dataset.save) {
+        const nombre = (b.getAttribute('aria-label') || '')
+          .replace(/^(Quitar de guardados|Guardar)\s+/, '');
+        b.setAttribute('aria-label', `${fav ? 'Quitar de guardados' : 'Guardar'} ${nombre}`);
+      }
+    });
+};
+const alternarGuardado = (key) => {
+  favoritos.has(key) ? favoritos.delete(key) : favoritos.add(key);
+  store.setSet('cbg-favoritos', favoritos);
+  sincronizarGuardado(key);
+  toast(favoritos.has(key) ? 'Guardado.' : 'Quitado de guardados.');
+  if (seccion === 'espacio' && tabEspacio === 'favoritos') {
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  }
+};
+
 /* ---------- Eventos globales ---------- */
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-ir],[data-fav],[data-canj],[data-detalle],[data-categoria],' +
@@ -791,24 +816,10 @@ document.addEventListener('click', (e) => {
     '[data-paleta],[data-reciente],[data-save],[data-tab-explorar],#limpiarFiltros,#exportarBtn,#borrarBtn,#filtrosBtn');
   if (!t) return;
   if (t.dataset.ir) return irA(t.dataset.ir);
-  if (t.dataset.save) {
-    const k = t.dataset.save;
-    favoritos.has(k) ? favoritos.delete(k) : favoritos.add(k);
-    store.setSet('cbg-favoritos', favoritos);
-    toast(favoritos.has(k) ? 'Guardado.' : 'Quitado de guardados.');
-    render();
-    return;
-  }
+  if (t.dataset.save) return alternarGuardado(t.dataset.save);
   if (t.dataset.tabExplorar) { tabExplorar = t.dataset.tabExplorar; return render(); }
   if (t.id === 'filtrosBtn') { filtrosAbiertos = !filtrosAbiertos; return render(); }
-  if (t.dataset.fav) {
-    const s = t.dataset.fav;
-    favoritos.has(s) ? favoritos.delete(s) : favoritos.add(s);
-    store.setSet('cbg-favoritos', favoritos);
-    toast(favoritos.has(s) ? 'Añadido a favoritos.' : 'Quitado de favoritos.');
-    render(); if (!$('#drawer').hidden) abrirDetalle(s);
-    return;
-  }
+  if (t.dataset.fav) return alternarGuardado(t.dataset.fav);
   if (t.dataset.canj) {
     const s = t.dataset.canj;
     canjeados.has(s) ? canjeados.delete(s) : canjeados.add(s);

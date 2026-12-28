@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T09:10:59-08:00",
+ "actualizado": "2026-12-28T14:51:44-08:00",
  "pais": "México",
  "suscripciones": [
   {
@@ -3301,6 +3301,106 @@
     "Corre bien en PC modesta/laptop"
    ],
    "limite": "No rinde para: quien no aguante terror/sigilo lento; ventana de solo 24 h."
+  },
+  {
+   "nombre": "Sybil — todos los modelos abiertos gratis hasta 2027-01-01",
+   "proveedor": "Sybil",
+   "categoria": "API IA",
+   "beneficio": "Uso gratis de todos los modelos abiertos (chat y API) hasta 2027-01-01 09:00 PT; después no hay plan gratis",
+   "valor_usd": "no verificado",
+   "plazo": "Hasta 2027-01-01 09:00 PT (Mexicali)",
+   "url": "https://sybil.com/",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta confirmada en página oficial; México no confirmado; las peticiones no pagadas pueden almacenarse durante la promo: no enviar datos sensibles",
+   "nivel": "A",
+   "estado": "por_vencer",
+   "slug": "sybil-modelos-gratis-hasta-2027-01-01",
+   "usos": [
+    "Probar DeepSeek, GLM, Qwen y gpt-oss con una sola API compatible con OpenAI",
+    "Correr tareas pesadas de código o estudio estos días sin gastar cuota de otros servicios",
+    "Comparar modelos abiertos lado a lado antes de elegir cuál usar en tus proyectos"
+   ],
+   "limite": "Termina el 2027-01-01 09:00 PT y no queda plan gratis; límites de velocidad no publicados."
+  },
+  {
+   "nombre": "CLōD — API gratis diaria (texto, imagen y video)",
+   "proveedor": "CLōD",
+   "categoria": "API IA",
+   "beneficio": "Cada día sin tarjeta: 50 peticiones y 200k tokens de texto, 5 imágenes y 3 videos gratis con la misma llave",
+   "valor_usd": "no verificado",
+   "plazo": "Cuota diaria renovable, sin fecha de fin declarada",
+   "url": "https://clod.io/pricing",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; al llegar al límite da error, nunca cobra; México no confirmado explícitamente",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "clod-api-gratis-diaria",
+   "usos": [
+    "Generar imágenes y videos cortos gratis cada día para proyectos o redes",
+    "API de texto con tool calling para prototipar agentes sin pagar",
+    "Una sola llave para texto, imagen y video en tus apps"
+   ],
+   "limite": "50 peticiones/día con tope de 8k tokens de entrada y 2k de salida por petición; modelos gratis pueden cambiar."
+  },
+  {
+   "nombre": "Munito AI — 1M tokens/día por modelo",
+   "proveedor": "Munito AI",
+   "categoria": "API IA",
+   "beneficio": "Tier gratis: 1M tokens/día en DeepSeek V4.1 Flash y GLM-5.3 Flash, 4M/día en otros modelos de chat, sin tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Cuota diaria renovable (reset 00:00 UTC), sin fecha de fin declarada",
+   "url": "https://docs.munito.ai/rate-limits",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; requiere verificar número de teléfono; corre en capacidad sobrante (puede dar 503); México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "munito-ai-1m-tokens-dia",
+   "usos": [
+    "API compatible con OpenAI/Anthropic para agentes de código con mucha cuota diaria",
+    "Procesar documentos largos (hasta 256k tokens por petición)",
+    "Respaldo gratuito cuando se acabe la cuota de otros proveedores"
+   ],
+   "limite": "Velocidad baja en el tier gratis (2.5 req/min en el modelo principal) y posibles 503 en horas pico."
+  },
+  {
+   "nombre": "EdgeOne Makers (Tencent) — 500k tokens/mes + hosting",
+   "proveedor": "Tencent EdgeOne",
+   "categoria": "Nube / API IA",
+   "beneficio": "Edición gratis: 500,000 tokens/mes en modelos integrados (DeepSeek, Hunyuan, MiniMax, Kimi), 40 proyectos y funciones edge",
+   "valor_usd": "no verificado",
+   "plazo": "Cuota mensual de la edición gratis; cuotas pueden ajustarse tras comercialización",
+   "url": "https://pages.edgeone.ai/document/limits-and-quotas",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta según página oficial; México no confirmado; pensado para validación técnica, no producción",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "edgeone-makers-500k-tokens",
+   "usos": [
+    "Alojar webs y agentes de IA con modelos integrados sin configurar llaves",
+    "Probar modelos chinos (Hunyuan, Kimi) con cuota mensual gratis",
+    "Despliegues desde Git con SSL gratis para proyectos escolares"
+   ],
+   "limite": "500k tokens/mes compartidos entre todos tus proyectos; cuotas de la edición gratis pueden cambiar."
+  },
+  {
+   "nombre": "OrcaRouter — modelos $0 sin tarjeta",
+   "proveedor": "OrcaRouter",
+   "categoria": "API IA",
+   "beneficio": "Modelos siempre gratis a $0/token (alineación rotativa, hoy DeepSeek V4.1 Flash y GLM-5.3 Flash), 50 peticiones/día",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin; la alineación gratuita rota",
+   "url": "https://www.orcarouter.ai/offers",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; requiere cuenta GitHub con historial vinculada o una compra previa; México no confirmado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "orcarouter-modelos-gratis",
+   "usos": [
+    "Una API compatible con OpenAI para varios modelos, con los gratis como primera opción",
+    "Respaldo gratuito para bots y scripts personales",
+    "Probar modelos nuevos cuando entren a la alineación $0"
+   ],
+   "limite": "50 peticiones/día y 10/min sin recargas; quitar el sufijo -free al modelo pasa a cobro."
   }
  ],
  "certificaciones": [

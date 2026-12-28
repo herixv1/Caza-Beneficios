@@ -1,8 +1,9 @@
 'use strict';
 /* Corevia V2.0 — datos solo vía fetch('beneficios.json').
    Claves localStorage: se conservan las del sitio anterior para no perder datos:
-   cbg-favoritos, cbg-canjeados (arrays de slugs), cbg-tema ('claro'|'oscuro').
-   Nuevas: corevia-pasantias (objeto slug->estado), corevia-recientes,
+   cbg-favoritos, cbg-canjeados (arrays de claves compuestas seccion:slug;
+   las claves viejas solo-slug se migran sin perderse), cbg-tema ('claro'|'oscuro').
+   Nuevas: corevia-pasantias (objeto pasantias:slug->estado), corevia-recientes,
    corevia-vista, corevia-sidebar. */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -89,13 +90,23 @@ let tabAprender = 'certificaciones';
 let tabEspacio = 'favoritos';
 let vistaCarrera = 'lista';
 
+/* Solo una fecha ISO explícita en el plazo cuenta como fecha límite;
+   texto libre sin fecha no inventa vencimiento. Días de calendario en
+   America/Tijuana (Mexicali), no horas transcurridas. */
 const fechaEnPlazo = (plazo) => {
   const m = String(plazo || '').match(/(\d{4})-(\d{2})-(\d{2})/);
-  return m ? new Date(`${m[1]}-${m[2]}-${m[3]}T23:59:59`) : null;
+  if (!m) return null;
+  const f = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return isNaN(f) ? null : f;
+};
+const hoyMexicali = () => {
+  const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Tijuana',
+    year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+  return Date.UTC(y, m - 1, d);
 };
 const diasParaVencer = (item) => {
   const f = fechaEnPlazo(item.plazo);
-  return f ? Math.ceil((f - Date.now()) / 864e5) : null;
+  return f ? Math.round((f - hoyMexicali()) / 864e5) : null;
 };
 const textoItem = (i) => norm(`${i.nombre} ${i.proveedor} ${i.categoria} ${i.beneficio} ${i.alertas || ''} ${i.plazo || ''}`);
 const esEstudiantil = (i) => /estudiante|institucional|sheerid|student|universitario/.test(textoItem(i));
@@ -110,11 +121,30 @@ const porVencer = (i) => {
 const categoriasDe = (i) => ['Suscripciones', ...(MAPA_CATEGORIAS[i.categoria] || ['Productividad'])];
 const valorNum = (i) => (typeof i.valor_usd === 'number' && i.valor_usd > 0 ? i.valor_usd : 0);
 const todosItems = () => datos ? [
-  ...datos.suscripciones.map((i) => ({ ...i, _tipo: 'Beneficio' })),
-  ...datos.certificaciones.map((i) => ({ ...i, _tipo: 'Certificación' })),
-  ...datos.pasantias.map((i) => ({ ...i, _tipo: 'Pasantía' })),
+  ...datos.suscripciones.map((i) => ({ ...i, _tipo: 'Beneficio', _seccion: 'suscripciones', _key: `suscripciones:${i.slug}` })),
+  ...datos.certificaciones.map((i) => ({ ...i, _tipo: 'Certificación', _seccion: 'certificaciones', _key: `certificaciones:${i.slug}` })),
+  ...datos.pasantias.map((i) => ({ ...i, _tipo: 'Pasantía', _seccion: 'pasantias', _key: `pasantias:${i.slug}` })),
 ] : [];
-const buscarItem = (slug) => todosItems().find((i) => i.slug === slug);
+const buscarItem = (key) => todosItems().find((i) => i._key === key);
+/* Migración: claves viejas solo-slug -> compuestas. Un slug compartido entre
+   secciones se expande a todas sus secciones para no perder el dato; el
+   usuario puede desmarcar la que no era. Idempotente. */
+function migrarClaves() {
+  const items = todosItems();
+  for (const set of [favoritos, canjeados]) {
+    for (const k of [...set]) {
+      if (k.includes(':')) continue;
+      set.delete(k);
+      items.filter((i) => i.slug === k).forEach((i) => set.add(i._key));
+    }
+  }
+  for (const k of Object.keys(seguimiento)) {
+    if (!k.includes(':')) { seguimiento[`pasantias:${k}`] = seguimiento[k]; delete seguimiento[k]; }
+  }
+  store.setSet('cbg-favoritos', favoritos);
+  store.setSet('cbg-canjeados', canjeados);
+  store.setJSON('corevia-pasantias', seguimiento);
+}
 
 function toast(msg, error = false) {
   const el = document.createElement('div');
@@ -130,23 +160,23 @@ function chips(item) {
   const out = [`<span class="chip level-${esc(item.nivel || 'C')}" title="Nivel de valor">Nivel ${esc(item.nivel || '—')}</span>`];
   if (item.categoria) out.push(`<span class="chip">${esc(item.categoria)}</span>`);
   if (valorNum(item)) out.push(`<span class="chip value">$${item.valor_usd} USD</span>`);
-  if (porVencer(item)) out.push(`<span class="chip warn">${ic('clock')}${d !== null && d >= 0 ? `Vence en ${d} d` : 'Por vencer'}</span>`);
+  if (porVencer(item)) out.push(`<span class="chip warn">${ic('clock')}${d !== null && d >= 0 ? d === 0 ? 'Vence hoy' : `Vence en ${d} d` : 'Por vencer'}</span>`);
   else if (esPermanente(item)) out.push(`<span class="chip">${ic('check')}Permanente</span>`);
   if (sinTarjeta(item)) out.push('<span class="chip">Sin tarjeta</span>');
   if (esEstudiantil(item)) out.push('<span class="chip">Estudiantil</span>');
   return out.join('');
 }
 function tarjeta(item, opts = {}) {
-  const fav = favoritos.has(item.slug), canj = canjeados.has(item.slug);
+  const fav = favoritos.has(item._key), canj = canjeados.has(item._key);
   const inicial = esc((item.proveedor || item.nombre || '?').trim().charAt(0).toUpperCase());
   const seguimientoHtml = opts.seguimiento ? `
     <label class="muted" style="font-size:12.5px">Seguimiento
-      <select class="status-select" data-seguimiento="${esc(item.slug)}" aria-label="Estado de seguimiento de ${esc(item.nombre)}">
+      <select class="status-select" data-seguimiento="${esc(item._key)}" aria-label="Estado de seguimiento de ${esc(item.nombre)}">
         <option value="">Sin seguimiento</option>
-        ${ESTADOS_PASANTIA.map((e) => `<option value="${e}" ${seguimiento[item.slug] === e ? 'selected' : ''}>${e}</option>`).join('')}
+        ${ESTADOS_PASANTIA.map((e) => `<option value="${e}" ${seguimiento[item._key] === e ? 'selected' : ''}>${e}</option>`).join('')}
       </select></label>` : '';
   return `<article class="card">
-    <button type="button" class="card-top" data-detalle="${esc(item.slug)}" style="text-align:left;padding:0"
+    <button type="button" class="card-top" data-detalle="${esc(item._key)}" style="text-align:left;padding:0"
       aria-label="Ver detalle de ${esc(item.nombre)}">
       <span class="avatar" aria-hidden="true">${inicial}</span>
       <span><h3>${esc(item.nombre)}</h3><span class="provider">${esc(item.proveedor || '')}</span></span>
@@ -155,9 +185,9 @@ function tarjeta(item, opts = {}) {
     <div class="card-meta">${chips(item)}</div>
     ${seguimientoHtml}
     <div class="card-actions">
-      <button type="button" class="act-btn ${fav ? 'on' : ''}" data-fav="${esc(item.slug)}" aria-pressed="${fav}">${ic('star')}Favorito</button>
-      <button type="button" class="act-btn ${canj ? 'on' : ''}" data-canj="${esc(item.slug)}" aria-pressed="${canj}">${ic('check')}Canjeado</button>
-      <button type="button" class="act-btn" data-detalle="${esc(item.slug)}">Detalle</button>
+      <button type="button" class="act-btn ${fav ? 'on' : ''}" data-fav="${esc(item._key)}" aria-pressed="${fav}">${ic('star')}Favorito</button>
+      <button type="button" class="act-btn ${canj ? 'on' : ''}" data-canj="${esc(item._key)}" aria-pressed="${canj}">${ic('check')}Canjeado</button>
+      <button type="button" class="act-btn" data-detalle="${esc(item._key)}">Detalle</button>
     </div>
   </article>`;
 }
@@ -307,11 +337,11 @@ function bloqueMooc() {
 
 function secCarrera() {
   const items = ordenar(datos.pasantias);
-  const enSeguimiento = items.filter((i) => seguimiento[i.slug]).length;
+  const enSeguimiento = items.filter((i) => seguimiento[i._key]).length;
   let cuerpo;
   if (vistaCarrera === 'kanban') {
     cuerpo = `<div class="kanban">${ESTADOS_PASANTIA.map((e) => {
-      const col = items.filter((i) => seguimiento[i.slug] === e);
+      const col = items.filter((i) => seguimiento[i._key] === e);
       return `<section class="kanban-col" aria-label="Columna ${e}"><h3>${e}<span class="mono">${col.length}</span></h3>
         ${col.length ? col.map((i) => tarjeta(i, { seguimiento: true })).join('')
           : '<p class="muted" style="font-size:13px">Nada aquí todavía.</p>'}</section>`;
@@ -366,7 +396,7 @@ function secEspacio() {
     </div>`;
   } else {
     const set = tabEspacio === 'favoritos' ? favoritos : canjeados;
-    const items = ordenar(todosItems().filter((i) => set.has(i.slug)));
+    const items = ordenar(todosItems().filter((i) => set.has(i._key)));
     cuerpo = items.length ? `<div class="toolbar"><span class="spacer"></span>${toolbarVista()}</div>${gridHtml(items)}`
       : vacio(tabEspacio === 'favoritos' ? 'Aún no tienes favoritos' : 'Aún no marcas canjeados',
           'Usa los botones de cada tarjeta y aparecerán aquí.');
@@ -408,18 +438,18 @@ function irA(id) {
 
 /* ---------- Drawer detalle ---------- */
 let ultimoFoco = null;
-function abrirDetalle(slug) {
-  const item = buscarItem(slug);
+function abrirDetalle(key, focoRetorno) {
+  const item = buscarItem(key);
   if (!item) return;
-  ultimoFoco = document.activeElement;
-  const fav = favoritos.has(slug), canj = canjeados.has(slug);
+  ultimoFoco = focoRetorno || document.activeElement;
+  const fav = favoritos.has(key), canj = canjeados.has(key);
   const d = diasParaVencer(item);
   const kv = [
     ['Tipo', item._tipo], ['Proveedor', item.proveedor], ['Categoría', item.categoria],
     ['Nivel', item.nivel ? `Nivel ${item.nivel}` : null],
     ['Valor', valorNum(item) ? `$${item.valor_usd} USD` : (item.valor_usd === 'no verificado' ? 'No verificado' : null)],
     ['Plazo', item.plazo], ['Estado', item.estado],
-    ['Verificado', item.verificado || null],
+    ['Verificado', item.verificado || 'Sin fecha de verificación'],
     ['Vencimiento', d !== null ? (d >= 0 ? `En ${d} día(s)` : `Venció hace ${-d} día(s)`) : null],
   ].filter(([, v]) => v);
   $('#drawerBody').innerHTML = `
@@ -435,13 +465,13 @@ function abrirDetalle(slug) {
     <div class="detail-sec"><h3>Datos</h3>
       <dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
     ${item._tipo === 'Pasantía' ? `<div class="detail-sec"><h3>Seguimiento</h3>
-      <select class="status-select" data-seguimiento="${esc(slug)}" aria-label="Estado de seguimiento">
+      <select class="status-select" data-seguimiento="${esc(key)}" aria-label="Estado de seguimiento">
         <option value="">Sin seguimiento</option>
-        ${ESTADOS_PASANTIA.map((e) => `<option value="${e}" ${seguimiento[slug] === e ? 'selected' : ''}>${e}</option>`).join('')}
+        ${ESTADOS_PASANTIA.map((e) => `<option value="${e}" ${seguimiento[key] === e ? 'selected' : ''}>${e}</option>`).join('')}
       </select></div>` : ''}
     <div class="drawer-cta">
-      <button type="button" class="act-btn ${fav ? 'on' : ''}" data-fav="${esc(slug)}" aria-pressed="${fav}">${ic('star')}Favorito</button>
-      <button type="button" class="act-btn ${canj ? 'on' : ''}" data-canj="${esc(slug)}" aria-pressed="${canj}">${ic('check')}Canjeado</button>
+      <button type="button" class="act-btn ${fav ? 'on' : ''}" data-fav="${esc(key)}" aria-pressed="${fav}">${ic('star')}Favorito</button>
+      <button type="button" class="act-btn ${canj ? 'on' : ''}" data-canj="${esc(key)}" aria-pressed="${canj}">${ic('check')}Canjeado</button>
     </div>
     ${item.url ? `<div class="drawer-cta"><a class="btn primary" href="${esc(item.url)}"
       target="_blank" rel="noopener noreferrer">Fuente oficial ${ic('ext')}</a></div>` : ''}
@@ -483,31 +513,32 @@ function pintarPaleta() {
   paletaActiva = 0;
   cont.innerHTML = paletaItems.length ? paletaItems.map((i, idx) =>
     `<button type="button" class="palette-item ${idx === 0 ? 'active' : ''}" role="option"
-       aria-selected="${idx === 0}" data-paleta="${esc(i.slug)}">
+       aria-selected="${idx === 0}" data-paleta="${esc(i._key)}">
        <span class="avatar" aria-hidden="true">${esc((i.proveedor || i.nombre || '?').charAt(0).toUpperCase())}</span>
        <span class="t"><b>${esc(i.nombre)}</b><span>${esc(i._tipo)} · ${esc(i.proveedor || '')} · Nivel ${esc(i.nivel || '—')}</span></span>
        ${ic('arrow')}</button>`).join('')
     : `<div class="palette-head">Sin resultados para «${esc(q)}»</div>`;
 }
 function abrirPaleta() {
-  ultimoFoco = document.activeElement;
+  focoPaleta = document.activeElement;
   $('#paletteBackdrop').hidden = false;
   $('#paletteInput').value = '';
   pintarPaleta();
   $('#paletteInput').focus();
 }
-function cerrarPaleta() {
+let focoPaleta = null;
+function cerrarPaleta(restaurarFoco = true) {
   $('#paletteBackdrop').hidden = true;
-  if (ultimoFoco) ultimoFoco.focus();
+  if (restaurarFoco && focoPaleta) focoPaleta.focus();
 }
-function elegirPaleta(slug) {
+function elegirPaleta(key) {
   const q = $('#paletteInput').value.trim();
   if (q) {
     recientes = [q, ...recientes.filter((r) => norm(r) !== norm(q))].slice(0, 6);
     store.setJSON('corevia-recientes', recientes);
   }
-  cerrarPaleta();
-  abrirDetalle(slug);
+  cerrarPaleta(false); // solo queda el detalle; foco va al panel
+  abrirDetalle(key, $('#searchTrigger'));
 }
 
 /* ---------- Tema, exportar/importar/borrar ---------- */
@@ -540,6 +571,7 @@ function importarDatos(file) {
     store.setSet('cbg-canjeados', canjeados);
     store.setJSON('corevia-pasantias', seguimiento);
     store.setJSON('corevia-recientes', recientes);
+    if (datos) migrarClaves();
     render();
     toast('Datos importados correctamente.');
   }).catch(() => toast('Ese archivo no es una exportación válida de Corevia.', true));
@@ -632,7 +664,7 @@ document.addEventListener('keydown', (e) => {
   if (!$('#paletteBackdrop').hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter')) {
     if (e.key === 'Enter') {
       const item = paletaItems[paletaActiva];
-      if (item) { e.preventDefault(); elegirPaleta(item.slug); }
+      if (item) { e.preventDefault(); elegirPaleta(item._key); }
       return;
     }
     e.preventDefault();
@@ -679,6 +711,7 @@ fetch('beneficios.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
   .then((d) => {
     datos = d;
+    migrarClaves();
     const act = new Date(d.actualizado);
     $('#sideUpdated').textContent = isNaN(act) ? '' :
       `Actualizado ${act.toLocaleDateString('es-MX', { dateStyle: 'medium' })}`;

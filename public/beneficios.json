@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T00:08:32-08:00",
+ "actualizado": "2026-12-28T09:10:59-08:00",
  "pais": "México",
  "suscripciones": [
   {
@@ -1963,7 +1963,7 @@
    "verificado": "2026-12-27",
    "alertas": "Cuenta GOG gratuita; reclamo desde el banner de la home. Idiomas inglés/ruso, español no confirmado. Sin renovación.",
    "nivel": "B",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "memoria-gog-gratis",
    "usos": [
     "Aventura narrativa de ~8.5 h",
@@ -2290,7 +2290,7 @@
    "verificado": "2026-12-27",
    "alertas": "Cuenta Epic gratuita; hay que reclamarlo, no basta wishlist. Sin tarjeta ni renovación.",
    "nivel": "B",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "monument-valley-3-epic-gratis",
    "usos": [
     "Puzzle de arquitectura imposible, corto y relajante",
@@ -2310,7 +2310,7 @@
    "verificado": "2026-12-27",
    "alertas": "⚠️ Requiere el juego base de pago (no incluido). Cuenta Steam; sin tarjeta ni renovación.",
    "nivel": "C",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "tagah-dlc-steam-gratis",
    "usos": [
     "Desbloquear a Tagah si tienes el juego base",
@@ -3220,6 +3220,87 @@
     "Protección web contra phishing"
    ],
    "limite": "Windows Defender ya cubre lo básico: valor incremental bajo."
+  },
+  {
+   "nombre": "Vaaya — API gratis 200k tokens/día",
+   "proveedor": "Vaaya",
+   "categoria": "API IA",
+   "beneficio": "200,000 tokens/día y 30 req/min compartidos entre DeepSeek V4.1 Flash, GPT-OSS 120B/20B y Gemma 4 26B; +1M tokens de embeddings, 5,000 caracteres TTS y 30 min de transcripción/día, sin tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Gratis permanente (sin fecha de fin anunciada); resetea medianoche IST",
+   "url": "https://vaaya.ai/free-llm-api",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; requiere GitHub de 90+ días (si es más nuevo, pago único $1); no disponible en China continental; al llegar al límite responde 429, sin cobro automático",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "vaaya-api-gratis-200k",
+   "usos": [
+    "API compatible con OpenAI para tus proyectos y bots sin gastar",
+    "Agente de código con DeepSeek V4.1 Flash (contexto 1M) para documentos largos",
+    "Embeddings gratis para buscar en tus apuntes/PDFs (RAG)",
+    "Transcribir clases y generar voz en español con la misma clave"
+   ],
+   "limite": "No rinde para: producción con tráfico constante (200k/día se acaba y no hay SLA)."
+  },
+  {
+   "nombre": "Kiro Students — 1,000 créditos/mes por 1 año",
+   "proveedor": "Kiro (AWS)",
+   "categoria": "Estudiante",
+   "beneficio": "1,000 créditos/mes durante 12 meses con modelos premium, sin tarjeta; al terminar baja solo al plan gratis",
+   "valor_usd": "no verificado",
+   "plazo": "12 meses desde la verificación",
+   "url": "https://kiro.dev/students/",
+   "verificado": "2026-12-28",
+   "alertas": "Solo universidades participantes de la lista oficial; TecNM no confirmado en la lista (no verificado); verificación SheerID con correo universitario, 18+; créditos no se acumulan",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "kiro-students-1000-creditos",
+   "usos": [
+    "IDE agéntico con IA para proyectos de Sistemas y hackathons",
+    "Desarrollo guiado por specs para tareas grandes",
+    "CLI de Kiro para automatizar código desde terminal"
+   ],
+   "limite": "No rinde para: si TecNM no está en la lista, no se puede canjear; pedir que agreguen la escuela en la misma página."
+  },
+  {
+   "nombre": "Nutrient API Free — $5/mes",
+   "proveedor": "Nutrient",
+   "categoria": "API documentos",
+   "beneficio": "$5 USD de uso cada mes sin tarjeta para extracción de datos, procesador PDF, accesibilidad, viewer y PDF-a-Markdown; PDF-a-Markdown estándar gratis",
+   "valor_usd": 5,
+   "plazo": "Gratis permanente; resetea cada mes",
+   "url": "https://www.nutrient.io/api/pricing/",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; uso comercial limitado sin wallet; salida de Processor con marca de agua en plan gratis; la promo de $500 ya terminó (FAQ oficial)",
+   "nivel": "B",
+   "estado": "permanente",
+   "slug": "nutrient-api-free-5",
+   "usos": [
+    "Convertir PDFs de clase a Markdown para estudiar o meter a una IA",
+    "Extraer datos de facturas/documentos en proyectos",
+    "Visor de documentos embebido en una web"
+   ],
+   "limite": "No rinde para: volumen alto ($5/mes) ni salida limpia de Processor sin pagar."
+  },
+  {
+   "nombre": "Alien: Isolation gratis en Epic",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Juego base completo gratis (-100%, antes MX$599.00) para tu biblioteca Epic al reclamarlo antes del fin de la oferta",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2026-12-29 08:00 PST (Mexicali)",
+   "url": "https://store.epicgames.com/p/alien-isolation",
+   "verificado": "2026-12-28",
+   "alertas": "Cuenta Epic gratuita con 2FA; hay que reclamarlo, no basta wishlist. Sin tarjeta ni renovación. Solo juego base, sin DLC.",
+   "nivel": "A",
+   "estado": "por_vencer",
+   "slug": "alien-isolation-epic-gratis",
+   "usos": [
+    "Survival horror AAA de sigilo en la estación Sevastopol",
+    "Queda permanente en tu biblioteca tras reclamarlo",
+    "Corre bien en PC modesta/laptop"
+   ],
+   "limite": "No rinde para: quien no aguante terror/sigilo lento; ventana de solo 24 h."
   }
  ],
  "certificaciones": [

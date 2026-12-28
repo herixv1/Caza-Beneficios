@@ -131,6 +131,33 @@ portafolio. Sin datos personales ni credenciales.
 
 ---
 
+## 2026-12-28 — Bug buscador sobre la ficha y sincronización de datos
+
+- **Problema:** al buscar «GitHub» en el buscador global y elegir
+  «GitHub Foundations/Copilot voucher», el buscador quedaba encima de la
+  ficha de detalle y Escape cerraba primero la ficha. Además la vista
+  previa tenía 164 suscripciones frente a 168 en producción.
+- **Decisión:** corregir la causa raíz en CSS/JS y sincronizar
+  `public/beneficios.json` desde `main` sin editar su contenido; de paso,
+  claves compuestas sección+slug, vencimientos por días de calendario de
+  Mexicali, «Sin fecha de verificación» cuando falta el campo y subida de
+  versión de caché PWA.
+- **Motivo:** `.palette-backdrop{display:flex}` anulaba el atributo
+  `hidden`; el buscador nunca se ocultaba visualmente. Los slugs
+  compartidos entre secciones mezclaban favoritos/canjeados.
+- **Cambio:** `public/styles.css` (regla `[hidden]`), `public/app.js`
+  (foco/Escape por capas, migración de claves locales, fechas),
+  `public/sw.js` (caché v2, network-first), `public/beneficios.json`
+  (copia exacta de producción: 168+35+30).
+- **Prueba:** ver `docs/pruebas.md` (2026-12-28 mediodía): sintaxis,
+  servidor local, conteos, lógica de fechas y migración en Node.
+  Prueba visual en navegador real: pendiente.
+- **Resultado:** correcciones listas en local; pendiente de subir a
+  `redesign-v2` con aprobación.
+- **Aprendizaje:** un `display` en clase anula el `hidden` del navegador;
+  toda capa con `hidden` necesita la regla global que lo respete.
+- **Commit:** — (pendiente de subir)
+
 ## Plantilla para nuevas entradas
 
 Copia este bloque, complétalo con hechos verificables y no afirmes causas que

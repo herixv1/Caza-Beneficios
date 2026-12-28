@@ -174,3 +174,39 @@ y resultado observado real, y enlazar la captura correspondiente de
   navegador headless disponible; no se generaron capturas simuladas.
 - Revisión visual en navegador real (móvil/escritorio, claro/oscuro):
   **pendiente** de la vista previa.
+
+## Corrección buscador/detalle y datos (2026-12-28, mediodía)
+
+Pruebas reales ejecutadas localmente (sin navegador; ver pendientes):
+
+- `node --check public/app.js` y `node --check public/sw.js`: sin errores.
+- Servidor local sobre `public/`: `/`, `app.js`, `styles.css`, `sw.js`,
+  `beneficios.json`, `assets/manifest.webmanifest` → HTTP 200.
+- `beneficios.json` sincronizado desde `main` sin editar contenido:
+  168 suscripciones, 35 certificaciones, 30 pasantías (233),
+  `actualizado 2026-12-28T09:10:59-08:00`.
+- Lógica de vencimientos probada en Node con las funciones exactas:
+  hoy en Mexicali 2026-12-28; «Canje hasta 2026-12-31» → 3 días;
+  fecha 2026-12-28 → 0 («Vence hoy»); plazo de texto libre y plazo vacío
+  → sin vencimiento (null), no se inventa fecha.
+- Migración de claves probada en Node: un favorito viejo `freecodecamp`
+  se expande a `suscripciones:freecodecamp` y
+  `certificaciones:freecodecamp` sin perderse; las claves ya compuestas
+  no se tocan.
+- Causa raíz del bug buscador/detalle identificada por código:
+  `.palette-backdrop{display:flex}` anulaba el atributo `hidden`, así que
+  el buscador nunca se ocultaba visualmente sobre la ficha. Corrección:
+  regla global `[hidden]{display:none!important}`, cierre del buscador al
+  elegir por clic o Enter, foco al panel de detalle, retorno de foco al
+  buscador al cerrar, y Escape cierra primero la capa superior (buscador
+  si está abierto; si no, el detalle).
+- Sin fecha `verificado` (29/35 certificaciones, 30/30 pasantías) el
+  detalle muestra «Sin fecha de verificación», nunca «verificado hoy».
+- Service worker: caché `corevia-v2-shell-2`, network-first para JSON y
+  para el shell (sin UI obsoleta; caché solo offline).
+- Grep de privacidad en `public/`: limpio.
+
+Pendiente honesto: prueba visual en navegador real del flujo
+Ctrl+K → «GitHub» → clic/Enter en «GitHub Foundations/Copilot voucher» →
+solo detalle visible → Escape cierra detalle y devuelve el foco; y
+actualización PWA en dispositivo con la versión anterior instalada.

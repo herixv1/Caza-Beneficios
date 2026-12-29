@@ -314,3 +314,28 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 18px 90px;out
   #filtrosBtn{grid-column:2}
   .view-toggle{grid-column:3}
 }
+
+/* Opción 6 «Iconos y nivel»: icono lineal de categoría + insignia de nivel */
+.logo-tile{width:42px;height:42px;border-radius:12px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--tile,#9fb3c8);background:color-mix(in srgb,var(--tile,#9fb3c8) 12%,transparent)}
+.logo-tile .ic{width:22px;height:22px;stroke-width:1.75}
+[data-theme="light"] .logo-tile{color:color-mix(in srgb,var(--tile,#9fb3c8) 58%,#14202e);
+  background:color-mix(in srgb,var(--tile,#9fb3c8) 16%,transparent)}
+.title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.title-line h3,.title-line .row-name{min-width:0;overflow-wrap:anywhere}
+.row-text,.card-head{min-width:0}
+.nivel-badge{flex:none;font-size:11.5px;font-weight:650;line-height:1.35;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.nivel-S{color:#c1f86b;background:rgba(193,248,107,.12)}
+.nivel-A{color:#bf9aff;background:rgba(191,154,255,.12)}
+.nivel-B{color:#70b4ff;background:rgba(112,180,255,.12)}
+.nivel-C{color:#f5b544;background:rgba(245,181,68,.12)}
+[data-theme="light"] .nivel-S{color:#4c7d12;background:rgba(127,191,46,.16)}
+[data-theme="light"] .nivel-A{color:#6d28d9;background:rgba(139,92,246,.14)}
+[data-theme="light"] .nivel-B{color:#1d4ed8;background:rgba(59,130,246,.14)}
+[data-theme="light"] .nivel-C{color:#b45309;background:rgba(245,158,11,.16)}
+@media(max-width:767px){
+  .logo-tile{width:38px;height:38px;border-radius:11px}
+  .logo-tile .ic{width:20px;height:20px}
+  .row-main{gap:11px}
+  .nivel-badge{font-size:11px;padding:1px 6px}
+}

@@ -65,6 +65,12 @@ const ICONS = {
   game: '<path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l1 5A3 3 0 0 0 8 17.6l1.6-1.6h4.8L16 17.6a3 3 0 0 0 4.9-2l1-5A4.7 4.7 0 0 0 17.3 5z"/>',
   cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
   code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',
+  code2: '<path d="m8 6-6 6 6 6M16 6l6 6-6 6M13.5 4l-3 16"/>',
+  wave: '<path d="M3 10v4M7.5 7v10M12 4v16M16.5 7v10M21 10v4"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/>',
+  sparkles: '<path d="M11 4c.5 4.2 2.3 6 6.5 6.5-4.2.5-6 2.3-6.5 6.5-.5-4.2-2.3-6-6.5-6.5C8.7 10 10.5 8.2 11 4z"/><path d="M19 15c.25 2 1.1 2.85 3 3.1-1.9.25-2.75 1.1-3 3.1-.25-2-1.1-2.85-3-3.1 1.9-.25 2.75-1.1 3-3.1z"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  play: '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',
   inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
 };
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
@@ -181,7 +187,7 @@ function toast(msg, error = false) {
 /* ---------- Tarjetas ---------- */
 function chips(item) {
   const d = diasParaVencer(item);
-  const out = [`<span class="chip level-${esc(item.nivel || 'C')}" title="Nivel de valor">Nivel ${esc(item.nivel || '—')}</span>`];
+  const out = [];
   if (item.categoria) out.push(`<span class="chip">${esc(item.categoria)}</span>`);
   if (valorNum(item)) out.push(`<span class="chip value">$${item.valor_usd} USD</span>`);
   if (porVencer(item)) out.push(`<span class="chip warn">${ic('clock')}${d !== null && d >= 0 ? d === 0 ? 'Vence hoy' : `Vence en ${d} d` : 'Por vencer'}</span>`);
@@ -192,7 +198,6 @@ function chips(item) {
 }
 function tarjeta(item, opts = {}) {
   const fav = favoritos.has(item._key), canj = canjeados.has(item._key);
-  const inicial = esc((item.proveedor || item.nombre || '?').trim().charAt(0).toUpperCase());
   const seguimientoHtml = opts.seguimiento ? `
     <label class="muted" style="font-size:12.5px">Seguimiento
       <select class="status-select" data-seguimiento="${esc(item._key)}" aria-label="Estado de seguimiento de ${esc(item.nombre)}">
@@ -202,8 +207,8 @@ function tarjeta(item, opts = {}) {
   return `<article class="card">
     <button type="button" class="card-top" data-detalle="${esc(item._key)}" style="text-align:left;padding:0"
       aria-label="Ver detalle de ${esc(item.nombre)}">
-      <span class="avatar" aria-hidden="true">${inicial}</span>
-      <span><h3>${esc(item.nombre)}</h3><span class="provider">${esc(item.proveedor || '')}</span></span>
+      ${logoTile(item)}
+      <span class="card-head"><span class="title-line"><h3>${esc(item.nombre)}</h3>${nivelBadge(item)}</span><span class="provider">${esc(item.proveedor || '')}</span></span>
     </button>
     <p class="benefit">${esc(item.beneficio || '')}</p>
     <div class="card-meta">${chips(item)}</div>
@@ -241,30 +246,39 @@ const selectOrden = () => `<label class="muted" style="font-size:13px">Ordenar
 
 /* ---------- Secciones ---------- */
 
-const COLORES_LOGO = { azure:'#2B7CD3', microsoft:'#2B7CD3', github:'#24292F', mongo:'#1E7A46',
-  heroku:'#5B3FA8', google:'#3B82C4', jetbrains:'#7B2D8E', oracle:'#C74634', aws:'#E07B24',
-  amazon:'#E07B24', cloudflare:'#E07B24', notion:'#111111', figma:'#7B2D8E', vercel:'#111111',
-  supabase:'#1E7A46', neon:'#0E7A5F', firebase:'#D97706', spotify:'#1DB954', steam:'#2A475E',
-  epic:'#2F2F2F', collins:'#8B1E2D', qualcomm:'#3253DC', skyworks:'#0057A8', encora:'#0F766E' };
-const SIMBOLO_CATEGORIA = (item) => {
-  const t = norm(`${item.categoria || ''} ${item.nombre || ''}`);
-  if (/base de datos|datos|sql|postgres|mongo|mysql/.test(t)) return 'db';
-  if (/nube|hosting|servidor|cloud|deploy/.test(t)) return 'cloud';
-  if (/inteligencia|\bia\b|modelo|llm/.test(t)) return 'sparkle';
-  if (/api|token/.test(t)) return 'key';
-  if (/dominio|dns/.test(t)) return 'globe';
-  if (/diseno|video|musica|imagen/.test(t)) return 'palette';
-  if (/juego|entretenimiento|streaming/.test(t)) return 'game';
-  if (/estudiant|educacion|curso|certif/.test(t)) return 'grad';
-  if (/seguridad|vpn/.test(t)) return 'shield';
-  if (/gpu|computo|laboratorio/.test(t)) return 'cpu';
-  return 'code';
+/* Opción 6 «Iconos y nivel»: un icono lineal de categoría por recurso,
+   clasificado por proveedor exacto, sección y categoría real. Sin iniciales. */
+const iconoCategoria = (item) => {
+  const prov = norm(item.proveedor || ''), nombre = norm(item.nombre || '');
+  const cat = norm(item.categoria || '');
+  if (prov.includes('heroku')) return ['code2', '#bf9aff'];
+  if (prov.includes('deepgram')) return ['wave', '#53dac1'];
+  if (prov.includes('speechmatics')) return ['mic', '#ff9a6d'];
+  if (prov.includes('azure') || nombre.includes('azure')) return ['cloud', '#70b4ff'];
+  if (item._seccion === 'certificaciones' || cat.includes('certif')) return ['award', '#f5c86b'];
+  if (item._seccion === 'pasantias' || cat.includes('pasantia') || cat.includes('empleo')) return ['carrera', '#7dd3a8'];
+  if (/juego|entretenimiento|cupon/.test(cat)) return ['game', '#ff8fb2'];
+  if (/vpn|seguridad/.test(cat) || /seguridad|vpn/.test(nombre)) return ['shield', '#6ee7a0'];
+  if (/diseno/.test(cat)) return ['palette', '#f0a6ff'];
+  if (/musica/.test(cat)) return ['music', '#8be0c8'];
+  if (/video/.test(cat)) return ['play', '#ff9a6d'];
+  if (/api de voz|voz|audio|transcrip/.test(cat + ' ' + nombre)) return ['mic', '#ff9a6d'];
+  if (/\bia\b|inteligencia|modelo|llm/.test(cat)) return ['sparkles', '#ff92c8'];
+  if (/base de datos/.test(cat)) return ['db', '#6fc3ff'];
+  if (/dominio/.test(cat)) return ['globe', '#7dd3fc'];
+  if (/gpu|computo/.test(cat)) return ['cpu', '#a5b4fc'];
+  if (/nube|hosting|almacenamiento|servidor|backend/.test(cat)) return ['cloud', '#70b4ff'];
+  if (/api/.test(cat)) return ['key', '#ffd479'];
+  if (/estudiante|curso|educacion/.test(cat)) return ['grad', '#c1f86b'];
+  if (/software/.test(cat)) return ['code2', '#bf9aff'];
+  return ['layers', '#9fb3c8'];
 };
 const logoTile = (item) => {
-  const clave = Object.keys(COLORES_LOGO).find((k) => norm(item.proveedor || '').includes(k));
-  const inicial = esc((item.proveedor || item.nombre || '?').trim().charAt(0).toUpperCase());
-  return `<span class="logo-tile" aria-hidden="true" style="background:${clave ? COLORES_LOGO[clave] : '#33404F'}"><span class="logo-mono">${inicial}</span><span class="logo-sym">${ic(SIMBOLO_CATEGORIA(item))}</span></span>`;
+  const [icono, color] = iconoCategoria(item);
+  return `<span class="logo-tile" aria-hidden="true" style="--tile:${color}">${ic(icono)}</span>`;
 };
+const nivelBadge = (item) => ['S', 'A', 'B', 'C'].includes(item.nivel)
+  ? `<span class="nivel-badge nivel-${item.nivel}" title="Nivel de valor">Nivel ${item.nivel}</span>` : '';
 const vigenciaTxt = (item) => {
   const d = diasParaVencer(item);
   if (d !== null && d >= 0 && d <= 60) {
@@ -282,8 +296,8 @@ function fila(item) {
   const v = vigenciaTxt(item);
   return `<div class="row" role="button" tabindex="0" data-detalle="${esc(item._key)}"
       aria-label="Ver detalle de ${esc(item.nombre)}">
-    <span class="row-main">${logoTile(item)}<span>
-      <span class="row-name">${esc(item.nombre)}</span>
+    <span class="row-main">${logoTile(item)}<span class="row-text">
+      <span class="title-line"><span class="row-name">${esc(item.nombre)}</span>${nivelBadge(item)}</span>
       <span class="row-sub">${esc(item.categoria || item._tipo)} · ${esc(v.txt)}</span></span></span>
     <span class="row-cat">${esc(item.categoria || item._tipo)}</span>
     <span class="row-vig ${v.warn ? 'warn' : ''}">${ic('clock')}${esc(v.txt)}</span>
@@ -709,7 +723,7 @@ function pintarPaleta() {
   cont.innerHTML = paletaItems.length ? paletaItems.map((i, idx) =>
     `<button type="button" class="palette-item ${idx === 0 ? 'active' : ''}" role="option"
        aria-selected="${idx === 0}" data-paleta="${esc(i._key)}">
-       <span class="avatar" aria-hidden="true">${esc((i.proveedor || i.nombre || '?').charAt(0).toUpperCase())}</span>
+       ${logoTile(i)}
        <span class="t"><b>${esc(i.nombre)}</b><span>${esc(i._tipo)} · ${esc(i.proveedor || '')} · Nivel ${esc(i.nivel || '—')}</span></span>
        ${ic('arrow')}</button>`).join('')
     : `<div class="palette-head">Sin resultados para «${esc(q)}»</div>`;

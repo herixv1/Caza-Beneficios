@@ -664,6 +664,23 @@ const esJuegoRegalado = (i) => /juego|cupon/.test(norm(i.categoria || ''))
   || /gratis en (epic|steam|gog|itch)|juego completo gratis|dlc .*gratis/.test(norm(`${i.nombre || ''} ${i.beneficio || ''}`));
 const esElectronicaCad = (i) => /altium|orcad|solidworks|ansys|keysight|labview|pspice|cad 3d|diseno pcb/.test(
   norm(`${i.nombre || ''} ${i.proveedor || ''} ${i.beneficio || ''}`));
+/* Ofimática genérica (Office/Microsoft 365): no es recurso de desarrollo
+   web aunque mencione «PowerPoint web». Se juzga por identidad. */
+const esOfimatica = (i) => /\boffice\b|microsoft 365|\bword\b|powerpoint|outlook/.test(
+  norm(`${i.nombre || ''} ${i.proveedor || ''} ${i.categoria || ''}`));
+/* Coincidencia de interés. Para Web se usa el mismo criterio que la ruta:
+   nombre/proveedor/categoría/beneficio (nunca alertas: el «dominio TecNM
+   por confirmar» de Altium no lo hace web) y fuera electrónica/CAD y
+   ofimática genérica. */
+const coincideInteres = (i, interes) => {
+  if (!interes) return false;
+  if (interes.id === 'web') {
+    if (esElectronicaCad(i) || esOfimatica(i)) return false;
+    const textoWeb = norm(`${i.nombre || ''} ${i.proveedor || ''} ${i.categoria || ''} ${i.beneficio || ''}`);
+    return coincideAlguno(textoWeb, interes.kw);
+  }
+  return coincideAlguno(textoCompleto(i), interes.kw);
+};
 function clasificarRuta(items, rutaId, hoyMs) {
   const ruta = RUTAS.find((r) => r.id === rutaId) || RUTAS[0];
   const out = { principiante: [], intermedio: [], avanzado: [], total: 0 };
@@ -819,7 +836,7 @@ function recomendar(items, perfil, hoyMs, limite = 12) {
     const motivos = [];
     let score = 0;
     for (const interes of intereses) {
-      if (coincideAlguno(t, interes.kw)) {
+      if (coincideInteres(i, interes)) {
         score += 3;
         motivos.push(`Coincide con tu interés en ${interes.label}`);
       }
@@ -861,7 +878,7 @@ function alertasCoincidencias(items, cfg, hoyMs) {
   for (const i of items) {
     if (!vigenteCatalogo(i, hoyMs)) continue;
     const t = textoCompleto(i);
-    const motivos = intereses.filter((x) => coincideAlguno(t, x.kw)).map((x) => x.label);
+    const motivos = intereses.filter((x) => coincideInteres(i, x)).map((x) => x.label);
     if (motivos.length) coincidencias.push({ item: i, motivos });
     const f = fechaEnPlazo(i.plazo);
     if (f) {
@@ -934,6 +951,21 @@ function sugerirStack(rolId, items, hoyMs) {
     return { slot, item };
   });
 }
+/* Función de cada recurso del stack (hosting/dominio/BD/auth/…): se
+   persiste junto al proyecto al sugerir/añadir para que la etiqueta siga
+   visible al recargar; en proyectos guardados antes de esta función se
+   deriva del rol y del propio recurso al renderizar. */
+const derivarFuncionStack = (rolId, item) => {
+  const rol = STACK_ROLES.find((r) => r.id === rolId) || STACK_ROLES[0];
+  const slot = rol.slots.find(([, kw]) => coincideAlguno(textoCompleto(item), kw));
+  return slot ? slot[0] : null;
+};
+const funcionStack = (proyecto, item) => {
+  const guardada = proyecto && proyecto.funciones && typeof proyecto.funciones === 'object'
+    ? proyecto.funciones[item._key] : null;
+  return (typeof guardada === 'string' && guardada)
+    || derivarFuncionStack(proyecto && proyecto.rol, item);
+};
 
 /* Calculadora: ahorro confirmado solo con precio comprobado. Créditos,
    techos de uso («hasta $X») y precios comparables son valor de
@@ -1092,6 +1124,9 @@ function validarImportacion(d) {
         || typeof proyecto.nombre !== 'string'
         || !STACK_ROLES.some((r) => r.id === proyecto.rol)
         || !esStrings(proyecto.items)) return error('«stack» contiene un proyecto con formato no válido.');
+      if ('funciones' in proyecto && (!esObjeto(proyecto.funciones)
+        || !Object.values(proyecto.funciones).every((v) => typeof v === 'string' && v.length <= 60)))
+        return error('«stack» contiene funciones con formato no válido.');
     }
   }
   if ('manual' in d) {
@@ -1397,6 +1432,7 @@ function bloqueStack() {
       ${elegidos.length ? `<ul class="stack-items">${elegidos.map((i) => `
         <li>${logoTile(i)}
           <button type="button" class="stack-nombre" data-detalle="${esc(i._key)}">${esc(i.nombre)}</button>
+          ${funcionStack(p, i) ? `<span class="chip stack-funcion">${esc(funcionStack(p, i))}</span>` : ''}
           ${nivelBadge(i)}
           <button type="button" class="act-btn" data-accion="stack-quitar" data-valor="${esc(p.id)}" data-item="${esc(i._key)}"
             aria-label="Quitar ${esc(i.nombre)} del proyecto">Quitar</button>
@@ -2532,7 +2568,7 @@ function manejarAccion(t) {
         || `Proyecto ${stackProyectos.length + 1}`;
       const rol = ($('#stackRol') || {}).value || 'web';
       const proyecto = { id: `p${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`,
-        nombre, rol, items: [] };
+        nombre, rol, items: [], funciones: {} };
       stackProyectos = [...stackProyectos, proyecto];
       guardarStack();
       renderYEnfocar(`[data-stack-nombre="${proyecto.id}"]`);
@@ -2544,8 +2580,13 @@ function manejarAccion(t) {
       const sugerencia = sugerirStack(proyecto.rol, todosItems(), hoyMexicali());
       const sinRecurso = sugerencia.filter((x) => !x.item).map((x) => x.slot);
       let anadidos = 0;
-      for (const { item } of sugerencia) {
-        if (item && !proyecto.items.includes(item._key)) {
+      if (!proyecto.funciones || typeof proyecto.funciones !== 'object') proyecto.funciones = {};
+      for (const { slot, item } of sugerencia) {
+        if (!item) continue;
+        /* La función se persiste aunque el recurso ya estuviera: así la
+           etiqueta se ve también al recargar. */
+        proyecto.funciones[item._key] = slot;
+        if (!proyecto.items.includes(item._key)) {
           proyecto.items.push(item._key); anadidos += 1;
         }
       }
@@ -2569,6 +2610,7 @@ function manejarAccion(t) {
       const proyecto = stackProyectos.find((x) => x.id === valor);
       if (proyecto) {
         proyecto.items = proyecto.items.filter((k) => k !== t.dataset.item);
+        if (proyecto.funciones) delete proyecto.funciones[t.dataset.item];
         guardarStack(); render();
         toast('Recurso quitado del stack.');
       }
@@ -2581,6 +2623,12 @@ function manejarAccion(t) {
       if (!proyecto || !key) { toast('Elige primero un recurso del catálogo.', true); return true; }
       if (proyecto.items.includes(key)) { toast('Ese recurso ya está en el proyecto.', true); return true; }
       proyecto.items.push(key);
+      const itemAnadido = buscarItem(key);
+      const funcionAnadido = itemAnadido ? derivarFuncionStack(proyecto.rol, itemAnadido) : null;
+      if (funcionAnadido) {
+        if (!proyecto.funciones || typeof proyecto.funciones !== 'object') proyecto.funciones = {};
+        proyecto.funciones[key] = funcionAnadido;
+      }
       guardarStack();
       renderYEnfocar(`[data-stack-add="${CSS.escape(valor)}"]`);
       toast('Recurso añadido al stack.'); return true;

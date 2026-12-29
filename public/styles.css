@@ -507,3 +507,4 @@ details.ruta-nivel>summary:focus-visible{outline:2px solid var(--lime);outline-o
   .fuentes-grid{grid-template-columns:1fr}
   .etapa{gap:9px;padding:10px 2px}
 }
+.stack-funcion{flex:none;font-weight:650;color:var(--lime);border-color:var(--lime)}

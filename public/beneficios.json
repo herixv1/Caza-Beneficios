@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T09:10:59-08:00",
+ "actualizado": "2026-12-29T09:10:06-08:00",
  "pais": "México",
  "suscripciones": [
   {
@@ -3293,7 +3293,7 @@
    "verificado": "2026-12-28",
    "alertas": "Cuenta Epic gratuita con 2FA; hay que reclamarlo, no basta wishlist. Sin tarjeta ni renovación. Solo juego base, sin DLC.",
    "nivel": "A",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "alien-isolation-epic-gratis",
    "usos": [
     "Survival horror AAA de sigilo en la estación Sevastopol",
@@ -3301,6 +3301,516 @@
     "Corre bien en PC modesta/laptop"
    ],
    "limite": "No rinde para: quien no aguante terror/sigilo lento; ventana de solo 24 h."
+  },
+  {
+   "nombre": "Sybil — todos los modelos abiertos gratis hasta 2027-01-01",
+   "proveedor": "Sybil",
+   "categoria": "API IA",
+   "beneficio": "Uso gratis de todos los modelos abiertos (chat y API) hasta 2027-01-01 09:00 PT; después no hay plan gratis",
+   "valor_usd": "no verificado",
+   "plazo": "Hasta 2027-01-01 09:00 PT (Mexicali)",
+   "url": "https://sybil.com/",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta confirmada en página oficial; México no confirmado; las peticiones no pagadas pueden almacenarse durante la promo: no enviar datos sensibles",
+   "nivel": "A",
+   "estado": "por_vencer",
+   "slug": "sybil-modelos-gratis-hasta-2027-01-01",
+   "usos": [
+    "Probar DeepSeek, GLM, Qwen y gpt-oss con una sola API compatible con OpenAI",
+    "Correr tareas pesadas de código o estudio estos días sin gastar cuota de otros servicios",
+    "Comparar modelos abiertos lado a lado antes de elegir cuál usar en tus proyectos"
+   ],
+   "limite": "Termina el 2027-01-01 09:00 PT y no queda plan gratis; límites de velocidad no publicados."
+  },
+  {
+   "nombre": "CLōD — API gratis diaria (texto, imagen y video)",
+   "proveedor": "CLōD",
+   "categoria": "API IA",
+   "beneficio": "Cada día sin tarjeta: 50 peticiones y 200k tokens de texto, 5 imágenes y 3 videos gratis con la misma llave",
+   "valor_usd": "no verificado",
+   "plazo": "Cuota diaria renovable, sin fecha de fin declarada",
+   "url": "https://clod.io/pricing",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; al llegar al límite da error, nunca cobra; México no confirmado explícitamente",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "clod-api-gratis-diaria",
+   "usos": [
+    "Generar imágenes y videos cortos gratis cada día para proyectos o redes",
+    "API de texto con tool calling para prototipar agentes sin pagar",
+    "Una sola llave para texto, imagen y video en tus apps"
+   ],
+   "limite": "50 peticiones/día con tope de 8k tokens de entrada y 2k de salida por petición; modelos gratis pueden cambiar."
+  },
+  {
+   "nombre": "Munito AI — 1M tokens/día por modelo",
+   "proveedor": "Munito AI",
+   "categoria": "API IA",
+   "beneficio": "Tier gratis: 1M tokens/día en DeepSeek V4.1 Flash y GLM-5.3 Flash, 4M/día en otros modelos de chat, sin tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Cuota diaria renovable (reset 00:00 UTC), sin fecha de fin declarada",
+   "url": "https://docs.munito.ai/rate-limits",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; requiere verificar número de teléfono; corre en capacidad sobrante (puede dar 503); México no confirmado",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "munito-ai-1m-tokens-dia",
+   "usos": [
+    "API compatible con OpenAI/Anthropic para agentes de código con mucha cuota diaria",
+    "Procesar documentos largos (hasta 256k tokens por petición)",
+    "Respaldo gratuito cuando se acabe la cuota de otros proveedores"
+   ],
+   "limite": "Velocidad baja en el tier gratis (2.5 req/min en el modelo principal) y posibles 503 en horas pico."
+  },
+  {
+   "nombre": "EdgeOne Makers (Tencent) — 500k tokens/mes + hosting",
+   "proveedor": "Tencent EdgeOne",
+   "categoria": "Nube / API IA",
+   "beneficio": "Edición gratis: 500,000 tokens/mes en modelos integrados (DeepSeek, Hunyuan, MiniMax, Kimi), 40 proyectos y funciones edge",
+   "valor_usd": "no verificado",
+   "plazo": "Cuota mensual de la edición gratis; cuotas pueden ajustarse tras comercialización",
+   "url": "https://pages.edgeone.ai/document/limits-and-quotas",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta según página oficial; México no confirmado; pensado para validación técnica, no producción",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "edgeone-makers-500k-tokens",
+   "usos": [
+    "Alojar webs y agentes de IA con modelos integrados sin configurar llaves",
+    "Probar modelos chinos (Hunyuan, Kimi) con cuota mensual gratis",
+    "Despliegues desde Git con SSL gratis para proyectos escolares"
+   ],
+   "limite": "500k tokens/mes compartidos entre todos tus proyectos; cuotas de la edición gratis pueden cambiar."
+  },
+  {
+   "nombre": "OrcaRouter — modelos $0 sin tarjeta",
+   "proveedor": "OrcaRouter",
+   "categoria": "API IA",
+   "beneficio": "Modelos siempre gratis a $0/token (alineación rotativa, hoy DeepSeek V4.1 Flash y GLM-5.3 Flash), 50 peticiones/día",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin; la alineación gratuita rota",
+   "url": "https://www.orcarouter.ai/offers",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; requiere cuenta GitHub con historial vinculada o una compra previa; México no confirmado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "orcarouter-modelos-gratis",
+   "usos": [
+    "Una API compatible con OpenAI para varios modelos, con los gratis como primera opción",
+    "Respaldo gratuito para bots y scripts personales",
+    "Probar modelos nuevos cuando entren a la alineación $0"
+   ],
+   "limite": "50 peticiones/día y 10/min sin recargas; quitar el sufijo -free al modelo pasa a cobro."
+  },
+  {
+   "nombre": "Inferaft — 10M tokens/día hasta 2027-01-08",
+   "proveedor": "Inferaft",
+   "categoria": "API IA",
+   "beneficio": "Hasta 10M tokens/día en DeepSeek V4.1 Flash (máx. 4M/5 h, 2 concurrentes), sin tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Cuota ampliada hasta 2027-01-08 UTC; luego límites estándar no publicados",
+   "url": "https://inferaft.com/pricing",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; login con Google; primeros 25,000 workspaces, sujeto a capacidad; gateway de terceros: no enviar código/datos sensibles",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "inferaft-10m-tokens-dia-hasta-2027-01-08",
+   "usos": [
+    "Agente de código diario hasta el 8 de enero",
+    "Refactors y resúmenes largos por lotes",
+    "Generar tests y documentación",
+    "Respaldo cuando OpenRouter/Groq lleguen a su límite"
+   ],
+   "limite": "Temporal: caduca el 2027-01-08 y puede agotarse el cupo de workspaces; un solo modelo."
+  },
+  {
+   "nombre": "Keenable — Search/Fetch API 100K/mes",
+   "proveedor": "Keenable",
+   "categoria": "API IA",
+   "beneficio": "100,000 peticiones gratis/mes (search+fetch) con API key; valor $400 según docs oficiales",
+   "valor_usd": 400,
+   "plazo": "Mensual recurrente, sin fecha de fin anunciada",
+   "url": "https://keenable.ai/pricing",
+   "verificado": "2026-12-28",
+   "alertas": "Posible tarjeta según tipo de correo (correos desechables/de privacidad empiezan en 1,000/mes); no activar recarga automática",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "keenable-search-fetch-api-100k-mes",
+   "usos": [
+    "Búsqueda web para agentes/RAG sin gastar Tavily/Exa",
+    "Convertir páginas a Markdown limpio",
+    "Monitoreo de precios o noticias",
+    "Alimentar proyectos con fuentes web"
+   ],
+   "limite": "Si tu cuenta queda en 1,000/mes baja mucho su valor; es búsqueda/fetch, no LLM."
+  },
+  {
+   "nombre": "dl.new Free — 10M tokens/semana",
+   "proveedor": "dl.new",
+   "categoria": "API IA",
+   "beneficio": "10M tokens/semana de DeepSeek V4.1 Flash para agentes de código, sin tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Semanal recurrente (reset lunes 00:00 UTC), sin fecha de fin publicada",
+   "url": "https://dl.new/pricing",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; login con GitHub; revisan antigüedad de cuenta",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "dl-new-free-10m-tokens-semana",
+   "usos": [
+    "Programar con agente sin gastar tu cuota principal",
+    "Tareas de repo de fin de semana",
+    "Segundo agente para tests/revisión",
+    "Practicar OpenCode/Codex"
+   ],
+   "limite": "El 10M lleva 95.5% de caching aplicado; el consumo útil depende de cuánto cachee tu agente."
+  },
+  {
+   "nombre": "Google Skills + GEAR — 35 créditos/mes",
+   "proveedor": "Google Cloud",
+   "categoria": "Cursos",
+   "beneficio": "35 créditos de aprendizaje mensuales gratis en Google Skills (labs e insignias) al unirte a GEAR",
+   "valor_usd": "no verificado",
+   "plazo": "Mensual recurrente, sin fecha de fin publicada",
+   "url": "https://www.skills.google/?locale=es",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta para el nivel gratuito; no es saldo de Google Cloud, solo créditos de aprendizaje",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "google-skills-gear-35-creditos-mes",
+   "usos": [
+    "Labs de Gemini/Vertex AI sin pagar",
+    "Insignias de Google Skills para tu CV",
+    "Preparar certificaciones de Google Cloud",
+    "Practicar agentes de IA con entorno real"
+   ],
+   "limite": "35 créditos/mes alcanzan para pocos labs; rutas largas requieren esperar la renovación."
+  },
+  {
+   "nombre": "Articul8 Bivia — 1,000M tokens de decisión",
+   "proveedor": "Articul8",
+   "categoria": "API IA",
+   "beneficio": "1,000 millones de tokens gratis, sin suscripción ni tarjeta, según página oficial",
+   "valor_usd": 42,
+   "plazo": "Sin fecha de vencimiento publicada; cupo de early adopters reportado",
+   "url": "https://www.articul8.ai/bivia",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta según oficial; puede requerir acceso/aprobación",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "articul8-bivia-1-000m-tokens-de-decision",
+   "usos": [
+    "Clasificar/routing de tickets o documentos",
+    "Decisiones sí/no con confianza sobre texto/PDF/imagen/audio",
+    "Filtrar logs antes de un LLM caro",
+    "Validaciones en agentes"
+   ],
+   "limite": "No es chatbot ni genera prosa: devuelve decisiones estructuradas."
+  },
+  {
+   "nombre": "Zinn Deploy — primera app gratis",
+   "proveedor": "Zinn Digital",
+   "categoria": "Hosting",
+   "beneficio": "1 app gratis por cuenta (512 MB RAM, 0.25 vCPU, 10 GB/mes) + Postgres gratis de 1 GB; uso comercial permitido",
+   "valor_usd": "no verificado",
+   "plazo": "Plan gratuito permanente según FAQ oficial",
+   "url": "https://zinndeploy.com/",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta según cobertura de lanzamiento; sin dominio propio en gratis; apps gratis solo en Alemania",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "zinn-deploy-primera-app-gratis",
+   "usos": [
+    "Desplegar un proyecto escolar con backend real",
+    "Alojar una API pequeña para tu portafolio",
+    "Probar una app hecha con IA sin pagar",
+    "Postgres gratis para prácticas de bases de datos"
+   ],
+   "limite": "Proveedor lanzado el 2026-12-21: sin garantía de permanencia; no guardar datos críticos."
+  },
+  {
+   "nombre": "DataCamp Classrooms — Premium vía profesor",
+   "proveedor": "DataCamp",
+   "categoria": "Cursos",
+   "beneficio": "500+ cursos y certificaciones Premium gratis 6 meses por aula aprobada, reaplicable cada semestre",
+   "valor_usd": "no verificado",
+   "plazo": "6 meses por aprobación",
+   "url": "https://support.datacamp.com/en-us/articles/17599002-datacamp-classrooms-an-overview",
+   "verificado": "2026-12-28",
+   "alertas": "El estudiante no puede aplicar solo: debe aplicar un profesor e invitar alumnos; sin tarjeta",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "datacamp-classrooms-premium-via-profesor",
+   "usos": [
+    "Pedir a un profe de datos/programación que abra el aula para el grupo",
+    "Certificarte en SQL/Python gratis",
+    "Practicar para entrevistas técnicas",
+    "Rutas completas de data science"
+   ],
+   "limite": "Sin profesor que aplique no hay acceso; no es canje individual inmediato."
+  },
+  {
+   "nombre": "Kilo Gateway — modelos gratis sin crédito",
+   "proveedor": "Kilo",
+   "categoria": "API IA",
+   "beneficio": "Modelos marcados free a $0 (kilo-auto/free), sin créditos ni tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Mientras haya modelos free de partners",
+   "url": "https://kilo.ai/docs/getting-started/using-kilo-for-free",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; algunos modelos free pueden registrar prompts: no mandar código privado",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "kilo-gateway-modelos-gratis-sin-credito",
+   "usos": [
+    "Coding ligero en VS Code/CLI",
+    "Tareas de fondo con modelo free",
+    "Respaldo sin API key propia",
+    "Probar Kilo sin pagar"
+   ],
+   "limite": "Sin cuota publicada: no planificable."
+  },
+  {
+   "nombre": "Plugsky Free — 50K tokens/día",
+   "proveedor": "Plugsky",
+   "categoria": "API IA",
+   "beneficio": "Cuentas nuevas: 100 peticiones/día y 50,000 tokens/día, sin tarjeta",
+   "valor_usd": "no verificado",
+   "plazo": "Plan Free recurrente, sin fin anunciado",
+   "url": "https://plugsky.com/pricing",
+   "verificado": "2026-12-28",
+   "alertas": "Sin tarjeta; solo modelos propios Micro/Lite; revisar privacidad/entrenamiento",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "plugsky-free-50k-tokens-dia",
+   "usos": [
+    "Scripts pequeños",
+    "Clasificación/resúmenes cortos",
+    "Probar integración OpenAI-compatible",
+    "Respaldo menor"
+   ],
+   "limite": "Cuota nueva mucho menor que la legacy que anuncian algunos listados."
+  },
+  {
+   "nombre": "Scaleway Generative APIs — 1M tokens",
+   "proveedor": "Scaleway",
+   "categoria": "API IA",
+   "beneficio": "1,000,000 tokens gratis para clientes nuevos",
+   "valor_usd": "no verificado",
+   "plazo": "Único, no recurrente",
+   "url": "https://www.scaleway.com/en/blog/enterprise-ready-generative-apis",
+   "verificado": "2026-12-28",
+   "alertas": "Cuenta cloud; puede exigir método de pago/KYC; cobro desde el token 1,000,001 si hay pago configurado",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "scaleway-generative-apis-1m-tokens",
+   "usos": [
+    "Probar modelos abiertos EU",
+    "Batch pequeño",
+    "Comparar privacidad/latencia EU"
+   ],
+   "limite": "1M único se consume rápido con agentes."
+  },
+  {
+   "nombre": "OVHcloud AI Endpoints — anónimo 2 req/min",
+   "proveedor": "OVHcloud",
+   "categoria": "API IA",
+   "beneficio": "Sin key: 2 peticiones/min por IP y modelo",
+   "valor_usd": "no verificado",
+   "plazo": "Acceso anónimo recurrente según docs",
+   "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started",
+   "verificado": "2026-12-28",
+   "alertas": "Tarjeta solo para key; anónimo muy limitado",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "ovhcloud-ai-endpoints-anonimo-2-req-min",
+   "usos": [
+    "Probar un modelo abierto EU",
+    "Embeddings ocasionales",
+    "Fallback de emergencia muy ligero"
+   ],
+   "limite": "2/min no sostiene un agente."
+  },
+  {
+   "nombre": "The Seven Enchantments gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Folk horror en primera persona completo, gratis para conservar según rastreadores",
+   "valor_usd": "no verificado",
+   "plazo": "Termina 2026-12-29 12:02 Mexicali",
+   "url": "https://store.epicgames.com/es-MX/",
+   "verificado": "2026-12-28",
+   "alertas": "No verificado en fuente oficial directa; verificar $0.00 en México; 18+, ~30 GB",
+   "nivel": "B",
+   "estado": "por_vencer",
+   "slug": "the-seven-enchantments-gratis-en-epic-no-verificado",
+   "usos": [
+    "Campaña de terror individual",
+    "Probar folk horror sin comprarlo",
+    "Reclamar ahora y descargar cuando haya espacio"
+   ],
+   "limite": "Vence pocas horas después de abrir el Mystery Game 14."
+  },
+  {
+   "nombre": "Bunnyhop gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Plataformas/aventura completa gratis para conservar según rastreadores",
+   "valor_usd": "no verificado",
+   "plazo": "Termina 2026-12-31 14:00 Mexicali",
+   "url": "https://store.epicgames.com/es-MX/",
+   "verificado": "2026-12-28",
+   "alertas": "No verificado en fuente oficial directa; verificar $0.00 en México",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "bunnyhop-gratis-en-epic-no-verificado",
+   "usos": [
+    "Juego ligero para sesiones cortas",
+    "Opción familiar/cozy",
+    "Biblioteca para laptop modesta"
+   ],
+   "limite": "Valor bajo; confirmar precio $0 antes de reclamar."
+  },
+  {
+   "nombre": "Together After Dark gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Horror cooperativo 1-4 jugadores gratis para conservar según rastreadores",
+   "valor_usd": "no verificado",
+   "plazo": "Termina 2027-01-01 19:03 Mexicali",
+   "url": "https://store.epicgames.com/es-MX/",
+   "verificado": "2026-12-28",
+   "alertas": "No verificado en fuente oficial directa; cada amigo reclama su copia",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "together-after-dark-gratis-en-epic-no-verificado",
+   "usos": [
+    "Noche cooperativa con amigos",
+    "Probar horror multijugador",
+    "Reclamar copias para todo el grupo"
+   ],
+   "limite": "Valor depende de tener con quién jugar."
+  },
+  {
+   "nombre": "Calico móvil gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store Mobile",
+   "categoria": "Juegos",
+   "beneficio": "Simulador de cafetería de gatos para móvil gratis para conservar; no incluye PC",
+   "valor_usd": "no verificado",
+   "plazo": "Termina 2026-12-31 08:00 Mexicali",
+   "url": "https://store.epicgames.com/p/calico-android-83faf9",
+   "verificado": "2026-12-28",
+   "alertas": "No verificado en fuente oficial directa; Android 11+; iOS según región",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "calico-movil-gratis-en-epic-no-verificado",
+   "usos": [
+    "Juego relajante en teléfono",
+    "Sesiones cortas fuera de casa"
+   ],
+   "limite": "Solo móvil; no confundir con la versión de PC."
+  },
+  {
+   "nombre": "Rulebound gratis en itch.io (no verificado)",
+   "proveedor": "itch.io / Garage Monke",
+   "categoria": "Juegos",
+   "beneficio": "Horror surrealista para Windows, descarga DRM-free gratis para conservar según rastreadores",
+   "valor_usd": "no verificado",
+   "plazo": "Termina 2026-12-31 09:00 Mexicali",
+   "url": "https://garagemonke.itch.io/rulebound",
+   "verificado": "2026-12-28",
+   "alertas": "No verificado directamente en ficha oficial; verificar $0.00, pago voluntario no obligatorio; no entrega clave Steam",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "rulebound-gratis-en-itch-io-no-verificado",
+   "usos": [
+    "Partida corta de horror",
+    "Probar un indie reciente",
+    "Conservar instalador DRM-free"
+   ],
+   "limite": "Solo Windows, sin clave de Steam."
+  },
+  {
+   "nombre": "Wiro for Students — hasta $200 USD en créditos IA",
+   "proveedor": "Wiro AI",
+   "categoria": "Estudiantil / IA",
+   "beneficio": "Hasta $200 USD en créditos (12 meses) para 1,000+ modelos de imagen, video, audio, 3D y lenguaje vía una API, sin tarjeta ni renovación",
+   "valor_usd": 200,
+   "plazo": "12 meses desde que cae el crédito; sin fecha de cierre publicada",
+   "url": "https://wiro.ai/student",
+   "verificado": "2026-12-29",
+   "alertas": "Sin tarjeta; requiere correo institucional en la cuenta y revisión manual (~2 días hábiles) con universidad, programa, LinkedIn y qué vas a construir; estudiantes de educación superior en todo el mundo; un grant por persona; no trabajo para clientes ni reventa",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "wiro-for-students-200-creditos",
+   "usos": [
+    "Generar imágenes/video para proyectos y portafolio (p. ej. ~5,100 imágenes Nano Banana o hasta ~500 clips Sora 2/Veo 3.1 Fast a precios de lista)",
+    "Probar modelos caros de video sin GPU propia para demos de clase o hackathones",
+    "Conectar el gateway compatible con OpenAI (llm.wiro.ai/v1) a tu código o editor cambiando la base URL",
+    "Armar pipelines imagen→voz→video para presentaciones y prototipos"
+   ],
+   "limite": "No rinde para: trabajo pagado de clientes o reventa de créditos; el monto es «hasta» $200 y depende de la revisión."
+  },
+  {
+   "nombre": "Camber Student — cómputo gratis vía GitHub Student Pack",
+   "proveedor": "Camber",
+   "categoria": "Estudiantil / Nube",
+   "beneficio": "Plan Student $0: 40 h CPU/mes, 7,500 unidades de IA/mes y 50 GB, mientras seas estudiante (vía GitHub Student Developer Pack)",
+   "valor_usd": "no verificado",
+   "plazo": "Mientras dure tu estatus de estudiante verificado; cuotas mensuales sin acumulación",
+   "url": "https://docs.cambercloud.com/docs/plans-pricing",
+   "verificado": "2026-12-29",
+   "alertas": "Requiere GitHub Student Developer Pack activo; sin GPU en plan Student según docs oficiales de Camber (otros listados citan 5 h GPU: no confirmado); tarjeta no confirmada en fuente oficial",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "camber-student-github-pack",
+   "usos": [
+    "Correr notebooks y análisis de datos sin cargar tu laptop",
+    "Jobs largos de CPU para tareas de estructuras de datos o estadística",
+    "Guardar datasets y proyectos (50 GB) en la nube",
+    "Usar su agente de IA para explorar datos de un proyecto escolar"
+   ],
+   "limite": "No rinde para: entrenar modelos con GPU; para eso Kaggle/Colab rinden más."
+  },
+  {
+   "nombre": "Wispr Flow Pro estudiantes — 3 meses gratis",
+   "proveedor": "Wispr Flow",
+   "categoria": "Estudiantil / Productividad",
+   "beneficio": "3 meses de Flow Pro gratis para estudiantes nuevos en Pro (dictado ilimitado), luego 50% off ($6 USD/mes anual)",
+   "valor_usd": "no verificado",
+   "plazo": "3 meses desde activación",
+   "url": "https://wisprflow.ai/students",
+   "verificado": "2026-12-29",
+   "alertas": "RENOVACIÓN AUTOMÁTICA al 50% off si no cancelas; activación automática con correo .edu, sin .edu se verifica con credencial/constancia vía soporte (TecNM no confirmado); solo estudiantes nuevos en Pro",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "wispr-flow-pro-estudiantes-3-meses",
+   "usos": [
+    "Dictar apuntes, correos y borradores de tareas hablando en vez de teclear",
+    "Transcribir ideas rápidas para proyectos sin abrir el teclado",
+    "Practicar redacción en inglés dictando y corrigiendo"
+   ],
+   "limite": "No rinde para: quien no cancele a tiempo; el cobro anual al 50% se activa solo."
+  },
+  {
+   "nombre": "The Survivalists gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Juego base completo gratis para conservar (Mystery Game 14 navideño), co-op de supervivencia de Team17; precio habitual citado $24.99 USD",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2026-12-30 08:00 Mexicali",
+   "url": "https://store.epicgames.com/es-MX/free-games",
+   "verificado": "2026-12-29",
+   "alertas": "No verificado en fuente oficial directa (Epic bloqueado para lectura); verificar $0.00 en tienda México; cuenta Epic, probablemente 2FA; sin tarjeta",
+   "nivel": "B",
+   "estado": "por_vencer",
+   "slug": "the-survivalists-gratis-en-epic-no-verificado",
+   "usos": [
+    "Co-op hasta 4 jugadores explorando y construyendo en una isla",
+    "Queda permanente en tu biblioteca tras reclamarlo",
+    "Corre en PC modesta"
+   ],
+   "limite": "No rinde para: quien no reclame en la ventana de 24 h."
   }
  ],
  "certificaciones": [

@@ -110,7 +110,8 @@ const ORDEN_NIVEL = { S: 0, A: 1, B: 2, C: 3 };
 let datos = null;
 let seccion = 'inicio';
 const filtros = { categoria: 'Todas', nivel: 'Todos', sinTarjeta: false, sinRenovacion: false,
-  permanente: false, estudiantil: false, porVencer: false, orden: 'nivel', texto: '' };
+  permanente: false, estudiantil: false, porVencer: false, correoInstitucional: false,
+  mexico: false, ilimitado: false, orden: 'nivel', texto: '' };
 let tabAprender = 'certificaciones';
 let tabEspacio = 'favoritos';
 let vistaCarrera = 'lista';
@@ -143,16 +144,30 @@ const diasParaVencer = (item) => {
 };
 const textoItem = (i) => norm(`${i.nombre} ${i.proveedor} ${i.categoria} ${i.beneficio} ${i.alertas || ''} ${i.plazo || ''}`);
 const esEstudiantil = (i) => /estudiante|institucional|sheerid|student|universitario/.test(textoItem(i));
-const sinTarjeta = (i) => /sin tarjeta/.test(textoItem(i));
+const sinTarjeta = (i) => /sin tarjeta|no requiere tarjeta|no pide tarjeta|sin necesidad de tarjeta/.test(
+  norm(`${i.beneficio || ''} ${i.alertas || ''} ${i.plazo || ''}`));
 const sinRenovacion = (i) => /sin renovaci|no renueva|sin auto|sin renovacion automatica/.test(textoItem(i));
-const esPermanente = (i) => i.estado === 'permanente' || /permanente|sin expiracion|recurrente|always free/.test(norm(i.plazo));
+const esPermanente = (i) => i.estado === 'permanente'
+  || /permanente|sin expiracion|always free|free forever|siempre gratis|sin fecha de (fin|vencimiento)/.test(
+    norm(`${i.plazo || ''} ${i.alertas || ''} ${i.beneficio || ''}`));
+/* Por vencer SOLO con fecha real en el plazo (0-14 días); el estado
+   'por_vencer' sin fecha no basta como evidencia. */
 const porVencer = (i) => {
-  if (i.estado === 'por_vencer') return true;
   const d = diasParaVencer(i);
   return d !== null && d >= 0 && d <= 14;
 };
 const categoriasDe = (i) => ['Suscripciones', ...(MAPA_CATEGORIAS[i.categoria] || ['Productividad'])];
-const valorNum = (i) => (typeof i.valor_usd === 'number' && i.valor_usd > 0 ? i.valor_usd : 0);
+/* valor_usd puede venir como número o como texto numérico ("100");
+   'no verificado'/null/0 no cuentan como valor comprobado. */
+const valorNum = (i) => {
+  const v = i ? i.valor_usd : null;
+  if (typeof v === 'number') return v > 0 && isFinite(v) ? v : 0;
+  if (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v.trim())) {
+    const n = Number(v.trim());
+    return n > 0 ? n : 0;
+  }
+  return 0;
+};
 const todosItems = () => datos ? [
   ...datos.suscripciones.map((i) => ({ ...i, _tipo: 'Beneficio', _seccion: 'suscripciones', _key: `suscripciones:${i.slug}` })),
   ...datos.certificaciones.map((i) => ({ ...i, _tipo: 'Certificación', _seccion: 'certificaciones', _key: `certificaciones:${i.slug}` })),
@@ -192,12 +207,25 @@ function chips(item) {
   const d = diasParaVencer(item);
   const out = [];
   if (item.categoria) out.push(`<span class="chip">${esc(item.categoria)}</span>`);
-  if (valorNum(item)) out.push(`<span class="chip value">$${item.valor_usd} USD</span>`);
-  if (porVencer(item)) out.push(`<span class="chip warn">${ic('clock')}${d !== null && d >= 0 ? d === 0 ? 'Vence hoy' : `Vence en ${d} d` : 'Por vencer'}</span>`);
+  if (valorNum(item)) out.push(`<span class="chip value">$${valorNum(item)} USD</span>`);
+  if (esNueva(item)) out.push('<span class="chip nueva">Nueva</span>');
+  if (porVencer(item)) out.push(`<span class="chip warn">${ic('clock')}${d === 0 ? 'Vence hoy' : `Por vencer · ${d} d`}</span>`);
   else if (esPermanente(item)) out.push(`<span class="chip">${ic('check')}Permanente</span>`);
   if (sinTarjeta(item)) out.push('<span class="chip">Sin tarjeta</span>');
+  if (esExclusiva(item)) out.push('<span class="chip exclusiva">Exclusiva</span>');
   if (esEstudiantil(item)) out.push('<span class="chip">Estudiantil</span>');
   return out.join('');
+}
+/* Insignias compactas para filas (misma evidencia que chips()). */
+function insigniasFila(item, enDestacada = false) {
+  const d = diasParaVencer(item);
+  const out = [];
+  if (!enDestacada && esNueva(item)) out.push('<span class="badge-mini nueva">Nueva</span>');
+  if (!enDestacada && porVencer(item)) out.push(`<span class="badge-mini warn">Por vencer${d !== null ? ` · ${d} d` : ''}</span>`);
+  else if (esPermanente(item)) out.push('<span class="badge-mini">Permanente</span>');
+  if (sinTarjeta(item)) out.push('<span class="badge-mini">Sin tarjeta</span>');
+  if (esExclusiva(item)) out.push('<span class="badge-mini">Exclusiva</span>');
+  return out.length ? `<span class="row-badges">${out.join('')}</span>` : '';
 }
 function tarjeta(item, opts = {}) {
   const fav = favoritos.has(item._key), canj = canjeados.has(item._key);
@@ -219,6 +247,8 @@ function tarjeta(item, opts = {}) {
     <div class="card-actions">
       <button type="button" class="act-btn ${fav ? 'on' : ''}" data-fav="${esc(item._key)}" aria-pressed="${fav}">${ic('star')}Favorito</button>
       <button type="button" class="act-btn ${canj ? 'on' : ''}" data-canj="${esc(item._key)}" aria-pressed="${canj}">${ic('check')}Canjeado</button>
+      <button type="button" class="act-btn" data-accion="requisitos" data-valor="${esc(item._key)}"
+        aria-expanded="false" aria-label="Vista rápida de requisitos de ${esc(item.nombre)}">Requisitos</button>
       <button type="button" class="act-btn" data-detalle="${esc(item._key)}">Detalle</button>
     </div>
   </article>`;
@@ -301,9 +331,12 @@ function fila(item) {
       aria-label="Ver detalle de ${esc(item.nombre)}">
     <span class="row-main">${logoTile(item)}<span class="row-text">
       <span class="title-line"><span class="row-name">${esc(item.nombre)}</span>${nivelBadge(item)}</span>
-      <span class="row-sub">${esc(item.categoria || item._tipo)} · ${esc(v.txt)}</span></span></span>
+      <span class="row-sub">${esc(item.categoria || item._tipo)} · ${esc(v.txt)}</span>${insigniasFila(item)}</span></span>
     <span class="row-cat">${esc(item.categoria || item._tipo)}</span>
     <span class="row-vig ${v.warn ? 'warn' : ''}">${ic('clock')}${esc(v.txt)}</span>
+    <button type="button" class="req-btn" data-accion="requisitos" data-valor="${esc(item._key)}"
+      aria-expanded="false" aria-label="Vista rápida de requisitos de ${esc(item.nombre)}"
+      title="Requisitos">${ic('sliders')}</button>
     ${saveBtn(item)}
   </div>`;
 }
@@ -472,9 +505,24 @@ function seleccionarDestacados(items, hoyMs, storage, ahoraMs) {
   }
 
   const slugsNuevas = new Set(nuevas.map((n) => n.item.slug));
+  /* Próximos a vencer: fecha real en el plazo, 0-14 días, vigentes,
+     sin repetir los que ya entran como novedad. */
+  const porVencerDest = vigentes
+    .filter((i) => !slugsNuevas.has(i.slug))
+    .map((item) => {
+      const f = fechaEnPlazo(item.plazo);
+      return { item, dias: f ? Math.round((f.getTime() - hoyMs) / 864e5) : null };
+    })
+    .filter((x) => x.dias !== null && x.dias >= 0 && x.dias <= 14)
+    .sort((a, b) => a.dias - b.dias
+      || (ORDEN_NIVEL[a.item.nivel] ?? 9) - (ORDEN_NIVEL[b.item.nivel] ?? 9)
+      || String(a.item.nombre).localeCompare(String(b.item.nombre), 'es'))
+    .map((x) => ({ item: x.item, etiqueta: 'Por vencer', fecha: null }));
+  const slugsIncluidos = new Set([...slugsNuevas, ...porVencerDest.map((x) => x.item.slug)]);
   const restoS = rotarDiario(
-    vigentes.filter((i) => i.nivel === 'S' && !slugsNuevas.has(i.slug)), hoyMs);
-  return [...nuevas, ...restoS.map((item) => ({ item, etiqueta: null, fecha: null }))];
+    vigentes.filter((i) => i.nivel === 'S' && !slugsIncluidos.has(i.slug)), hoyMs);
+  return [...nuevas, ...porVencerDest,
+    ...restoS.map((item) => ({ item, etiqueta: null, fecha: null }))];
 }
 /* Carrusel: el índice es el inicio de la ventana visible; el último inicio
    válido es total - visibles (16 con 3 visibles -> 14 en 1-based). */
@@ -519,6 +567,988 @@ function destacados() {
   destacadosCache = { datos, hoyMs, minuto, lista };
   return lista;
 }
+
+/* ================= Corevia 2.1 =================
+   Funciones nuevas sobre el catálogo real. Todo el estado personal vive
+   en localStorage con claves corevia-* (sin tocar cbg-*). Sin peticiones,
+   imágenes ni librerías nuevas. */
+
+/* V21-LOGIC-START
+   Lógica pura (probable con Node extrayendo este bloque junto a norm,
+   fechaEnPlazo, destacadoVigente, valorNum, ORDEN_NIVEL y
+   ESTADOS_PASANTIA). No toca DOM ni localStorage. */
+const REPO_URL = 'https://github.com/herixv1/Caza-Beneficios';
+/* Sin limite/usos: «no rinde para…» no debe clasificar como coincidencia. */
+const textoCompleto = (i) => norm(`${i.nombre || ''} ${i.proveedor || ''} ${i.categoria || ''} `
+  + `${i.beneficio || ''} ${i.alertas || ''} ${i.plazo || ''}`);
+const coincideKw = (texto, kw) => {
+  const k = norm(kw);
+  if (!k) return false;
+  if (k.length <= 3) return new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(texto);
+  return texto.includes(k);
+};
+const coincideAlguno = (texto, kws) => (kws || []).some((kw) => coincideKw(texto, kw));
+const esEstudiantilDato = (i) => coincideAlguno(textoCompleto(i),
+  ['estudiante', 'estudiantil', 'institucional', 'sheerid', 'student', 'universitario']);
+/* Filtros con evidencia textual en campos reales del registro. */
+const esCorreoInstitucional = (i) => /correo institucional|email institucional|cuenta institucional|correo universitario/.test(
+  norm(`${i.alertas || ''} ${i.beneficio || ''} ${i.categoria || ''} ${i.plazo || ''} ${i.limite || ''}`));
+const esMexico = (i) => {
+  const texto = norm([i.nombre, i.proveedor, i.categoria, i.beneficio, i.alertas, i.plazo]
+    .map((v) => v || '').join('; '));
+  /* Por cláusulas: «México no confirmado» NO es evidencia de México. */
+  return texto.split(/[;.\n]/).some((clausula) =>
+    /\b(mexico|mexicali)\b/.test(clausula)
+    && !/no confirmado|sin confirmar|no disponible|no aplica|excepto|excluid|fuera de mexico|no valido|no verificado/.test(clausula));
+};
+const esIlimitado = (i) => /ilimitad|sin limite/.test(norm(`${i.beneficio || ''} ${i.limite || ''}`));
+const esExclusiva = (i) => {
+  const texto = norm(`${i.nombre || ''} ${i.beneficio || ''} ${i.alertas || ''}`);
+  return /exclusiv/.test(texto) && !/no exclusiv|sin exclusiv/.test(texto);
+};
+const vigenteCatalogo = (i, hoyMs) => destacadoVigente(i, hoyMs, null);
+
+const INTERESES = [
+  { id: 'web', label: 'Web', kw: ['web', 'frontend', 'backend', 'html', 'css', 'javascript', 'react', 'hosting', 'dominio'] },
+  { id: 'ia', label: 'IA', kw: ['ia', 'inteligencia artificial', 'llm', 'modelo', 'machine learning', 'gpu', 'chatbot', 'tokens'] },
+  { id: 'datos', label: 'Datos', kw: ['datos', 'base de datos', 'sql', 'analytics', 'estadistica', 'excel', 'dashboard'] },
+  { id: 'ciberseguridad', label: 'Ciberseguridad', kw: ['seguridad', 'ciberseguridad', 'vpn', 'pentest', 'firewall', 'soc'] },
+  { id: 'cloud', label: 'Cloud / DevOps', kw: ['nube', 'cloud', 'hosting', 'servidor', 'devops', 'kubernetes', 'docker', 'azure', 'aws'] },
+  { id: 'videojuegos', label: 'Videojuegos', kw: ['juego', 'videojuego', 'steam', 'game', 'unity', 'unreal', 'epic'] },
+  { id: 'diseno', label: 'Diseño / video', kw: ['diseno', 'figma', 'canva', 'video', 'imagen', '3d', 'blender'] },
+  { id: 'movil', label: 'Móvil', kw: ['movil', 'android', 'ios', 'flutter', 'react native'] },
+  { id: 'certificaciones', label: 'Certificaciones', kw: ['certificacion', 'certificado', 'voucher', 'examen'] },
+  { id: 'pasantias', label: 'Pasantías', kw: ['pasantia', 'intern', 'practicante', 'becario', 'residencia profesional', 'servicio social'] },
+  { id: 'estudiantil', label: 'Estudiantil', kw: ['estudiante', 'estudiantil', 'institucional', 'sheerid', 'student', 'universidad', 'educacion'] },
+];
+const interesPorId = (id) => INTERESES.find((x) => x.id === id);
+
+const RUTAS = [
+  { id: 'web', label: 'Desarrollo web', kw: ['web', 'frontend', 'backend', 'html', 'css', 'javascript', 'react', 'hosting', 'dominio', 'fullstack', 'bootstrap'] },
+  { id: 'ia', label: 'Inteligencia artificial', kw: ['ia', 'inteligencia artificial', 'llm', 'modelo', 'machine learning', 'gpu', 'chatbot', 'tokens', 'copilot'] },
+  { id: 'ciberseguridad', label: 'Ciberseguridad', kw: ['seguridad', 'ciberseguridad', 'vpn', 'pentest', 'firewall', 'soc', 'networking', 'redes'] },
+  { id: 'datos', label: 'Ciencia de datos', kw: ['datos', 'base de datos', 'sql', 'analytics', 'estadistica', 'excel', 'dashboard', 'power bi', 'tableau'] },
+  { id: 'videojuegos', label: 'Videojuegos', kw: ['juego', 'videojuego', 'steam', 'game', 'unity', 'unreal', 'epic', 'itch'] },
+  { id: 'cloud', label: 'Cloud / DevOps', kw: ['nube', 'cloud', 'hosting', 'servidor', 'devops', 'kubernetes', 'docker', 'azure', 'aws', 'terraform'] },
+];
+/* Nivel de ruta por palabras del propio dato; sin marca de nivel se ubica
+   en principiante como recurso de entrada (se explica en la interfaz). */
+const nivelRuta = (i) => {
+  const t = norm(`${i.nombre || ''} ${i.categoria || ''} ${i.beneficio || ''}`);
+  if (coincideAlguno(t, ['avanzado', 'advanced', 'professional', 'profesional', 'architect', 'arquitecto', 'experto', 'expert'])) return 'avanzado';
+  if (coincideAlguno(t, ['intermedio', 'intermediate', 'associate', 'developer', 'practitioner'])) return 'intermedio';
+  return 'principiante';
+};
+function clasificarRuta(items, rutaId) {
+  const ruta = RUTAS.find((r) => r.id === rutaId) || RUTAS[0];
+  const out = { principiante: [], intermedio: [], avanzado: [], total: 0 };
+  for (const i of items) {
+    if (i._seccion === 'pasantias') continue;
+    if (!coincideAlguno(textoCompleto(i), ruta.kw)) continue;
+    out[nivelRuta(i)].push(i);
+    out.total += 1;
+  }
+  for (const n of ['principiante', 'intermedio', 'avanzado']) {
+    out[n].sort((a, b) => (ORDEN_NIVEL[a.nivel] ?? 9) - (ORDEN_NIVEL[b.nivel] ?? 9)
+      || String(a.nombre).localeCompare(String(b.nombre), 'es'));
+  }
+  return out;
+}
+
+const HERRAMIENTAS_TIPOS = [
+  { id: 'editores', label: 'Editores', kw: ['editor', 'ide', 'jetbrains', 'zed', 'figma', 'canva', 'blender', 'davinci', 'affinity', 'bootstrap studio', 'notion'] },
+  { id: 'simuladores', label: 'Simuladores', kw: ['simulador', 'simulacion', 'onshape', 'solidworks', 'ansys', 'abaqus', 'matlab', 'labview', 'pspice', 'cad', 'fea'] },
+  { id: 'calculadoras', label: 'Calculadoras', kw: ['calculadora', 'wolfram', 'geogebra', 'desmos', 'symbolab', 'calculo simbolico'] },
+  { id: 'ia', label: 'IA', kw: ['ia', 'llm', 'modelo', 'tokens', 'gpu', 'chatbot'] },
+  { id: 'documentacion', label: 'Documentación', kw: ['documentacion', 'docs', 'guia de referencia', 'referencia tecnica', 'manual tecnico'] },
+  { id: 'hosting', label: 'Hosting', kw: ['hosting', 'nube', 'servidor', 'deploy', 'backend'] },
+  { id: 'bd', label: 'Bases de datos', kw: ['base de datos', 'sql', 'postgres', 'mysql', 'redis', 'mongodb', 'database'] },
+];
+function clasificarHerramientas(items) {
+  const base = items.filter((i) => !i._seccion || i._seccion === 'suscripciones');
+  return HERRAMIENTAS_TIPOS.map((tipo) => ({
+    ...tipo,
+    items: base.filter((i) => !(tipo.id === 'simuladores' && norm(i.categoria || '').includes('juego'))
+      && coincideAlguno(textoCompleto(i), tipo.kw))
+      .sort((a, b) => (ORDEN_NIVEL[a.nivel] ?? 9) - (ORDEN_NIVEL[b.nivel] ?? 9)
+        || String(a.nombre).localeCompare(String(b.nombre), 'es')),
+  }));
+}
+
+const BOLSA_TIPOS = [
+  { id: 'hackatones', label: 'Hackatones', kw: ['hackathon', 'hackaton'] },
+  { id: 'becas', label: 'Becas', kw: ['beca', 'becario'] },
+  { id: 'concursos', label: 'Concursos', kw: ['concurso', 'competencia', 'challenge', 'torneo'] },
+  { id: 'eventos', label: 'Eventos', kw: ['evento', 'conferencia', 'webinar', 'meetup', 'summit'] },
+  { id: 'embajadores', label: 'Embajadores', kw: ['embajador', 'ambassador', 'campus expert'] },
+];
+function clasificarBolsa(items) {
+  return BOLSA_TIPOS.map((tipo) => ({
+    ...tipo,
+    items: items.filter((i) => coincideAlguno(textoCompleto(i), tipo.kw)),
+  }));
+}
+
+/* «Para ti»: recomendaciones con explicación por coincidencia real. */
+function recomendar(items, perfil, hoyMs, limite = 12) {
+  const intereses = (perfil && Array.isArray(perfil.intereses) ? perfil.intereses : [])
+    .map(interesPorId).filter(Boolean);
+  const semestre = parseInt(perfil && perfil.semestre, 10);
+  const hayPerfil = intereses.length > 0 || !!(perfil && (perfil.carrera || perfil.semestre));
+  if (!hayPerfil) return [];
+  const out = [];
+  for (const i of items) {
+    if (!vigenteCatalogo(i, hoyMs)) continue;
+    const t = textoCompleto(i);
+    const motivos = [];
+    let score = 0;
+    for (const interes of intereses) {
+      if (coincideAlguno(t, interes.kw)) {
+        score += 3;
+        motivos.push(`Coincide con tu interés en ${interes.label}`);
+      }
+    }
+    if (intereses.length && !motivos.length) continue;
+    if (!intereses.length) {
+      const estudiantil = esEstudiantilDato(i);
+      const pasantia = i._seccion === 'pasantias';
+      if (!estudiantil && !(pasantia && semestre >= 4)) continue;
+      if (estudiantil) { score += 2; motivos.push('Pensado para estudiantes'); }
+      if (pasantia && semestre >= 4) { score += 2; motivos.push(`Pasantía relevante en semestre ${semestre}`); }
+    } else {
+      if (esEstudiantilDato(i) && (perfil.carrera || perfil.semestre)) {
+        score += 1;
+        motivos.push('Pensado para estudiantes');
+      }
+      if (i._seccion === 'pasantias' && semestre >= 4) {
+        score += 1;
+        motivos.push(`Pasantía relevante en semestre ${semestre}`);
+      }
+    }
+    if (i.nivel === 'S') { score += 2; motivos.push('Nivel S en el catálogo'); }
+    else if (i.nivel === 'A') { score += 1; motivos.push('Nivel A en el catálogo'); }
+    if (motivos.length) out.push({ item: i, score, motivos });
+  }
+  return out.sort((a, b) => b.score - a.score
+    || (ORDEN_NIVEL[a.item.nivel] ?? 9) - (ORDEN_NIVEL[b.item.nivel] ?? 9)
+    || valorNum(b.item) - valorNum(a.item)
+    || String(a.item.nombre).localeCompare(String(b.item.nombre), 'es')).slice(0, limite);
+}
+
+/* Alertas internas (sin push): coincidencias por interés y vencimientos. */
+function alertasCoincidencias(items, cfg, hoyMs) {
+  const intereses = (cfg && Array.isArray(cfg.intereses) ? cfg.intereses : [])
+    .map(interesPorId).filter(Boolean);
+  const dias = Math.min(90, Math.max(1, parseInt(cfg && cfg.dias, 10) || 14));
+  const coincidencias = [];
+  const vencimientos = [];
+  for (const i of items) {
+    if (!vigenteCatalogo(i, hoyMs)) continue;
+    const t = textoCompleto(i);
+    const motivos = intereses.filter((x) => coincideAlguno(t, x.kw)).map((x) => x.label);
+    if (motivos.length) coincidencias.push({ item: i, motivos });
+    const f = fechaEnPlazo(i.plazo);
+    if (f) {
+      const d = Math.round((f.getTime() - hoyMs) / 864e5);
+      if (d >= 0 && d <= dias) vencimientos.push({ item: i, dias: d });
+    }
+  }
+  coincidencias.sort((a, b) => (ORDEN_NIVEL[a.item.nivel] ?? 9) - (ORDEN_NIVEL[b.item.nivel] ?? 9));
+  vencimientos.sort((a, b) => a.dias - b.dias);
+  return { coincidencias, vencimientos, dias };
+}
+
+const STACK_ROLES = [
+  { id: 'web', label: 'Web', slots: [
+    ['Hosting', ['hosting', 'nube', 'deploy', 'servidor']],
+    ['Dominio', ['dominio', 'subdominio']],
+    ['Base de datos', ['base de datos', 'sql', 'postgres']],
+    ['Autenticación', ['auth', 'autenticacion', 'firebase', 'appwrite', 'supabase']],
+    ['Almacenamiento', ['almacenamiento', 'storage', 'bucket', 'r2']],
+    ['IA', ['api ia', 'llm', 'modelo', 'tokens']],
+  ] },
+  { id: 'ia-datos', label: 'IA / datos', slots: [
+    ['IA / API', ['api ia', 'llm', 'modelo', 'tokens']],
+    ['GPU / cómputo', ['gpu', 'computo', 'colab', 'kaggle']],
+    ['Base de datos', ['base de datos', 'sql', 'postgres']],
+    ['Almacenamiento', ['almacenamiento', 'storage', 'bucket']],
+    ['Hosting', ['hosting', 'nube', 'deploy']],
+    ['Aprendizaje', ['curso', 'certificacion', 'academy']],
+  ] },
+  { id: 'movil', label: 'Móvil', slots: [
+    ['Backend / hosting', ['backend', 'hosting', 'nube', 'firebase', 'appwrite']],
+    ['Base de datos', ['base de datos', 'sql', 'postgres']],
+    ['Autenticación', ['auth', 'autenticacion', 'firebase', 'appwrite', 'supabase']],
+    ['Almacenamiento', ['almacenamiento', 'storage', 'bucket']],
+    ['IA', ['api ia', 'llm', 'modelo', 'tokens']],
+    ['Diseño', ['figma', 'canva', 'diseno']],
+  ] },
+  { id: 'videojuegos', label: 'Videojuegos', slots: [
+    ['Motor / herramientas', ['unity', 'unreal', 'game', 'blender']],
+    ['Hosting / servidores', ['hosting', 'servidor', 'nube']],
+    ['Base de datos', ['base de datos', 'sql', 'postgres']],
+    ['Almacenamiento', ['almacenamiento', 'storage', 'bucket']],
+    ['IA', ['api ia', 'llm', 'modelo', 'tokens']],
+    ['Diseño / 3D', ['blender', '3d', 'diseno']],
+  ] },
+];
+function sugerirStack(rolId, items, hoyMs) {
+  const rol = STACK_ROLES.find((r) => r.id === rolId) || STACK_ROLES[0];
+  const base = items.filter((i) => (!i._seccion || i._seccion === 'suscripciones')
+    && vigenteCatalogo(i, hoyMs));
+  const usados = new Set();
+  return rol.slots.map(([slot, kw]) => {
+    const candidatos = base.filter((i) => !usados.has(i._key || i.slug)
+      && coincideAlguno(textoCompleto(i), kw))
+      .sort((a, b) => {
+        /* La primera palabra clave del slot es la más específica. */
+        const idxKw = (i) => {
+          const t = textoCompleto(i);
+          const idx = kw.findIndex((k) => coincideKw(t, k));
+          return idx === -1 ? 99 : idx;
+        };
+        const catA = coincideAlguno(norm(a.categoria || ''), kw) ? 0 : 1;
+        const catB = coincideAlguno(norm(b.categoria || ''), kw) ? 0 : 1;
+        return idxKw(a) - idxKw(b) || catA - catB
+          || (ORDEN_NIVEL[a.nivel] ?? 9) - (ORDEN_NIVEL[b.nivel] ?? 9)
+          || valorNum(b) - valorNum(a);
+      });
+    const item = candidatos[0] || null;
+    if (item) usados.add(item._key || item.slug);
+    return { slot, item };
+  });
+}
+
+/* Calculadora: comprobado USD, sin moneda verificada y manual, separados. */
+function calcularAhorro(itemsCanjeados, manual) {
+  const estimaciones = manual && typeof manual === 'object' ? manual : {};
+  let comprobadoUSD = 0;
+  let manualUSD = 0;
+  const sinMoneda = [];
+  const sinValor = [];
+  const detalle = [];
+  for (const i of itemsCanjeados) {
+    const valor = valorNum(i);
+    const mencionaMXN = /\bmxn\b/.test(norm(i.beneficio || ''));
+    let tipo = 'sin-valor';
+    if (valor > 0 && mencionaMXN) { tipo = 'sin-moneda'; sinMoneda.push({ item: i, valor }); }
+    else if (valor > 0) { tipo = 'comprobado'; comprobadoUSD += valor; }
+    else sinValor.push(i);
+    const m = Number(estimaciones[i._key]);
+    const manualItem = isFinite(m) && m > 0 ? m : 0;
+    manualUSD += manualItem;
+    detalle.push({ item: i, valor, tipo, manual: manualItem });
+  }
+  const redondea = (n) => Math.round(n * 100) / 100;
+  return { comprobadoUSD: redondea(comprobadoUSD), manualUSD: redondea(manualUSD),
+    sinMoneda, sinValor, detalle };
+}
+
+/* Comparador: máximo 3, sin repetidos. */
+function agregarComparador(lista, key) {
+  const actual = Array.isArray(lista) ? [...lista] : [];
+  if (actual.includes(key)) return { lista: actual, ok: false, motivo: 'ya-esta' };
+  if (actual.length >= 3) return { lista: actual, ok: false, motivo: 'maximo' };
+  actual.push(key);
+  return { lista: actual, ok: true, motivo: null };
+}
+const quitarComparador = (lista, key) => (Array.isArray(lista) ? lista : []).filter((k) => k !== key);
+
+function urlReporte(item) {
+  const titulo = `[Corevia] Revisar: ${item.nombre} (${item._key || item.slug || ''})`;
+  const cuerpo = [
+    '## Recurso', `- Nombre: ${item.nombre}`,
+    `- Clave: ${item._key || item.slug || ''}`,
+    `- Proveedor: ${item.proveedor || 'sin dato'}`,
+    `- Fuente oficial: ${item.url || 'sin url en el catálogo'}`,
+    `- Verificado: ${item.verificado || 'Sin fecha de verificación'}`,
+    '', '## Qué hay que revisar',
+    'Describe aquí el dato incorrecto o desactualizado y, si puedes, enlaza la fuente oficial.',
+  ].join('\n');
+  return `${REPO_URL}/issues/new?title=${encodeURIComponent(titulo)}&body=${encodeURIComponent(cuerpo)}`;
+}
+
+/* Historial diario: snapshot de claves+hash; primera visita = base. */
+const hashTexto = (s) => {
+  let h = 0x811c9dc5;
+  const txt = String(s);
+  for (let i = 0; i < txt.length; i++) {
+    h ^= txt.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+};
+function snapshotCatalogo(items) {
+  const claves = {};
+  for (const i of items) {
+    const key = i._key || `${i._seccion || ''}:${i.slug}`;
+    claves[key] = hashTexto([i.nombre, i.proveedor, i.categoria, i.beneficio,
+      i.valor_usd, i.plazo, i.url, i.verificado, i.alertas, i.nivel, i.estado, i.limite]
+      .map((v) => String(v ?? '')).join('|'));
+  }
+  return claves;
+}
+function procesarHistorial(estadoPrevio, items, fechaIso) {
+  const claves = snapshotCatalogo(items);
+  const previoValido = estadoPrevio && typeof estadoPrevio === 'object'
+    && estadoPrevio.ultimo && typeof estadoPrevio.ultimo === 'object'
+    && estadoPrevio.ultimo.claves && typeof estadoPrevio.ultimo.claves === 'object'
+    && Array.isArray(estadoPrevio.resumenes);
+  if (!previoValido) {
+    const resumen = { fecha: fechaIso, primera: true, altas: [], cambios: [], bajas: [] };
+    return { primera: true, resumen,
+      estado: { ultimo: { fecha: fechaIso, claves }, resumenes: [resumen] } };
+  }
+  const antes = estadoPrevio.ultimo.claves;
+  const altas = Object.keys(claves).filter((k) => !(k in antes));
+  const bajas = Object.keys(antes).filter((k) => !(k in claves));
+  const cambios = Object.keys(claves).filter((k) => k in antes && antes[k] !== claves[k]);
+  const hayCambios = altas.length || bajas.length || cambios.length;
+  const resumenes = [...estadoPrevio.resumenes];
+  let resumen;
+  if (hayCambios) {
+    resumen = { fecha: fechaIso, primera: false, altas, cambios, bajas };
+    resumenes.push(resumen);
+  } else {
+    const ultimoResumen = resumenes[resumenes.length - 1];
+    resumen = ultimoResumen && ultimoResumen.fecha === fechaIso && !ultimoResumen.primera
+      ? ultimoResumen
+      : { fecha: fechaIso, primera: false, altas: [], cambios: [], bajas: [], sinCambios: true,
+          desde: estadoPrevio.ultimo.fecha };
+  }
+  return { primera: false, resumen,
+    estado: { ultimo: { fecha: fechaIso, claves }, resumenes: resumenes.slice(-30) } };
+}
+
+/* Importación de perfil: esquema con claves conocidas y tipos validados. */
+function validarImportacion(d) {
+  const error = (msg) => ({ ok: false, error: msg });
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return error('El archivo no contiene un objeto JSON.');
+  const conocidas = ['app', 'version', 'exportado', 'favoritos', 'canjeados', 'seguimiento',
+    'recientes', 'tema', 'vista', 'perfil', 'progresoRutas', 'stack', 'manual',
+    'alertas', 'comparador', 'historial'];
+  for (const k of Object.keys(d)) {
+    if (!conocidas.includes(k)) return error(`Clave no reconocida en la exportación: «${k}».`);
+  }
+  if ('app' in d && d.app !== 'corevia') return error('El archivo no es una exportación de Corevia.');
+  if ('version' in d && typeof d.version !== 'number') return error('«version» debe ser un número.');
+  const datosClaves = conocidas.filter((k) => !['app', 'version', 'exportado'].includes(k));
+  if (!datosClaves.some((k) => k in d)) return error('La exportación no contiene datos que importar.');
+  const esStrings = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string');
+  const esObjeto = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  if ('favoritos' in d && !esStrings(d.favoritos)) return error('«favoritos» debe ser una lista de textos.');
+  if ('canjeados' in d && !esStrings(d.canjeados)) return error('«canjeados» debe ser una lista de textos.');
+  if ('recientes' in d && !esStrings(d.recientes)) return error('«recientes» debe ser una lista de textos.');
+  if ('seguimiento' in d) {
+    if (!esObjeto(d.seguimiento)) return error('«seguimiento» debe ser un objeto.');
+    for (const [k, v] of Object.entries(d.seguimiento)) {
+      if (typeof k !== 'string' || !ESTADOS_PASANTIA.includes(v)) {
+        return error('«seguimiento» contiene un estado de pasantía no válido.');
+      }
+    }
+  }
+  if ('tema' in d && !['claro', 'oscuro'].includes(d.tema)) return error('«tema» debe ser «claro» u «oscuro».');
+  if ('vista' in d && !['lista', 'cuadricula'].includes(d.vista)) return error('«vista» debe ser «lista» o «cuadricula».');
+  if ('perfil' in d) {
+    if (!esObjeto(d.perfil)) return error('«perfil» debe ser un objeto.');
+    if ('carrera' in d.perfil && typeof d.perfil.carrera !== 'string') return error('«perfil.carrera» debe ser texto.');
+    if ('semestre' in d.perfil && !['string', 'number'].includes(typeof d.perfil.semestre)) return error('«perfil.semestre» debe ser texto o número.');
+    if ('intereses' in d.perfil && !esStrings(d.perfil.intereses)) return error('«perfil.intereses» debe ser una lista de textos.');
+  }
+  if ('progresoRutas' in d) {
+    if (!esObjeto(d.progresoRutas)) return error('«progresoRutas» debe ser un objeto.');
+    if (!Object.values(d.progresoRutas).every((v) => typeof v === 'boolean')) return error('«progresoRutas» solo admite valores verdadero/falso.');
+  }
+  if ('stack' in d) {
+    if (!Array.isArray(d.stack)) return error('«stack» debe ser una lista de proyectos.');
+    for (const proyecto of d.stack) {
+      if (!esObjeto(proyecto) || typeof proyecto.id !== 'string'
+        || typeof proyecto.nombre !== 'string'
+        || !STACK_ROLES.some((r) => r.id === proyecto.rol)
+        || !esStrings(proyecto.items)) return error('«stack» contiene un proyecto con formato no válido.');
+    }
+  }
+  if ('manual' in d) {
+    if (!esObjeto(d.manual)) return error('«manual» debe ser un objeto.');
+    for (const v of Object.values(d.manual)) {
+      if (typeof v !== 'number' || !isFinite(v) || v < 0 || v > 10000000) return error('«manual» contiene una estimación no válida.');
+    }
+  }
+  if ('alertas' in d) {
+    if (!esObjeto(d.alertas)) return error('«alertas» debe ser un objeto.');
+    if ('intereses' in d.alertas && !esStrings(d.alertas.intereses)) return error('«alertas.intereses» debe ser una lista de textos.');
+    if ('dias' in d.alertas && (!Number.isInteger(d.alertas.dias) || d.alertas.dias < 1 || d.alertas.dias > 90)) return error('«alertas.dias» debe ser un entero entre 1 y 90.');
+  }
+  if ('comparador' in d) {
+    if (!esStrings(d.comparador) || d.comparador.length > 3
+      || new Set(d.comparador).size !== d.comparador.length) return error('«comparador» debe ser una lista de hasta 3 claves sin repetir.');
+  }
+  if ('historial' in d) {
+    const h = d.historial;
+    if (!esObjeto(h) || !esObjeto(h.ultimo) || typeof h.ultimo.fecha !== 'string'
+      || !esObjeto(h.ultimo.claves) || !Array.isArray(h.resumenes)
+      || !Object.values(h.ultimo.claves).every((v) => typeof v === 'string')) {
+      return error('«historial» tiene un formato no válido.');
+    }
+    for (const r of h.resumenes) {
+      if (!esObjeto(r) || typeof r.fecha !== 'string' || !esStrings(r.altas || [])
+        || !esStrings(r.cambios || []) || !esStrings(r.bajas || [])) {
+        return error('«historial» contiene un resumen no válido.');
+      }
+    }
+  }
+  return { ok: true, error: null, datos: d };
+}
+/* V21-LOGIC-END */
+
+
+/* ---- Estado local 2.1 (claves corevia-*) ---- */
+const CLAVES_V21 = ['corevia-perfil', 'corevia-rutas-progreso', 'corevia-stack',
+  'corevia-calculadora-manual', 'corevia-alertas', 'corevia-comparador', 'corevia-historial'];
+let perfil = store.getJSON('corevia-perfil', { carrera: '', semestre: '', intereses: [] });
+if (!perfil || typeof perfil !== 'object' || Array.isArray(perfil)) perfil = { carrera: '', semestre: '', intereses: [] };
+if (!Array.isArray(perfil.intereses)) perfil.intereses = [];
+let progresoRutas = store.getJSON('corevia-rutas-progreso', {});
+if (!progresoRutas || typeof progresoRutas !== 'object' || Array.isArray(progresoRutas)) progresoRutas = {};
+let stackProyectos = store.getJSON('corevia-stack', []);
+if (!Array.isArray(stackProyectos)) stackProyectos = [];
+let manualCalc = store.getJSON('corevia-calculadora-manual', {});
+if (!manualCalc || typeof manualCalc !== 'object' || Array.isArray(manualCalc)) manualCalc = {};
+let alertasCfg = store.getJSON('corevia-alertas', { intereses: [], dias: 14 });
+if (!alertasCfg || typeof alertasCfg !== 'object' || Array.isArray(alertasCfg)) alertasCfg = { intereses: [], dias: 14 };
+if (!Array.isArray(alertasCfg.intereses)) alertasCfg.intereses = [];
+let comparador = store.getJSON('corevia-comparador', []);
+if (!Array.isArray(comparador)) comparador = [];
+comparador = [...new Set(comparador.filter((k) => typeof k === 'string'))].slice(0, 3);
+let historialEstado = store.getJSON('corevia-historial', null);
+let historialResumen = null;
+let historialPrimera = false;
+let bannerHistorialVisible = true;
+let rutaActiva = 'web';
+const guardarPerfil = () => store.setJSON('corevia-perfil', perfil);
+const guardarAlertas = () => store.setJSON('corevia-alertas', alertasCfg);
+const guardarComparador = () => store.setJSON('corevia-comparador', comparador);
+const guardarStack = () => store.setJSON('corevia-stack', stackProyectos);
+function reiniciarEstadoV21() {
+  perfil = { carrera: '', semestre: '', intereses: [] };
+  progresoRutas = {}; stackProyectos = []; manualCalc = {};
+  alertasCfg = { intereses: [], dias: 14 }; comparador = [];
+  historialEstado = null; historialResumen = null; historialPrimera = false;
+  actualizarBarraComparador();
+}
+const esNueva = (item) => {
+  if (!datos || !item) return false;
+  if (historialResumen && !historialResumen.primera
+    && Array.isArray(historialResumen.altas)
+    && historialResumen.altas.includes(item._key)) return true;
+  try {
+    return destacados().some((d) => d.etiqueta
+      && (d.etiqueta === 'Nueva' || d.etiqueta === 'Nueva para ti')
+      && d.item._key === item._key);
+  } catch { return false; }
+};
+function renderYEnfocar(selector) {
+  render();
+  if (selector) {
+    const el = document.querySelector(selector);
+    if (el) el.focus();
+  }
+}
+const chipsIntereses = (seleccionados, accion) => `<div class="filter-chips" role="group" aria-label="Intereses">
+  ${INTERESES.map((x) => `<button type="button" class="fchip" data-accion="${accion}" data-valor="${x.id}"
+    aria-pressed="${seleccionados.includes(x.id)}">${esc(x.label)}</button>`).join('')}</div>`;
+
+/* ---- Banner de historial diario (Explorar) ---- */
+function bannerHistorial() {
+  if (!historialResumen || !bannerHistorialVisible) return '';
+  const r = historialResumen;
+  let texto;
+  if (r.primera) texto = 'Primera visita: el catálogo de hoy quedó guardado como base, sin novedades falsas.';
+  else if (r.sinCambios) texto = `Sin cambios en el catálogo desde tu última visita${r.desde ? ` (${esc(r.desde)})` : ''}.`;
+  else texto = `Desde tu última visita: <b>${r.altas.length}</b> altas, <b>${r.cambios.length}</b> cambios y <b>${r.bajas.length}</b> bajas en el catálogo.`;
+  return `<div class="panel historial-banner" role="status">
+    <span class="grow">${ic('clock')}<span>${texto}</span></span>
+    <button type="button" class="btn" data-ir="historial">Ver historial</button>
+    <button type="button" class="icon-btn" data-accion="banner-historial-cerrar" aria-label="Ocultar resumen de cambios">${ic('x')}</button>
+  </div>`;
+}
+
+/* ---- Para ti ---- */
+function secParaTi() {
+  const hayPerfil = perfil.intereses.length || perfil.carrera || perfil.semestre;
+  const recs = hayPerfil ? recomendar(todosItems(), perfil, hoyMexicali()) : [];
+  const cuerpo = !hayPerfil
+    ? vacio('Aún no hay recomendaciones para ti',
+        'Completa el cuestionario opcional de arriba (carrera, semestre e intereses) y Corevia buscará coincidencias reales en el catálogo. Todo se guarda solo en este dispositivo.')
+    : recs.length
+      ? `<div class="grid">${recs.map(({ item, motivos }) => `
+          <article class="card">
+            <button type="button" class="card-top" data-detalle="${esc(item._key)}" style="text-align:left;padding:0"
+              aria-label="Ver detalle de ${esc(item.nombre)}">
+              ${logoTile(item)}
+              <span class="card-head"><span class="title-line"><h3>${esc(item.nombre)}</h3>${nivelBadge(item)}</span>
+              <span class="provider">${esc(item.proveedor || '')} · ${esc(item._tipo)}</span></span>
+            </button>
+            <p class="benefit">${esc(item.beneficio || '')}</p>
+            <ul class="motivos">${motivos.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+            <div class="card-meta">${chips(item)}</div>
+            <div class="card-actions">
+              <button type="button" class="act-btn" data-accion="requisitos" data-valor="${esc(item._key)}"
+                aria-expanded="false" aria-label="Vista rápida de requisitos de ${esc(item.nombre)}">Requisitos</button>
+              <button type="button" class="act-btn" data-detalle="${esc(item._key)}">Detalle</button>
+            </div>
+          </article>`).join('')}</div>`
+      : vacio('Sin coincidencias con tu perfil',
+          'Ningún recurso vigente del catálogo coincide con esos intereses. Prueba añadiendo otro interés.');
+  return `<h1>Para ti</h1>
+    <p class="lede">Cuestionario opcional y local: tus respuestas no salen de este dispositivo y puedes editarlas o borrarlas cuando quieras.</p>
+    <div class="panel">
+      <h3>Tu perfil local</h3>
+      <div class="form-grid">
+        <label>Carrera
+          <input class="text-input" id="paraTiCarrera" type="text" maxlength="120"
+            placeholder="Ej. Ingeniería en Sistemas Computacionales" value="${esc(perfil.carrera || '')}">
+        </label>
+        <label>Semestre
+          <select class="select" id="paraTiSemestre" aria-label="Semestre">
+            <option value="">Sin indicar</option>
+            ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) =>
+              `<option value="${n}" ${String(perfil.semestre) === String(n) ? 'selected' : ''}>${n}.º</option>`).join('')}
+            <option value="egresado" ${perfil.semestre === 'egresado' ? 'selected' : ''}>Egresado/a</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted" style="margin:14px 0 8px">Intereses</p>
+      ${chipsIntereses(perfil.intereses, 'interes-perfil')}
+      <div class="toolbar" style="margin-top:6px">
+        <button type="button" class="btn primary" data-accion="perfil-guardar">Guardar perfil</button>
+        <button type="button" class="btn danger" data-accion="perfil-borrar">Borrar perfil</button>
+      </div>
+    </div>
+    <h2>${ic('sparkle')}Recomendaciones del catálogo${hayPerfil ? ` (${recs.length})` : ''}</h2>
+    ${cuerpo}`;
+}
+
+/* ---- Rutas y Herramientas (Aprender) ---- */
+function bloqueRutas() {
+  const items = todosItems();
+  const conteos = RUTAS.map((r) => ({ ruta: r, datos: clasificarRuta(items, r.id) }));
+  const actual = conteos.find((c) => c.ruta.id === rutaActiva) || conteos[0];
+  const niveles = [['principiante', 'Principiante'], ['intermedio', 'Intermedio'], ['avanzado', 'Avanzado']];
+  const hechos = niveles.reduce((acc, [n]) => acc
+    + actual.datos[n].filter((i) => progresoRutas[`${actual.ruta.id}:${i._key}`]).length, 0);
+  return `<p class="muted">Recursos reales del catálogo clasificados por palabras clave de categoría, nombre y beneficio.
+      Sin marca de nivel en el dato, el recurso se ubica en principiante como punto de entrada. Marca tu avance: se guarda en este dispositivo.</p>
+    <div class="filter-chips" role="group" aria-label="Rutas de aprendizaje">
+      ${conteos.map(({ ruta, datos: d }) => `<button type="button" class="fchip" data-accion="ruta" data-valor="${ruta.id}"
+        aria-pressed="${rutaActiva === ruta.id}">${esc(ruta.label)} <span class="n">${d.total}</span></button>`).join('')}
+    </div>
+    <p class="results-count"><b>${actual.datos.total}</b> recursos en ${esc(actual.ruta.label)} · avance local ${hechos}/${actual.datos.total}</p>
+    ${niveles.map(([nivel, label]) => {
+      const lista = actual.datos[nivel];
+      if (!lista.length) {
+        return `<div class="panel"><h3>${label} (0)</h3>
+          <p class="muted" style="margin:0">Sin recursos de nivel ${label.toLowerCase()} en el catálogo para esta ruta.</p></div>`;
+      }
+      const hechosNivel = lista.filter((i) => progresoRutas[`${actual.ruta.id}:${i._key}`]).length;
+      return `<details class="panel ruta-nivel" ${nivel === 'principiante' ? 'open' : ''}>
+        <summary><b>${label}</b> <span class="muted">(${lista.length} recursos · ${hechosNivel} hechos)</span></summary>
+        <div class="ruta-lista">${lista.map((i) => `
+          <div class="ruta-row">
+            <label class="ruta-check">
+              <input type="checkbox" data-ruta-progreso="${esc(actual.ruta.id)}:${esc(i._key)}"
+                ${progresoRutas[`${actual.ruta.id}:${i._key}`] ? 'checked' : ''}
+                aria-label="Marcar como hecho: ${esc(i.nombre)}">
+            </label>
+            <button type="button" class="ruta-nombre" data-detalle="${esc(i._key)}">
+              ${logoTile(i)}
+              <span class="row-text"><span class="title-line"><span class="row-name">${esc(i.nombre)}</span>${nivelBadge(i)}</span>
+              <span class="row-sub" style="display:block">${esc(i._tipo)} · ${esc(i.categoria || '')}</span></span>
+            </button>
+          </div>`).join('')}</div>
+      </details>`;
+    }).join('')}`;
+}
+function bloqueHerramientas() {
+  const tipos = clasificarHerramientas(todosItems());
+  return `<p class="muted">Herramientas del catálogo agrupadas por tipo según palabras clave de categoría, nombre y beneficio.
+      Un tipo sin recursos se muestra vacío, sin inventar herramientas.</p>
+    ${tipos.map((tipo) => tipo.items.length
+      ? `<details class="panel ruta-nivel">
+          <summary><b>${esc(tipo.label)}</b> <span class="muted">(${tipo.items.length})</span></summary>
+          <div class="rows">${tipo.items.map(fila).join('')}</div>
+        </details>`
+      : `<div class="panel"><h3>${esc(tipo.label)} (0)</h3>
+          <p class="muted" style="margin:0">Sin recursos de este tipo en el catálogo todavía.</p></div>`).join('')}`;
+}
+
+/* ---- Bolsa (Carrera) ---- */
+function bloqueBolsa() {
+  const items = todosItems();
+  const pasantias = items.filter((i) => i._seccion === 'pasantias');
+  const tipos = clasificarBolsa(items);
+  return `<p class="muted">Pasantías reales del catálogo y, solo si el catálogo los contiene, hackatones, becas,
+      concursos, eventos y programas de embajadores. Sin datos no se inventan ofertas ni fechas.</p>
+    <div class="panel"><h3>Pasantías (${pasantias.length})</h3>
+      <p class="muted">Están en la vista de lista de Carrera, con seguimiento local por estado.</p>
+      <button type="button" class="btn" data-accion="bolsa-pasantias">Ver pasantías</button></div>
+    ${tipos.map((tipo) => tipo.items.length
+      ? `<details class="panel ruta-nivel" open>
+          <summary><b>${esc(tipo.label)}</b> <span class="muted">(${tipo.items.length} en el catálogo)</span></summary>
+          <div class="rows">${tipo.items.map(fila).join('')}</div>
+        </details>`
+      : `<div class="panel"><h3>${esc(tipo.label)} (0)</h3>
+          <p class="muted" style="margin:0">Sin ${esc(tipo.label.toLowerCase())} registrados en el catálogo.
+          ¿Conoces uno verificable? <a href="${REPO_URL}/issues/new" target="_blank" rel="noopener noreferrer">Propónlo en un issue del repositorio</a> (se abre GitHub; nada se envía solo).</p></div>`).join('')}`;
+}
+
+/* ---- TecNM Mexicali ampliado (Mi Universidad) ---- */
+function bloqueUniversidadExtra() {
+  const items = todosItems();
+  const m = datos.mooc || {};
+  const buscar = (kw) => items.filter((i) => coincideAlguno(textoCompleto(i), kw));
+  const convocatorias = buscar(['convocatoria']);
+  const residencias = items.filter((i) => /residencia profesional/.test(textoCompleto(i)));
+  const servicio = items.filter((i) => /servicio social/.test(textoCompleto(i)));
+  const listaO = (lista, vacioTxt) => lista.length
+    ? `<div class="rows">${lista.map(fila).join('')}</div>`
+    : `<p class="muted" style="margin:0">${esc(vacioTxt)}</p>`;
+  return `<h2>${ic('universidad')}TecNM Mexicali: convocatorias, residencias y servicio social</h2>
+    <div class="panel"><h3>Convocatorias</h3>
+      ${listaO(convocatorias, 'Sin convocatoria registrada en el catálogo. No mostramos fechas que no estén en los datos verificados.')}</div>
+    <div class="panel"><h3>Residencias profesionales</h3>
+      ${listaO(residencias, 'Sin residencias registradas en el catálogo.')}</div>
+    <div class="panel"><h3>Servicio social</h3>
+      ${listaO(servicio, 'Sin servicio social registrado en el catálogo.')}</div>
+    <div class="panel"><h3>Correo institucional</h3>
+      <p class="muted" style="margin-top:0">${esc(m.aviso || 'Regístrate en la plataforma MOOC con tu correo institucional.')}</p>
+      <ul>
+        ${(m.contactos || []).map((c) => `<li>${esc(c.area)} — <a href="mailto:${esc(c.correo)}">${esc(c.correo)}</a></li>`).join('')}
+        ${m.ayuda ? `<li>Ayuda MOOC — <a href="mailto:${esc(m.ayuda)}">${esc(m.ayuda)}</a></li>` : ''}
+      </ul>
+      <p class="muted" style="font-size:13px">Tu correo institucional no se guarda en Corevia ni se envía a ningún sitio desde aquí.</p>
+    </div>`;
+}
+
+/* ---- Mi Stack ---- */
+function bloqueStack() {
+  const items = todosItems();
+  const opciones = items.filter((i) => i._seccion !== 'pasantias')
+    .sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
+  const proyectoHtml = (p) => {
+    const rol = STACK_ROLES.find((r) => r.id === p.rol);
+    const elegidos = (p.items || []).map(buscarItem).filter(Boolean);
+    return `<div class="panel stack-proyecto">
+      <div class="form-grid">
+        <label>Nombre del proyecto
+          <input class="text-input" type="text" maxlength="80" value="${esc(p.nombre)}"
+            data-stack-nombre="${esc(p.id)}" aria-label="Nombre del proyecto">
+        </label>
+        <label>Rol
+          <select class="select" data-stack-rol="${esc(p.id)}" aria-label="Rol del proyecto">
+            ${STACK_ROLES.map((r) => `<option value="${r.id}" ${p.rol === r.id ? 'selected' : ''}>${esc(r.label)}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      <p class="muted" style="font-size:13px">Rol actual: ${esc(rol ? rol.label : p.rol)} · ${elegidos.length} recurso(s) en tu stack.</p>
+      ${elegidos.length ? `<ul class="stack-items">${elegidos.map((i) => `
+        <li>${logoTile(i)}
+          <button type="button" class="stack-nombre" data-detalle="${esc(i._key)}">${esc(i.nombre)}</button>
+          ${nivelBadge(i)}
+          <button type="button" class="act-btn" data-accion="stack-quitar" data-valor="${esc(p.id)}" data-item="${esc(i._key)}"
+            aria-label="Quitar ${esc(i.nombre)} del proyecto">Quitar</button>
+        </li>`).join('')}</ul>`
+        : '<p class="muted">Stack vacío. Pide una sugerencia por rol o añade recursos del catálogo.</p>'}
+      <div class="toolbar">
+        <button type="button" class="btn" data-accion="stack-sugerir" data-valor="${esc(p.id)}">Sugerir según rol</button>
+        <button type="button" class="btn danger" data-accion="stack-borrar" data-valor="${esc(p.id)}">Eliminar proyecto</button>
+      </div>
+      <div class="toolbar" style="margin-top:10px">
+        <label class="grow-label">Añadir desde el catálogo
+          <select class="select stack-add" data-stack-add="${esc(p.id)}" aria-label="Recurso del catálogo para añadir">
+            <option value="">Elige un recurso…</option>
+            ${opciones.map((i) => `<option value="${esc(i._key)}">${esc(i.nombre)} (${esc(i.categoria || i._tipo)})</option>`).join('')}
+          </select>
+        </label>
+        <button type="button" class="btn" data-accion="stack-anadir" data-valor="${esc(p.id)}">Añadir</button>
+      </div>
+    </div>`;
+  };
+  return `<p class="muted">Proyectos locales con recursos reales del catálogo. La sugerencia por rol elige, para cada pieza
+      (hosting, dominio, base de datos, autenticación, almacenamiento, IA…), el mejor recurso vigente que el catálogo
+      realmente contiene; si una pieza no existe en el catálogo, se dice y no se inventa.</p>
+    <div class="panel">
+      <h3>Nuevo proyecto</h3>
+      <div class="form-grid">
+        <label>Nombre
+          <input class="text-input" id="stackNombre" type="text" maxlength="80" placeholder="Ej. Mi portafolio">
+        </label>
+        <label>Rol
+          <select class="select" id="stackRol" aria-label="Rol del nuevo proyecto">
+            ${STACK_ROLES.map((r) => `<option value="${r.id}">${esc(r.label)}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      <div class="toolbar" style="margin-top:10px">
+        <button type="button" class="btn primary" data-accion="stack-crear">Crear proyecto</button>
+      </div>
+    </div>
+    ${stackProyectos.length ? stackProyectos.map(proyectoHtml).join('')
+      : vacio('Aún no tienes proyectos', 'Crea tu primer proyecto y arma tu stack con recursos del catálogo.')}`;
+}
+
+/* ---- Calculadora ---- */
+function bloqueCalculadora() {
+  const items = ordenar(todosItems().filter((i) => canjeados.has(i._key)));
+  if (!items.length) {
+    return vacio('Sin canjeados todavía',
+      'Marca recursos como canjeados y aquí sumaremos solo el valor en USD que el catálogo sustenta.');
+  }
+  const calc = calcularAhorro(items, manualCalc);
+  const etiquetaTipo = {
+    comprobado: (d) => `$${d.valor} USD comprobado`,
+    'sin-moneda': (d) => `$${d.valor} sin moneda verificada (el beneficio menciona MXN; no se mezcla con USD)`,
+    'sin-valor': () => 'Sin valor comprobado en el catálogo',
+  };
+  return `<div class="stats">
+      <div class="stat"><b>$${calc.comprobadoUSD} USD</b><span>Comprobado (valor_usd &gt; 0 del catálogo)</span></div>
+      <div class="stat"><b>$${calc.manualUSD} USD</b><span>Estimaciones manuales tuyas (aparte, nunca mezcladas)</span></div>
+      <div class="stat"><b>${calc.sinMoneda.length}</b><span>Sin moneda verificada (beneficio en MXN)</span></div>
+      <div class="stat"><b>${calc.sinValor.length}</b><span>Canjeados sin valor comprobado</span></div>
+    </div>
+    <p class="muted">Solo suma como comprobado el <span class="mono">valor_usd</span> mayor que cero del catálogo.
+      Si el beneficio menciona MXN, ese importe queda aparte como «sin moneda verificada».
+      Tus estimaciones se marcan «manual» y se suman por separado.</p>
+    <div class="panel">
+      ${calc.detalle.map((d) => `<div class="setting-row">
+        <div class="grow"><b>${esc(d.item.nombre)}</b>
+          <p>${esc(etiquetaTipo[d.tipo](d))}${d.manual ? ` · estimación manual: $${d.manual} USD` : ''}</p></div>
+        <label class="manual-label">Estimación manual (USD)
+          <input class="text-input manual-input" type="number" min="0" step="0.01" inputmode="decimal"
+            data-manual="${esc(d.item._key)}" value="${d.manual || ''}" placeholder="0"
+            aria-label="Estimación manual en USD para ${esc(d.item.nombre)}">
+        </label>
+        <button type="button" class="btn" data-accion="manual-guardar" data-valor="${esc(d.item._key)}">Guardar</button>
+        ${d.manual ? `<button type="button" class="btn danger" data-accion="manual-borrar" data-valor="${esc(d.item._key)}">Quitar manual</button>` : ''}
+      </div>`).join('')}
+    </div>`;
+}
+
+/* ---- Alertas internas ---- */
+function bloqueAlertas() {
+  const res = alertasCoincidencias(todosItems(), alertasCfg, hoyMexicali());
+  return `<p class="muted">Alertas internas sin notificaciones push: al abrir Corevia verás aquí las coincidencias
+      con tus intereses y los vencimientos con fecha real dentro de tu ventana de anticipación.</p>
+    <div class="panel">
+      <h3>Configuración</h3>
+      <p class="muted" style="margin:0 0 8px">Intereses a vigilar</p>
+      ${chipsIntereses(alertasCfg.intereses, 'interes-alerta')}
+      <label style="display:block;margin-top:8px">Días de anticipación de vencimiento
+        <select class="select" id="alertasDias" aria-label="Días de anticipación">
+          ${[3, 7, 14, 30, 60].map((n) => `<option value="${n}" ${alertasCfg.dias === n ? 'selected' : ''}>${n} días</option>`).join('')}
+        </select>
+      </label>
+    </div>
+    <div class="panel"><h3>Coincidencias con tus intereses (${res.coincidencias.length})</h3>
+      ${alertasCfg.intereses.length
+        ? (res.coincidencias.length
+          ? `<div class="rows">${res.coincidencias.slice(0, 30).map(({ item }) => fila(item)).join('')}</div>
+             ${res.coincidencias.length > 30 ? `<p class="muted">Y ${res.coincidencias.length - 30} más en Explorar.</p>` : ''}`
+          : '<p class="muted" style="margin:0">Ningún recurso vigente coincide con esos intereses.</p>')
+        : '<p class="muted" style="margin:0">Elige al menos un interés para ver coincidencias.</p>'}
+    </div>
+    <div class="panel"><h3>Por vencer en ${res.dias} días (${res.vencimientos.length})</h3>
+      ${res.vencimientos.length
+        ? `<div class="rows">${res.vencimientos.map(({ item }) => fila(item)).join('')}</div>`
+        : '<p class="muted" style="margin:0">Nada con fecha límite real vence en esa ventana.</p>'}
+    </div>`;
+}
+
+/* ---- Historial ---- */
+function bloqueHistorial() {
+  const nombreDe = (key) => {
+    const item = buscarItem(key);
+    return item ? item.nombre : key.split(':').slice(1).join(':') || key;
+  };
+  const resumenHtml = (r) => {
+    if (r.primera) return `<p class="muted" style="margin:0">Primera visita (${esc(r.fecha)}): base guardada, sin novedades falsas.</p>`;
+    if (r.sinCambios) return `<p class="muted" style="margin:0">Sin cambios${r.desde ? ` desde ${esc(r.desde)}` : ''}.</p>`;
+    const grupo = (titulo, claves) => claves.length
+      ? `<p style="margin:8px 0 2px"><b>${titulo} (${claves.length})</b></p>
+         <ul class="motivos">${claves.slice(0, 20).map((k) => `<li>${esc(nombreDe(k))}</li>`).join('')}
+         ${claves.length > 20 ? `<li>…y ${claves.length - 20} más</li>` : ''}</ul>` : '';
+    return `${grupo('Altas', r.altas || [])}${grupo('Cambios', r.cambios || [])}${grupo('Bajas', r.bajas || [])}`;
+  };
+  const resumenes = historialEstado && Array.isArray(historialEstado.resumenes)
+    ? [...historialEstado.resumenes].reverse() : [];
+  return `<p class="muted">Cada día se guarda localmente una foto del catálogo (claves y huella de cada registro).
+      Al volver, Corevia compara y resume altas, cambios y bajas. La primera visita solo guarda la base.</p>
+    <div class="panel"><h3>Última comparación${historialResumen ? ` · ${esc(historialResumen.fecha)}` : ''}</h3>
+      ${historialResumen ? resumenHtml(historialResumen)
+        : '<p class="muted" style="margin:0">Aún no hay comparación registrada.</p>'}</div>
+    <div class="panel"><h3>Historial de resúmenes (${resumenes.length})</h3>
+      ${resumenes.length ? resumenes.map((r) => `
+        <details class="ruta-nivel">
+          <summary><b>${esc(r.fecha)}</b> <span class="muted">${r.primera ? 'base inicial'
+            : `${(r.altas || []).length} altas · ${(r.cambios || []).length} cambios · ${(r.bajas || []).length} bajas`}</span></summary>
+          ${resumenHtml(r)}
+        </details>`).join('')
+        : '<p class="muted" style="margin:0">Sin resúmenes guardados todavía.</p>'}
+    </div>`;
+}
+
+/* ---- Comunidad ---- */
+function bloqueComunidad() {
+  return `<div class="panel">
+    <h3>Corevia es open source</h3>
+    <p class="muted" style="margin-top:0">El catálogo y el código viven en GitHub. Puedes proponer un beneficio,
+      corregir un dato o reportar un error con un issue. Corevia solo prepara enlaces: nada se envía sin que tú lo confirmes en GitHub.</p>
+    <div class="drawer-cta" style="margin-top:8px">
+      <a class="btn primary" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Repositorio ${ic('ext')}</a>
+      <a class="btn" href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">Issues ${ic('ext')}</a>
+      <a class="btn" href="${REPO_URL}/issues/new" target="_blank" rel="noopener noreferrer">Preparar un issue nuevo ${ic('ext')}</a>
+    </div>
+    <p class="muted" style="font-size:13px">En la ficha de cada recurso, «Reportar» prepara un issue con sus datos ya rellenados, sin enviarlo.</p>
+  </div>`;
+}
+
+/* ---- Vista rápida de requisitos (popover) ---- */
+let reqFocoRetorno = null;
+function cerrarRequisitos() {
+  const pop = $('#reqPopover');
+  if (pop) pop.remove();
+  $$('[data-accion="requisitos"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  if (reqFocoRetorno && document.contains(reqFocoRetorno)) reqFocoRetorno.focus();
+  reqFocoRetorno = null;
+}
+function abrirRequisitos(key, boton) {
+  const item = buscarItem(key);
+  if (!item) return;
+  const yaAbierto = $('#reqPopover');
+  cerrarRequisitos();
+  if (yaAbierto && yaAbierto.dataset.key === key) return;
+  reqFocoRetorno = boton || document.activeElement;
+  const partes = [
+    ['Condiciones y alertas', item.alertas],
+    ['Límite / no rinde para', item.limite],
+    ['Plazo', item.plazo],
+  ].filter(([, v]) => v);
+  const pop = document.createElement('div');
+  pop.id = 'reqPopover';
+  pop.className = 'req-popover';
+  pop.dataset.key = key;
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-label', `Requisitos de ${item.nombre}`);
+  pop.innerHTML = `<div class="req-head"><b>Requisitos · ${esc(item.nombre)}</b>
+      <button type="button" class="icon-btn" data-accion="requisitos-cerrar" aria-label="Cerrar requisitos">${ic('x')}</button></div>
+    ${partes.length
+      ? partes.map(([t, v]) => `<p class="req-parte"><b>${esc(t)}:</b> ${esc(v)}</p>`).join('')
+      : '<p class="muted">Sin requisitos registrados en el catálogo para este recurso.</p>'}
+    <button type="button" class="btn" data-detalle="${esc(key)}">Ver ficha completa</button>`;
+  document.body.appendChild(pop);
+  $$(`[data-accion="requisitos"][data-valor="${CSS.escape(key)}"]`)
+    .forEach((b) => b.setAttribute('aria-expanded', 'true'));
+  const cerrar = pop.querySelector('[data-accion="requisitos-cerrar"]');
+  if (cerrar) cerrar.focus();
+}
+
+/* ---- Comparador (barra + modal) ---- */
+function actualizarBarraComparador() {
+  let barra = $('#comparadorBar');
+  if (!comparador.length) { if (barra) barra.remove(); return; }
+  if (!barra) {
+    barra = document.createElement('div');
+    barra.id = 'comparadorBar';
+    barra.className = 'comparador-bar';
+    barra.setAttribute('role', 'region');
+    barra.setAttribute('aria-label', 'Comparador de recursos');
+    document.body.appendChild(barra);
+  }
+  barra.innerHTML = `<span><b>Comparador</b> · ${comparador.length}/3</span>
+    <button type="button" class="btn primary" data-accion="comparador-ver">Ver comparación</button>
+    <button type="button" class="btn" data-accion="comparador-limpiar">Limpiar</button>`;
+}
+function sincronizarBotonComparar() {
+  $$('[data-accion="comparar"]').forEach((b) => {
+    const dentro = comparador.includes(b.dataset.valor);
+    b.classList.toggle('on', dentro);
+    b.setAttribute('aria-pressed', String(dentro));
+    b.innerHTML = `${ic('layers')}Comparar (${comparador.length}/3)`;
+  });
+}
+function alternarComparador(key) {
+  if (comparador.includes(key)) {
+    comparador = quitarComparador(comparador, key);
+    guardarComparador(); actualizarBarraComparador(); sincronizarBotonComparar();
+    toast('Quitado del comparador.');
+    return;
+  }
+  const res = agregarComparador(comparador, key);
+  if (!res.ok) {
+    toast(res.motivo === 'maximo'
+      ? 'El comparador admite máximo 3 recursos. Quita uno para añadir otro.'
+      : 'Ese recurso ya está en el comparador.', true);
+    return;
+  }
+  comparador = res.lista;
+  guardarComparador(); actualizarBarraComparador(); sincronizarBotonComparar();
+  toast(`Añadido al comparador (${comparador.length}/3).`);
+}
+let comparadorFocoRetorno = null;
+function cerrarComparador() {
+  const modal = $('#comparadorModal');
+  if (modal) modal.remove();
+  if ($('#drawer').hidden && $('#masSheet').hidden && $('#paletteBackdrop').hidden) ponerInert(false);
+  if (comparadorFocoRetorno && document.contains(comparadorFocoRetorno)) comparadorFocoRetorno.focus();
+  comparadorFocoRetorno = null;
+}
+function abrirComparador() {
+  const items = comparador.map(buscarItem).filter(Boolean);
+  if (!items.length) { toast('El comparador está vacío.', true); return; }
+  cerrarComparador();
+  comparadorFocoRetorno = document.activeElement;
+  const filas = [
+    ['Beneficio', (i) => i.beneficio || 'Sin dato'],
+    ['Valor', (i) => valorNum(i) ? `$${valorNum(i)} USD` : (i.valor_usd === 'no verificado' ? 'No verificado' : 'Sin valor comprobado')],
+    ['Plazo', (i) => i.plazo || 'Sin dato'],
+    ['Condiciones / alertas', (i) => i.alertas || 'Sin dato'],
+    ['Límite', (i) => i.limite || 'Sin dato'],
+    ['Nivel', (i) => i.nivel ? `Nivel ${i.nivel}` : 'Sin dato'],
+    ['Categoría', (i) => i.categoria || 'Sin dato'],
+    ['Verificado', (i) => i.verificado || 'Sin fecha de verificación'],
+  ];
+  const modal = document.createElement('div');
+  modal.id = 'comparadorModal';
+  modal.className = 'comparador-backdrop';
+  modal.innerHTML = `<div class="comparador-modal" role="dialog" aria-modal="true" aria-label="Comparación de recursos">
+    <div class="req-head"><b>Comparación (${items.length}/3)</b>
+      <button type="button" class="icon-btn" data-accion="comparador-cerrar" aria-label="Cerrar comparación">${ic('x')}</button></div>
+    <div class="tabla-wrap"><table class="comparador-tabla">
+      <thead><tr><th scope="col">Campo</th>${items.map((i) => `<th scope="col">${esc(i.nombre)}
+        <button type="button" class="act-btn" data-accion="comparador-quitar" data-valor="${esc(i._key)}"
+          aria-label="Quitar ${esc(i.nombre)} de la comparación">Quitar</button></th>`).join('')}</tr></thead>
+      <tbody>${filas.map(([campo, fn]) => `<tr><th scope="row">${esc(campo)}</th>
+        ${items.map((i) => `<td>${esc(fn(i))}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <div class="toolbar" style="margin-top:12px">
+      <button type="button" class="btn danger" data-accion="comparador-limpiar">Limpiar comparador</button>
+      <button type="button" class="btn" data-accion="comparador-cerrar">Cerrar</button>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
+  ponerInert(true);
+  const cerrar = modal.querySelector('[data-accion="comparador-cerrar"]');
+  if (cerrar) cerrar.focus();
+}
+
+/* inert para el fondo cuando hay diálogo modal abierto */
+function ponerInert(activo) {
+  ['.shell', '#bottomNav'].forEach((sel) => {
+    const el = document.querySelector(sel);
+    if (el && 'inert' in el) el.inert = activo;
+  });
+}
+
 const resumirBeneficio = (item) => {
   const txt = String(item.beneficio || '').trim();
   if (txt.length <= 96) return txt;
@@ -539,7 +1569,7 @@ function tarjetaDestacada({ item, etiqueta }, idx, total) {
     <span class="dest-art">${arte}${saveBtn(item, 'dest-save')}</span>
     <span class="dest-body">
       <span class="title-line"><b>${esc(item.nombre)}</b>${nivelBadge(item)}${etiqueta ? `<span class="nueva-badge">${esc(etiqueta)}</span>` : ''}</span>
-      <span class="sub">${esc(resumirBeneficio(item))}</span>${chipVigencia}</span>
+      <span class="sub">${esc(resumirBeneficio(item))}</span>${insigniasFila(item, true)}${chipVigencia}</span>
   </article>`;
 }
 function seccionDestacados(dest) {
@@ -717,6 +1747,9 @@ function aplicarFiltros(items) {
     (!filtros.permanente || esPermanente(i)) &&
     (!filtros.estudiantil || esEstudiantil(i)) &&
     (!filtros.porVencer || porVencer(i)) &&
+    (!filtros.correoInstitucional || esCorreoInstitucional(i)) &&
+    (!filtros.mexico || esMexico(i)) &&
+    (!filtros.ilimitado || esIlimitado(i)) &&
     (!q || q.split(/\s+/).every((w) => textoItem(i).includes(w)))));
 }
 function secExplorar() {
@@ -729,8 +1762,9 @@ function secExplorar() {
   const filtrados = aplicarFiltros(base);
   const conteo = (cat) => cat === 'Todas' ? base.length
     : base.filter((i) => categoriasDe(i).includes(cat)).length;
-  const toggles = [['sinTarjeta', 'Sin tarjeta'], ['sinRenovacion', 'Sin renovación'],
-    ['permanente', 'Gratis permanente'], ['estudiantil', 'Estudiantil'], ['porVencer', 'Por vencer']];
+  const toggles = [['sinTarjeta', 'Sin tarjeta'], ['correoInstitucional', 'Correo institucional'],
+    ['mexico', 'México'], ['ilimitado', 'Ilimitado'], ['permanente', 'Gratis permanente'],
+    ['sinRenovacion', 'Sin renovación'], ['estudiantil', 'Estudiantil'], ['porVencer', 'Por vencer']];
   const panelFiltros = filtrosAbiertos ? `<div class="filters-panel" id="filtersPanel">
       <div class="filter-chips" role="group" aria-label="Categorías">
         ${['Todas', ...CATEGORIAS].map((cat) => `<button type="button" class="fchip" data-categoria="${esc(cat)}"
@@ -753,10 +1787,14 @@ function secExplorar() {
   const cuerpo = !filtrados.length
     ? vacio('Sin resultados', 'Nada cumple esos filtros. Prueba limpiándolos.')
     : vista === 'lista'
-      ? `<div class="list-head" aria-hidden="true"><span>Recurso</span><span>Categoría</span><span>Vigencia</span><span></span></div>
+      ? `<div class="list-head" aria-hidden="true"><span>Recurso</span><span>Categoría</span><span>Vigencia</span><span></span><span></span></div>
          <div class="rows">${filtrados.map(fila).join('')}</div>`
       : gridHtml(filtrados);
+  const hayFiltros = filtros.texto || filtros.categoria !== 'Todas' || filtros.nivel !== 'Todos'
+    || filtros.sinTarjeta || filtros.sinRenovacion || filtros.permanente || filtros.estudiantil
+    || filtros.porVencer || filtros.correoInstitucional || filtros.mexico || filtros.ilimitado;
   return `<div class="explore-head"><h1>Explorar</h1><span class="total">${total} oportunidades</span></div>
+    ${bannerHistorial()}
     ${seccionDestacados(dest)}
     <div class="tabs-row">
       <div class="tabs" role="tablist" aria-label="Tipo de oportunidad">
@@ -768,8 +1806,7 @@ function secExplorar() {
       ${toolbarVista()}
     </div>
     ${panelFiltros}
-    ${(filtros.texto || filtros.categoria !== 'Todas' || filtros.nivel !== 'Todos' || filtros.sinTarjeta || filtros.sinRenovacion || filtros.permanente || filtros.estudiantil || filtros.porVencer)
-      ? `<p class="results-count"><b>${filtrados.length}</b> de ${base.length}</p>` : ''}
+    ${hayFiltros ? `<p class="results-count"><b>${filtrados.length}</b> de ${base.length}</p>` : ''}
     ${cuerpo}`;
 }
 function secInicio() { return secExplorar(); }
@@ -798,19 +1835,18 @@ function secCalendario() {
 
 function secAprender() {
   const tabs = [['certificaciones', `Certificaciones (${datos.certificaciones.length})`],
-    ['mooc', 'MOOC TecNM'], ['rutas', 'Rutas de aprendizaje'], ['recursos', 'Recursos']];
+    ['mooc', 'MOOC TecNM'], ['rutas', 'Rutas de aprendizaje'], ['herramientas', 'Herramientas por tipo']];
   let cuerpo = '';
   if (tabAprender === 'certificaciones') {
     cuerpo = `<div class="toolbar">${selectOrden()}<span class="spacer"></span>${toolbarVista()}</div>
       <p class="results-count"><b>${datos.certificaciones.length}</b> certificaciones gratuitas verificadas</p>
       ${gridHtml(ordenar(todosItems().filter((i) => i._seccion === 'certificaciones')))}`;
   } else if (tabAprender === 'mooc') cuerpo = bloqueMooc();
-  else if (tabAprender === 'rutas') cuerpo = proximamente('Rutas de aprendizaje',
-    'Itinerarios guiados por área (desarrollo, datos, nube) usando las certificaciones y MOOC ya verificados.');
-  else cuerpo = proximamente('Recursos', 'Guías y material de estudio curado. Mientras tanto, las certificaciones y MOOC de arriba ya están disponibles.');
+  else if (tabAprender === 'rutas') cuerpo = bloqueRutas();
+  else cuerpo = bloqueHerramientas();
   return `<h1>Aprender</h1>
     <p class="lede">Certificaciones gratuitas y cursos MOOC del TecNM para crédito complementario.</p>
-    <div class="tabs" role="tablist" aria-label="Aprender">
+    <div class="tabs tabs-flex" role="tablist" aria-label="Aprender">
       ${tabs.map(([id, l]) => `<button type="button" role="tab" data-tab-aprender="${id}"
         aria-selected="${tabAprender === id}">${l}</button>`).join('')}
     </div>${cuerpo}`;
@@ -841,7 +1877,9 @@ function secCarrera() {
   const items = ordenar(todosItems().filter((i) => i._seccion === 'pasantias'));
   const enSeguimiento = items.filter((i) => seguimiento[i._key]).length;
   let cuerpo;
-  if (vistaCarrera === 'kanban') {
+  if (vistaCarrera === 'bolsa') {
+    cuerpo = bloqueBolsa();
+  } else if (vistaCarrera === 'kanban') {
     cuerpo = `<div class="kanban">${ESTADOS_PASANTIA.map((e) => {
       const col = items.filter((i) => seguimiento[i._key] === e);
       return `<section class="kanban-col" aria-label="Columna ${e}"><h3>${e}<span class="mono">${col.length}</span></h3>
@@ -859,8 +1897,9 @@ function secCarrera() {
       <div class="seg" role="group" aria-label="Vista de pasantías">
         <button type="button" data-vista-carrera="lista" aria-pressed="${vistaCarrera === 'lista'}">Lista</button>
         <button type="button" data-vista-carrera="kanban" aria-pressed="${vistaCarrera === 'kanban'}">Kanban</button>
+        <button type="button" data-vista-carrera="bolsa" aria-pressed="${vistaCarrera === 'bolsa'}">Bolsa</button>
       </div>
-      ${selectOrden()}<span class="spacer"></span>${vistaCarrera === 'lista' ? toolbarVista() : ''}
+      ${vistaCarrera !== 'bolsa' ? selectOrden() : ''}<span class="spacer"></span>${vistaCarrera === 'lista' ? toolbarVista() : ''}
     </div>${cuerpo}`;
 }
 
@@ -868,6 +1907,7 @@ function secUniversidad() {
   return `<h1>Mi Universidad</h1>
     <p class="lede">Crédito complementario y MOOC del TecNM con la información verificada disponible.</p>
     ${bloqueMooc()}
+    ${bloqueUniversidadExtra()}
     <h2>${ic('universidad')}Retícula y avance</h2>
     ${proximamente('Retícula de tu carrera',
       'Aquí irá tu retícula y avance por semestre. No mostramos materias inventadas: se activará cuando exista una fuente oficial cargada.')}`;
@@ -875,9 +1915,16 @@ function secUniversidad() {
 
 function secEspacio() {
   const tabs = [['favoritos', `Favoritos (${favoritos.size})`], ['canjeados', `Canjeados (${canjeados.size})`],
+    ['stack', `Mi Stack (${stackProyectos.length})`], ['calculadora', 'Calculadora'],
+    ['alertas', 'Alertas'], ['historial', 'Historial'], ['comunidad', 'Comunidad'],
     ['configuracion', 'Configuración']];
   let cuerpo = '';
-  if (tabEspacio === 'configuracion') {
+  if (tabEspacio === 'stack') cuerpo = bloqueStack();
+  else if (tabEspacio === 'calculadora') cuerpo = bloqueCalculadora();
+  else if (tabEspacio === 'alertas') cuerpo = bloqueAlertas();
+  else if (tabEspacio === 'historial') cuerpo = bloqueHistorial();
+  else if (tabEspacio === 'comunidad') cuerpo = bloqueComunidad();
+  else if (tabEspacio === 'configuracion') {
     const tema = document.documentElement.dataset.theme;
     cuerpo = `<div class="panel">
       <div class="setting-row"><div class="grow"><b>Tema</b><p>Claro u oscuro. Se recuerda en este dispositivo.</p></div>
@@ -886,14 +1933,14 @@ function secEspacio() {
           <button type="button" data-tema="claro" aria-pressed="${tema === 'light'}">Claro</button>
         </div></div>
       <div class="setting-row"><div class="grow"><b>Exportar mis datos</b>
-        <p>Descarga favoritos, canjeados y seguimiento de pasantías en un archivo JSON.</p></div>
+        <p>Descarga tu perfil local completo (favoritos, canjeados, seguimiento, Para ti, rutas, Mi Stack, calculadora, alertas, comparador e historial) en un archivo JSON validado.</p></div>
         <button type="button" class="btn" id="exportarBtn">${ic('download')}Exportar</button></div>
       <div class="setting-row"><div class="grow"><b>Importar datos</b>
-        <p>Restaura un archivo exportado antes. Reemplaza tus datos locales actuales.</p></div>
+        <p>Restaura un archivo exportado antes. Se valida el formato y se pide confirmación antes de sobrescribir.</p></div>
         <label class="btn" for="importarInput" style="cursor:pointer">${ic('upload')}Importar</label>
         <input type="file" id="importarInput" accept="application/json" hidden></div>
       <div class="setting-row"><div class="grow"><b>Borrar datos locales</b>
-        <p>Elimina favoritos, canjeados, seguimiento, búsquedas recientes y preferencias de este dispositivo.</p></div>
+        <p>Elimina favoritos, canjeados, seguimiento, perfil, rutas, stack, calculadora, alertas, comparador, historial, búsquedas recientes y preferencias de este dispositivo.</p></div>
         <button type="button" class="btn danger" id="borrarBtn">${ic('trash')}Borrar todo</button></div>
     </div>`;
   } else {
@@ -905,24 +1952,29 @@ function secEspacio() {
   }
   return `<h1>Mi Espacio</h1>
     <p class="lede">Tu progreso personal. Todo vive en este dispositivo, sin cuenta.</p>
-    <div class="tabs" role="tablist" aria-label="Mi Espacio">
+    <div class="tabs tabs-flex" role="tablist" aria-label="Mi Espacio">
       ${tabs.map(([id, l]) => `<button type="button" role="tab" data-tab-espacio="${id}"
         aria-selected="${tabEspacio === id}">${l}</button>`).join('')}
     </div>${cuerpo}`;
 }
 
 const RENDER = { inicio: secExplorar, explorar: secExplorar, aprender: secAprender,
-  carrera: secCarrera, universidad: secUniversidad, espacio: secEspacio, calendario: secCalendario };
+  carrera: secCarrera, universidad: secUniversidad, espacio: secEspacio, calendario: secCalendario,
+  'para-ti': secParaTi };
 
 const NAV_SIDE = [
   { grupo: 'MENÚ', items: [
     { id: 'explorar', label: 'Explorar', icon: 'explorar' },
+    { id: 'para-ti', label: 'Para ti', icon: 'sparkle' },
     { id: 'certificaciones', label: 'Certificaciones', icon: 'award' },
     { id: 'pasantias', label: 'Pasantías', icon: 'carrera' },
+    { id: 'bolsa', label: 'Bolsa', icon: 'inbox' },
     { id: 'universidad', label: 'TecNM', icon: 'layers' },
   ]},
   { grupo: 'MI ESPACIO', items: [
     { id: 'guardados', label: 'Guardados', icon: 'bookmark' },
+    { id: 'stack', label: 'Mi Stack', icon: 'layers' },
+    { id: 'calculadora', label: 'Calculadora', icon: 'grid' },
     { id: 'postulaciones', label: 'Postulaciones', icon: 'inbox' },
     { id: 'calendario', label: 'Calendario', icon: 'calendar' },
   ]},
@@ -936,12 +1988,21 @@ const NAV_BOTTOM = [
 ];
 const NAV_TODAS = [
   { id: 'explorar', label: 'Explorar', icon: 'explorar' },
+  { id: 'para-ti', label: 'Para ti', icon: 'sparkle' },
   { id: 'certificaciones', label: 'Certificaciones', icon: 'award' },
+  { id: 'rutas', label: 'Rutas de aprendizaje', icon: 'aprender' },
+  { id: 'herramientas', label: 'Herramientas por tipo', icon: 'sliders' },
   { id: 'pasantias', label: 'Pasantías', icon: 'carrera' },
+  { id: 'bolsa', label: 'Bolsa de oportunidades', icon: 'inbox' },
   { id: 'aprender', label: 'Aprender', icon: 'aprender' },
   { id: 'carrera', label: 'Carrera', icon: 'carrera' },
   { id: 'universidad', label: 'TecNM / Mi Universidad', icon: 'layers' },
   { id: 'guardados', label: 'Guardados', icon: 'bookmark' },
+  { id: 'stack', label: 'Mi Stack', icon: 'layers' },
+  { id: 'calculadora', label: 'Calculadora de ahorro', icon: 'grid' },
+  { id: 'alertas', label: 'Alertas internas', icon: 'alert' },
+  { id: 'historial', label: 'Historial diario', icon: 'clock' },
+  { id: 'comunidad', label: 'Comunidad', icon: 'github' },
   { id: 'postulaciones', label: 'Postulaciones', icon: 'inbox' },
   { id: 'calendario', label: 'Calendario', icon: 'calendar' },
   { id: 'espacio', label: 'Mi Espacio', icon: 'espacio' },
@@ -954,6 +2015,12 @@ function navActiva(id) {
   if (id === 'postulaciones') return seccion === 'carrera' && vistaCarrera === 'kanban';
   if (id === 'guardados') return seccion === 'espacio' && tabEspacio === 'favoritos';
   if (id === 'configuracion') return seccion === 'espacio' && tabEspacio === 'configuracion';
+  if (id === 'rutas') return seccion === 'aprender' && tabAprender === 'rutas';
+  if (id === 'herramientas') return seccion === 'aprender' && tabAprender === 'herramientas';
+  if (id === 'bolsa') return seccion === 'carrera' && vistaCarrera === 'bolsa';
+  if (['stack', 'calculadora', 'alertas', 'historial', 'comunidad'].includes(id)) {
+    return seccion === 'espacio' && tabEspacio === id;
+  }
   return seccion === id;
 }
 function renderNav() {
@@ -971,19 +2038,32 @@ function render(focoTexto = false) {
   $('#main').innerHTML = datos ? RENDER[seccion]()
     : `<div class="grid">${'<div class="skel"><div style="height:20px;width:55%"></div><div style="height:14px"></div><div style="height:14px;width:75%"></div><div style="height:34px;width:45%"></div></div>'.repeat(6)}</div>`;
   iniciarCarruselDestacados();
+  actualizarBarraComparador();
   if (focoTexto) { const el = $('#filtroTexto'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
 }
-function irA(id) {
-  cerrarSheet();
-  if (id === 'mas') return abrirSheet();
+function resolverNav(id) {
   if (id === 'inicio') id = 'explorar';
   if (id === 'certificaciones') { seccion = 'aprender'; tabAprender = 'certificaciones'; }
+  else if (id === 'rutas') { seccion = 'aprender'; tabAprender = 'rutas'; }
+  else if (id === 'herramientas') { seccion = 'aprender'; tabAprender = 'herramientas'; }
   else if (id === 'pasantias') { seccion = 'carrera'; vistaCarrera = 'lista'; }
+  else if (id === 'bolsa') { seccion = 'carrera'; vistaCarrera = 'bolsa'; }
   else if (id === 'postulaciones') { seccion = 'carrera'; vistaCarrera = 'kanban'; }
   else if (id === 'guardados') { seccion = 'espacio'; tabEspacio = 'favoritos'; }
   else if (id === 'configuracion') { seccion = 'espacio'; tabEspacio = 'configuracion'; }
-  else seccion = id;
-  history.replaceState(null, '', `#${seccion}`);
+  else if (['stack', 'calculadora', 'alertas', 'historial', 'comunidad'].includes(id)) {
+    seccion = 'espacio'; tabEspacio = id;
+  }
+  else if (RENDER[id]) seccion = id;
+  else return false;
+  return true;
+}
+function irA(id) {
+  cerrarSheet();
+  cerrarRequisitos();
+  if (id === 'mas') return abrirSheet();
+  if (!resolverNav(id)) return;
+  history.replaceState(null, '', `#${id === 'inicio' ? 'explorar' : id}`);
   render();
   $('#main').focus({ preventScroll: true });
   window.scrollTo({ top: 0 });
@@ -991,11 +2071,14 @@ function irA(id) {
 function abrirSheet() {
   $('#sheetBackdrop').hidden = false;
   $('#masSheet').hidden = false;
+  ponerInert(true);
   $('#sheetClose').focus();
 }
 function cerrarSheet() {
+  const estabaAbierto = !$('#masSheet').hidden;
   $('#sheetBackdrop').hidden = true;
   $('#masSheet').hidden = true;
+  if (estabaAbierto && $('#drawer').hidden && !$('#comparadorModal')) ponerInert(false);
 }
 
 /* ---------- Drawer detalle ---------- */
@@ -1009,7 +2092,7 @@ function abrirDetalle(key, focoRetorno) {
   const kv = [
     ['Tipo', item._tipo], ['Proveedor', item.proveedor], ['Categoría', item.categoria],
     ['Nivel', item.nivel ? `Nivel ${item.nivel}` : null],
-    ['Valor', valorNum(item) ? `$${item.valor_usd} USD` : (item.valor_usd === 'no verificado' ? 'No verificado' : null)],
+    ['Valor', valorNum(item) ? `$${valorNum(item)} USD` : (item.valor_usd === 'no verificado' ? 'No verificado' : null)],
     ['Plazo', item.plazo], ['Estado', item.estado],
     ['Verificado', item.verificado || 'Sin fecha de verificación'],
     ['Vencimiento', d !== null ? (d >= 0 ? `En ${d} día(s)` : `Venció hace ${-d} día(s)`) : null],
@@ -1031,21 +2114,40 @@ function abrirDetalle(key, focoRetorno) {
         <option value="">Sin seguimiento</option>
         ${ESTADOS_PASANTIA.map((e) => `<option value="${e}" ${seguimiento[key] === e ? 'selected' : ''}>${e}</option>`).join('')}
       </select></div>` : ''}
+    <div class="detail-sec"><h3>Fuente y verificación</h3>
+      <dl class="kv">
+        <dt>Fuente oficial</dt><dd>${item.url
+          ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>`
+          : 'Sin url en el catálogo'}</dd>
+        <dt>Verificación</dt><dd>${item.verificado
+          ? `Verificado el ${esc(item.verificado)}`
+          : 'Sin fecha de verificación'}</dd>
+        <dt>Estado</dt><dd>${esc(item.estado || 'Sin dato')}</dd>
+      </dl></div>
     <div class="drawer-cta">
       <button type="button" class="act-btn ${fav ? 'on' : ''}" data-fav="${esc(key)}" aria-pressed="${fav}">${ic('star')}Favorito</button>
       <button type="button" class="act-btn ${canj ? 'on' : ''}" data-canj="${esc(key)}" aria-pressed="${canj}">${ic('check')}Canjeado</button>
+      <button type="button" class="act-btn ${comparador.includes(key) ? 'on' : ''}" data-accion="comparar"
+        data-valor="${esc(key)}" aria-pressed="${comparador.includes(key)}"
+        aria-label="${comparador.includes(key) ? 'Quitar de' : 'Añadir a'} comparar ${esc(item.nombre)}">${ic('layers')}Comparar (${comparador.length}/3)</button>
+      <a class="act-btn" href="${esc(urlReporte(item))}" target="_blank" rel="noopener noreferrer"
+        aria-label="Reportar un dato de ${esc(item.nombre)} preparando un issue en GitHub, sin enviarlo">${ic('alert')}Reportar</a>
     </div>
     ${item.url ? `<div class="drawer-cta"><a class="btn primary" href="${esc(item.url)}"
       target="_blank" rel="noopener noreferrer">Fuente oficial ${ic('ext')}</a></div>` : ''}
     <p class="muted" style="font-size:12.5px;margin-top:16px">Verifica siempre las condiciones vigentes en la fuente oficial antes de registrarte o pagar algo.</p>`;
+  cerrarRequisitos();
   $('#drawerBackdrop').hidden = false;
   $('#drawer').hidden = false;
+  ponerInert(true);
   $('#drawerClose').focus();
 }
 function cerrarDetalle() {
+  const estabaAbierto = !$('#drawer').hidden;
   $('#drawerBackdrop').hidden = true;
   $('#drawer').hidden = true;
-  if (ultimoFoco) ultimoFoco.focus();
+  if (estabaAbierto && $('#masSheet').hidden && !$('#comparadorModal')) ponerInert(false);
+  if (ultimoFoco && document.contains(ultimoFoco)) ultimoFoco.focus();
 }
 
 /* ---------- Buscador Ctrl+K ---------- */
@@ -1084,14 +2186,17 @@ function pintarPaleta() {
 function abrirPaleta() {
   focoPaleta = document.activeElement;
   $('#paletteBackdrop').hidden = false;
+  ponerInert(true);
   $('#paletteInput').value = '';
   pintarPaleta();
   $('#paletteInput').focus();
 }
 let focoPaleta = null;
 function cerrarPaleta(restaurarFoco = true) {
+  const estabaAbierta = !$('#paletteBackdrop').hidden;
   $('#paletteBackdrop').hidden = true;
-  if (restaurarFoco && focoPaleta) focoPaleta.focus();
+  if (estabaAbierta && $('#drawer').hidden && $('#masSheet').hidden && !$('#comparadorModal')) ponerInert(false);
+  if (restaurarFoco && focoPaleta && document.contains(focoPaleta)) focoPaleta.focus();
 }
 function elegirPaleta(key) {
   const q = $('#paletteInput').value.trim();
@@ -1111,8 +2216,12 @@ function aplicarTema(tema) { // 'claro' | 'oscuro' (mismo formato que el sitio a
   $('#themeBtn').setAttribute('aria-label', tema === 'claro' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
 }
 function exportarDatos() {
-  const payload = { app: 'corevia', version: 2, exportado: new Date().toISOString(),
-    favoritos: [...favoritos], canjeados: [...canjeados], seguimiento, recientes };
+  const payload = { app: 'corevia', version: 3, exportado: new Date().toISOString(),
+    favoritos: [...favoritos], canjeados: [...canjeados], seguimiento, recientes,
+    tema: document.documentElement.dataset.theme === 'light' ? 'claro' : 'oscuro',
+    vista, perfil, progresoRutas, stack: stackProyectos, manual: manualCalc,
+    alertas: alertasCfg, comparador,
+    ...(historialEstado ? { historial: historialEstado } : {}) };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
   a.download = 'corevia-mis-datos.json';
@@ -1122,26 +2231,67 @@ function exportarDatos() {
 }
 function importarDatos(file) {
   file.text().then((txt) => {
-    const d = JSON.parse(txt);
-    if (!Array.isArray(d.favoritos) || !Array.isArray(d.canjeados)) throw new Error('formato');
-    favoritos.clear(); d.favoritos.forEach((s) => favoritos.add(s));
-    canjeados.clear(); d.canjeados.forEach((s) => canjeados.add(s));
-    Object.keys(seguimiento).forEach((k) => delete seguimiento[k]);
-    if (d.seguimiento && typeof d.seguimiento === 'object') Object.assign(seguimiento, d.seguimiento);
-    recientes = Array.isArray(d.recientes) ? d.recientes.slice(0, 6) : [];
+    let d;
+    try { d = JSON.parse(txt); } catch {
+      toast('Ese archivo no contiene JSON válido.', true);
+      return;
+    }
+    const validacion = validarImportacion(d);
+    if (!validacion.ok) {
+      toast(`Importación rechazada: ${validacion.error}`, true);
+      return;
+    }
+    if (!confirm('El archivo es válido. ¿Sobrescribir tus datos locales actuales con los del archivo? '
+      + 'Solo se reemplazan las secciones que el archivo contiene.')) {
+      toast('Importación cancelada; tus datos no cambiaron.');
+      return;
+    }
+    if ('favoritos' in d) { favoritos.clear(); d.favoritos.forEach((x) => favoritos.add(x)); }
+    if ('canjeados' in d) { canjeados.clear(); d.canjeados.forEach((x) => canjeados.add(x)); }
+    if ('seguimiento' in d) {
+      Object.keys(seguimiento).forEach((k) => delete seguimiento[k]);
+      Object.assign(seguimiento, d.seguimiento);
+    }
+    if ('recientes' in d) recientes = d.recientes.slice(0, 6);
+    if ('perfil' in d) perfil = { carrera: '', semestre: '', intereses: [], ...d.perfil };
+    if ('progresoRutas' in d) progresoRutas = { ...d.progresoRutas };
+    if ('stack' in d) stackProyectos = d.stack;
+    if ('manual' in d) manualCalc = { ...d.manual };
+    if ('alertas' in d) alertasCfg = { intereses: [], dias: 14, ...d.alertas };
+    if ('comparador' in d) comparador = [...d.comparador];
+    if ('historial' in d) historialEstado = d.historial;
+    if ('vista' in d) vista = d.vista;
     store.setSet('cbg-favoritos', favoritos);
     store.setSet('cbg-canjeados', canjeados);
     store.setJSON('corevia-pasantias', seguimiento);
     store.setJSON('corevia-recientes', recientes);
+    guardarPerfil();
+    store.setJSON('corevia-rutas-progreso', progresoRutas);
+    guardarStack();
+    store.setJSON('corevia-calculadora-manual', manualCalc);
+    guardarAlertas(); guardarComparador();
+    if (historialEstado) store.setJSON('corevia-historial', historialEstado);
+    try { localStorage.setItem('corevia-vista', vista); } catch {}
+    if ('tema' in d) aplicarTema(d.tema);
     if (datos) migrarClaves();
+    if (datos && 'historial' in d) {
+      const procesado = procesarHistorial(historialEstado, todosItems(),
+        new Date(hoyMexicali()).toISOString().slice(0, 10));
+      historialEstado = procesado.estado;
+      historialResumen = procesado.resumen;
+      historialPrimera = procesado.primera;
+      store.setJSON('corevia-historial', historialEstado);
+    }
     render();
     toast('Datos importados correctamente.');
-  }).catch(() => toast('Ese archivo no es una exportación válida de Corevia.', true));
+  }).catch(() => toast('No se pudo leer ese archivo.', true));
 }
 function borrarDatos() {
   if (!confirm('¿Borrar todos tus datos locales de Corevia en este dispositivo? No se puede deshacer.')) return;
   ['cbg-favoritos', 'cbg-canjeados', 'cbg-tema', 'corevia-pasantias',
-   'corevia-recientes', 'corevia-vista', 'corevia-sidebar', CLAVE_DESTACADOS_VISTAS].forEach((k) => localStorage.removeItem(k));
+   'corevia-recientes', 'corevia-vista', 'corevia-sidebar', CLAVE_DESTACADOS_VISTAS,
+   ...CLAVES_V21].forEach((k) => localStorage.removeItem(k));
+  reiniciarEstadoV21();
   favoritos.clear(); canjeados.clear();
   Object.keys(seguimiento).forEach((k) => delete seguimiento[k]);
   recientes = []; vista = 'cuadricula'; destacadosCache = null; destIndice = 0;
@@ -1175,12 +2325,152 @@ const alternarGuardado = (key) => {
   }
 };
 
+
+/* ---------- Acciones Corevia 2.1 ---------- */
+function manejarAccion(t) {
+  const accion = t.dataset.accion;
+  const valor = t.dataset.valor;
+  switch (accion) {
+    case 'requisitos': abrirRequisitos(valor, t); return true;
+    case 'requisitos-cerrar': cerrarRequisitos(); return true;
+    case 'comparar': alternarComparador(valor); return true;
+    case 'comparador-ver': abrirComparador(); return true;
+    case 'comparador-cerrar': cerrarComparador(); return true;
+    case 'comparador-limpiar':
+      comparador = []; guardarComparador(); actualizarBarraComparador();
+      sincronizarBotonComparar(); cerrarComparador();
+      toast('Comparador limpio.'); return true;
+    case 'comparador-quitar': {
+      comparador = quitarComparador(comparador, valor);
+      guardarComparador(); actualizarBarraComparador(); sincronizarBotonComparar();
+      if (comparador.length) abrirComparador(); else cerrarComparador();
+      toast('Quitado de la comparación.'); return true;
+    }
+    case 'banner-historial-cerrar':
+      bannerHistorialVisible = false; render(); return true;
+    case 'interes-perfil': {
+      perfil.intereses = perfil.intereses.includes(valor)
+        ? perfil.intereses.filter((x) => x !== valor) : [...perfil.intereses, valor];
+      const carrera = $('#paraTiCarrera'), semestre = $('#paraTiSemestre');
+      if (carrera) perfil.carrera = carrera.value.trim();
+      if (semestre) perfil.semestre = semestre.value;
+      guardarPerfil();
+      renderYEnfocar(`[data-accion="interes-perfil"][data-valor="${valor}"]`);
+      return true;
+    }
+    case 'interes-alerta': {
+      alertasCfg.intereses = alertasCfg.intereses.includes(valor)
+        ? alertasCfg.intereses.filter((x) => x !== valor) : [...alertasCfg.intereses, valor];
+      guardarAlertas();
+      renderYEnfocar(`[data-accion="interes-alerta"][data-valor="${valor}"]`);
+      return true;
+    }
+    case 'perfil-guardar': {
+      perfil.carrera = ($('#paraTiCarrera') || {}).value?.trim() || '';
+      perfil.semestre = ($('#paraTiSemestre') || {}).value || '';
+      guardarPerfil(); render();
+      toast('Perfil local guardado.'); return true;
+    }
+    case 'perfil-borrar': {
+      if (!confirm('¿Borrar tu perfil local de «Para ti»?')) return true;
+      perfil = { carrera: '', semestre: '', intereses: [] };
+      guardarPerfil(); render();
+      toast('Perfil borrado.'); return true;
+    }
+    case 'ruta':
+      rutaActiva = valor;
+      renderYEnfocar(`[data-accion="ruta"][data-valor="${valor}"]`);
+      return true;
+    case 'bolsa-pasantias':
+      vistaCarrera = 'lista'; render(); return true;
+    case 'stack-crear': {
+      const nombre = (($('#stackNombre') || {}).value || '').trim()
+        || `Proyecto ${stackProyectos.length + 1}`;
+      const rol = ($('#stackRol') || {}).value || 'web';
+      const proyecto = { id: `p${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`,
+        nombre, rol, items: [] };
+      stackProyectos = [...stackProyectos, proyecto];
+      guardarStack();
+      renderYEnfocar(`[data-stack-nombre="${proyecto.id}"]`);
+      toast('Proyecto creado.'); return true;
+    }
+    case 'stack-sugerir': {
+      const proyecto = stackProyectos.find((x) => x.id === valor);
+      if (!proyecto) return true;
+      const sugerencia = sugerirStack(proyecto.rol, todosItems(), hoyMexicali());
+      const sinRecurso = sugerencia.filter((x) => !x.item).map((x) => x.slot);
+      let anadidos = 0;
+      for (const { item } of sugerencia) {
+        if (item && !proyecto.items.includes(item._key)) {
+          proyecto.items.push(item._key); anadidos += 1;
+        }
+      }
+      guardarStack();
+      renderYEnfocar(`[data-accion="stack-sugerir"][data-valor="${valor}"]`);
+      toast(anadidos ? `Sugerencia añadida: ${anadidos} recurso(s) del catálogo.`
+        : 'La sugerencia ya estaba en tu stack.');
+      if (sinRecurso.length) {
+        toast(`Sin recurso en el catálogo para: ${sinRecurso.join(', ')}.`, true);
+      }
+      return true;
+    }
+    case 'stack-borrar': {
+      const proyecto = stackProyectos.find((x) => x.id === valor);
+      if (!confirm(`¿Eliminar el proyecto «${proyecto ? proyecto.nombre : ''}» de Mi Stack?`)) return true;
+      stackProyectos = stackProyectos.filter((x) => x.id !== valor);
+      guardarStack(); render();
+      toast('Proyecto eliminado.'); return true;
+    }
+    case 'stack-quitar': {
+      const proyecto = stackProyectos.find((x) => x.id === valor);
+      if (proyecto) {
+        proyecto.items = proyecto.items.filter((k) => k !== t.dataset.item);
+        guardarStack(); render();
+        toast('Recurso quitado del stack.');
+      }
+      return true;
+    }
+    case 'stack-anadir': {
+      const proyecto = stackProyectos.find((x) => x.id === valor);
+      const select = document.querySelector(`[data-stack-add="${CSS.escape(valor)}"]`);
+      const key = select ? select.value : '';
+      if (!proyecto || !key) { toast('Elige primero un recurso del catálogo.', true); return true; }
+      if (proyecto.items.includes(key)) { toast('Ese recurso ya está en el proyecto.', true); return true; }
+      proyecto.items.push(key);
+      guardarStack();
+      renderYEnfocar(`[data-stack-add="${CSS.escape(valor)}"]`);
+      toast('Recurso añadido al stack.'); return true;
+    }
+    case 'manual-guardar': {
+      const input = document.querySelector(`[data-manual="${CSS.escape(valor)}"]`);
+      const n = input ? Number(input.value) : NaN;
+      if (!isFinite(n) || n < 0) { toast('Escribe una estimación válida (0 o más).', true); return true; }
+      if (n === 0) delete manualCalc[valor]; else manualCalc[valor] = Math.round(n * 100) / 100;
+      store.setJSON('corevia-calculadora-manual', manualCalc);
+      renderYEnfocar(`[data-manual="${CSS.escape(valor)}"]`);
+      toast(n === 0 ? 'Estimación manual eliminada.' : 'Estimación manual guardada (se suma aparte).');
+      return true;
+    }
+    case 'manual-borrar':
+      delete manualCalc[valor];
+      store.setJSON('corevia-calculadora-manual', manualCalc);
+      render();
+      toast('Estimación manual eliminada.'); return true;
+    default: return false;
+  }
+}
+
 /* ---------- Eventos globales ---------- */
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-ir],[data-fav],[data-canj],[data-detalle],[data-categoria],' +
+  const pop = $('#reqPopover');
+  if (pop && !pop.contains(e.target) && !e.target.closest('[data-accion="requisitos"]')) {
+    cerrarRequisitos();
+  }
+  const t = e.target.closest('[data-accion],[data-ir],[data-fav],[data-canj],[data-detalle],[data-categoria],' +
     '[data-toggle],[data-vista],[data-tab-aprender],[data-tab-espacio],[data-vista-carrera],[data-tema],' +
     '[data-paleta],[data-reciente],[data-save],[data-tab-explorar],[data-dest-prev],[data-dest-next],[data-dest-pause],#limpiarFiltros,#exportarBtn,#borrarBtn,#filtrosBtn');
   if (!t) return;
+  if (t.dataset.accion && manejarAccion(t)) return;
   if (t.dataset.ir) return irA(t.dataset.ir);
   if ('destPrev' in t.dataset) return destRetroceder();
   if ('destNext' in t.dataset) return destAvanzar();
@@ -1218,7 +2508,8 @@ document.addEventListener('click', (e) => {
   if (t.dataset.reciente) { $('#paletteInput').value = t.dataset.reciente; return pintarPaleta(); }
   if (t.id === 'limpiarFiltros') {
     Object.assign(filtros, { categoria: 'Todas', nivel: 'Todos', sinTarjeta: false,
-      sinRenovacion: false, permanente: false, estudiantil: false, porVencer: false, texto: '' });
+      sinRenovacion: false, permanente: false, estudiantil: false, porVencer: false,
+      correoInstitucional: false, mexico: false, ilimitado: false, texto: '' });
     return render();
   }
   if (t.id === 'exportarBtn') return exportarDatos();
@@ -1229,6 +2520,47 @@ document.addEventListener('change', (e) => {
   if (t.id === 'ordenSel') { filtros.orden = t.value; render(); }
   else if (t.id === 'nivelSel') { filtros.nivel = t.value; render(); }
   else if (t.id === 'importarInput' && t.files[0]) importarDatos(t.files[0]);
+  else if (t.id === 'paraTiSemestre') {
+    perfil.semestre = t.value;
+    const carrera = $('#paraTiCarrera');
+    if (carrera) perfil.carrera = carrera.value.trim();
+    guardarPerfil();
+    renderYEnfocar('#paraTiSemestre');
+  }
+  else if (t.id === 'alertasDias') {
+    alertasCfg.dias = parseInt(t.value, 10) || 14;
+    guardarAlertas();
+    renderYEnfocar('#alertasDias');
+  }
+  else if (t.dataset && t.dataset.rutaProgreso) {
+    const clave = t.dataset.rutaProgreso;
+    if (t.checked) progresoRutas[clave] = true; else delete progresoRutas[clave];
+    store.setJSON('corevia-rutas-progreso', progresoRutas);
+    const detalle = t.closest('details');
+    if (detalle) {
+      const total = detalle.querySelectorAll('[data-ruta-progreso]').length;
+      const hechos = detalle.querySelectorAll('[data-ruta-progreso]:checked').length;
+      const resumen = detalle.querySelector('summary .muted');
+      if (resumen) resumen.textContent = `(${total} recursos · ${hechos} hechos)`;
+    }
+  }
+  else if (t.dataset && t.dataset.stackNombre) {
+    const proyecto = stackProyectos.find((x) => x.id === t.dataset.stackNombre);
+    if (proyecto) {
+      proyecto.nombre = t.value.trim() || proyecto.nombre;
+      t.value = proyecto.nombre;
+      guardarStack();
+      toast('Nombre del proyecto guardado.');
+    }
+  }
+  else if (t.dataset && t.dataset.stackRol) {
+    const proyecto = stackProyectos.find((x) => x.id === t.dataset.stackRol);
+    if (proyecto) {
+      proyecto.rol = t.value;
+      guardarStack();
+      renderYEnfocar(`[data-stack-rol="${CSS.escape(proyecto.id)}"]`);
+    }
+  }
   else if (t.dataset && t.dataset.seguimiento) {
     const slug = t.dataset.seguimiento;
     if (t.value) seguimiento[slug] = t.value; else delete seguimiento[slug];
@@ -1248,7 +2580,9 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (e.key === 'Escape') {
-    if (!$('#paletteBackdrop').hidden) cerrarPaleta();
+    if ($('#comparadorModal')) cerrarComparador();
+    else if ($('#reqPopover')) cerrarRequisitos();
+    else if (!$('#paletteBackdrop').hidden) cerrarPaleta();
     else if (!$('#drawer').hidden) cerrarDetalle();
     else if (!$('#masSheet').hidden) cerrarSheet();
     return;
@@ -1296,7 +2630,7 @@ $$('.palette-input-row .search-ico').forEach((el) => { el.innerHTML = ic('search
 $('#drawerClose').innerHTML = ic('x');
 aplicarTema(localStorage.getItem('cbg-tema') === 'claro' ? 'claro' : 'oscuro');
 const hashInicial = location.hash.replace('#', '');
-if (RENDER[hashInicial]) seccion = hashInicial;
+if (hashInicial) resolverNav(hashInicial);
 render(); // skeleton mientras llega el JSON
 
 fetch('beneficios.json', { cache: 'no-cache' })
@@ -1304,6 +2638,14 @@ fetch('beneficios.json', { cache: 'no-cache' })
   .then((d) => {
     datos = d;
     migrarClaves();
+    const procesado = procesarHistorial(historialEstado, todosItems(),
+      new Date(hoyMexicali()).toISOString().slice(0, 10));
+    historialEstado = procesado.estado;
+    historialResumen = procesado.resumen;
+    historialPrimera = procesado.primera;
+    store.setJSON('corevia-historial', historialEstado);
+    comparador = comparador.filter((k) => buscarItem(k));
+    guardarComparador();
     const act = new Date(d.actualizado);
     if (!isNaN(act)) {
       const dias = Math.round((hoyMexicali() - Date.UTC(act.getFullYear(), act.getMonth(), act.getDate())) / 864e5);

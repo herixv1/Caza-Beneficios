@@ -395,3 +395,95 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 18px 90px;out
   .dest-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
   .dest-controls{grid-column:1/-1;grid-row:2;justify-self:center}
 }
+
+/* ===== Corevia 2.1 ===== */
+.chip.nueva{background:var(--lime);color:var(--lime-ink);font-weight:700;border-color:var(--lime)}
+.chip.exclusiva{color:var(--warn);border-color:var(--warn)}
+.row-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.badge-mini{font-size:11px;line-height:1.35;padding:1px 7px;border-radius:99px;border:1px solid var(--border);
+  color:var(--silver);background:var(--chip);white-space:nowrap}
+.badge-mini.nueva{background:var(--lime);color:var(--lime-ink);border-color:var(--lime);font-weight:700}
+.badge-mini.warn{color:var(--warn);border-color:var(--warn)}
+.dest-body .row-badges{margin-top:8px}
+.req-btn{width:38px;height:38px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--silver)}
+.req-btn:hover{background:var(--surface3);color:var(--text)}
+.req-btn .ic{width:17px;height:17px}
+/* Fila con botón de requisitos: columna extra */
+.list-head,.row{grid-template-columns:minmax(0,1fr) 150px 170px 40px 40px}
+@media(max-width:960px){
+  .list-head{display:none}
+  .row{grid-template-columns:minmax(0,1fr) 40px 40px}
+  .row-cat,.row-vig{display:none}
+  .row-sub{display:block}
+}
+.tabs.tabs-flex{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.tabs.tabs-flex::-webkit-scrollbar{display:none}
+.tabs.tabs-flex button{flex:none}
+@media(max-width:767px){
+  .tabs.tabs-flex{display:flex;grid-template-columns:none}
+  .tabs.tabs-flex [role="tab"]{flex-direction:row;padding:10px 4px;font-size:15px}
+}
+.historial-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px}
+.historial-banner .grow{flex:1;min-width:min(220px,100%);display:flex;gap:9px;align-items:flex-start}
+.historial-banner .grow .ic{color:var(--lime);flex:none;margin-top:2px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.form-grid label,.grow-label{display:flex;flex-direction:column;gap:6px;color:var(--silver);font-size:13.5px;min-width:0}
+.form-grid .text-input,.form-grid .select,.grow-label .select{width:100%;min-width:0}
+.grow-label{flex:1}
+.motivos{margin:0;padding-left:18px;color:var(--silver);font-size:13.5px}
+details.panel.ruta-nivel{padding:14px 18px}
+details.ruta-nivel>summary{cursor:pointer;font-size:16px;padding:4px 0}
+details.ruta-nivel>summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.ruta-lista{display:flex;flex-direction:column;margin-top:8px}
+.ruta-row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--border-soft);min-width:0}
+.ruta-row:last-child{border-bottom:0}
+.ruta-check{display:inline-flex;flex:none}
+.ruta-check input{width:20px;height:20px;accent-color:var(--lime);cursor:pointer}
+.ruta-nombre{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;padding:2px}
+.stack-items{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.stack-items li{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.stack-nombre{flex:1;min-width:min(160px,100%);text-align:left;font-weight:650;overflow-wrap:anywhere;padding:4px 2px}
+.manual-label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted)}
+.manual-input{width:140px;max-width:100%}
+.req-popover{position:fixed;z-index:65;right:16px;bottom:96px;width:min(420px,calc(100vw - 24px));
+  max-height:min(70dvh,560px);overflow:auto;background:var(--surface2);border:1px solid var(--border);
+  border-radius:16px;box-shadow:var(--shadow);padding:16px}
+@media(min-width:768px){.req-popover{bottom:24px}}
+.req-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.req-head b{overflow-wrap:anywhere}
+.req-parte{color:var(--silver);margin:8px 0;overflow-wrap:anywhere}
+.comparador-bar{position:fixed;z-index:55;left:50%;transform:translateX(-50%);bottom:86px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  width:max-content;max-width:calc(100vw - 20px);background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;box-shadow:var(--shadow);padding:10px 14px}
+@media(min-width:768px){.comparador-bar{bottom:22px}}
+.comparador-backdrop{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.62);
+  display:flex;align-items:flex-start;justify-content:center;padding:5dvh 12px 12px;overflow:auto}
+.comparador-modal{width:min(920px,100%);background:var(--surface2);border:1px solid var(--border);
+  border-radius:16px;box-shadow:var(--shadow);padding:18px;min-width:0}
+.tabla-wrap{overflow-x:auto;max-width:100%}
+.comparador-tabla{border-collapse:collapse;width:100%;min-width:560px}
+.comparador-tabla th,.comparador-tabla td{text-align:left;vertical-align:top;padding:9px 10px;
+  border-bottom:1px solid var(--border-soft);color:var(--silver);overflow-wrap:anywhere}
+.comparador-tabla thead th{color:var(--text)}
+.comparador-tabla tbody th{color:var(--muted);white-space:nowrap}
+.comparador-tabla thead .act-btn{margin-top:6px}
+/* Microanimaciones (respetan prefers-reduced-motion de arriba) */
+@media(prefers-reduced-motion:no-preference){
+  .card,.dest-card,.panel,.fchip,.act-btn,.btn{transition:border-color .18s,transform .18s,background .18s,color .18s}
+  .card:hover{transform:translateY(-2px);border-color:#33404F}
+  .dest-card:hover{transform:translateY(-2px)}
+  .fchip:active,.act-btn:active,.btn:active{transform:scale(.97)}
+  .req-popover,.comparador-modal{animation:v21-in .18s ease-out}
+  .comparador-bar{animation:v21-bar .2s ease-out}
+  @keyframes v21-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes v21-bar{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+}
+@media(max-width:380px){
+  .req-popover{right:12px;left:12px;width:auto}
+  .manual-input{width:120px}
+  .comparador-bar{bottom:82px;padding:8px 10px}
+  .comparador-modal{padding:14px}
+  h1{font-size:27px}
+}
+.sidebar{overflow-y:auto}

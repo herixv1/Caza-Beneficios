@@ -1,6 +1,6 @@
 'use strict';
 /* Corevia PWA: shell cache-first, beneficios.json network-first. */
-const CACHE = 'corevia-v2-shell-12';
+const CACHE = 'corevia-v2-shell-13';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js',
   'assets/logo.svg', 'assets/icon.svg', 'assets/manifest.webmanifest',];
 

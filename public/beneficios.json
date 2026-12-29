@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T20:33:22-08:00",
+ "actualizado": "2026-12-29T09:10:06-08:00",
  "pais": "México",
  "suscripciones": [
   {
@@ -3293,7 +3293,7 @@
    "verificado": "2026-12-28",
    "alertas": "Cuenta Epic gratuita con 2FA; hay que reclamarlo, no basta wishlist. Sin tarjeta ni renovación. Solo juego base, sin DLC.",
    "nivel": "A",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "alien-isolation-epic-gratis",
    "usos": [
     "Survival horror AAA de sigilo en la estación Sevastopol",
@@ -3632,26 +3632,6 @@
    "limite": "2/min no sostiene un agente."
   },
   {
-   "nombre": "Mystery Game 14 gratis en Epic (no verificado)",
-   "proveedor": "Epic Games Store",
-   "categoria": "Juegos",
-   "beneficio": "Juego misterioso de PC gratis para conservar; título oculto hasta el desbloqueo",
-   "valor_usd": "no verificado",
-   "plazo": "2026-12-29 08:00 a 2026-12-30 08:00 Mexicali",
-   "url": "https://store.epicgames.com/es-MX/free-games",
-   "verificado": "2026-12-28",
-   "alertas": "No verificado en fuente oficial directa; verificar $0.00 en tienda México; cuenta Epic, probablemente 2FA",
-   "nivel": "B",
-   "estado": "por_vencer",
-   "slug": "mystery-game-14-gratis-en-epic-no-verificado",
-   "usos": [
-    "Ampliar biblioteca sin costo",
-    "Reclamar en la ventana de 24 h y jugar después",
-    "Avisar a amigos durante la ventana"
-   ],
-   "limite": "Título desconocido hasta el 2026-12-29 08:00 Mexicali."
-  },
-  {
    "nombre": "The Seven Enchantments gratis en Epic (no verificado)",
    "proveedor": "Epic Games Store",
    "categoria": "Juegos",
@@ -3749,6 +3729,88 @@
     "Conservar instalador DRM-free"
    ],
    "limite": "Solo Windows, sin clave de Steam."
+  },
+  {
+   "nombre": "Wiro for Students — hasta $200 USD en créditos IA",
+   "proveedor": "Wiro AI",
+   "categoria": "Estudiantil / IA",
+   "beneficio": "Hasta $200 USD en créditos (12 meses) para 1,000+ modelos de imagen, video, audio, 3D y lenguaje vía una API, sin tarjeta ni renovación",
+   "valor_usd": 200,
+   "plazo": "12 meses desde que cae el crédito; sin fecha de cierre publicada",
+   "url": "https://wiro.ai/student",
+   "verificado": "2026-12-29",
+   "alertas": "Sin tarjeta; requiere correo institucional en la cuenta y revisión manual (~2 días hábiles) con universidad, programa, LinkedIn y qué vas a construir; estudiantes de educación superior en todo el mundo; un grant por persona; no trabajo para clientes ni reventa",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "wiro-for-students-200-creditos",
+   "usos": [
+    "Generar imágenes/video para proyectos y portafolio (p. ej. ~5,100 imágenes Nano Banana o hasta ~500 clips Sora 2/Veo 3.1 Fast a precios de lista)",
+    "Probar modelos caros de video sin GPU propia para demos de clase o hackathones",
+    "Conectar el gateway compatible con OpenAI (llm.wiro.ai/v1) a tu código o editor cambiando la base URL",
+    "Armar pipelines imagen→voz→video para presentaciones y prototipos"
+   ],
+   "limite": "No rinde para: trabajo pagado de clientes o reventa de créditos; el monto es «hasta» $200 y depende de la revisión."
+  },
+  {
+   "nombre": "Camber Student — cómputo gratis vía GitHub Student Pack",
+   "proveedor": "Camber",
+   "categoria": "Estudiantil / Nube",
+   "beneficio": "Plan Student $0: 40 h CPU/mes, 7,500 unidades de IA/mes y 50 GB, mientras seas estudiante (vía GitHub Student Developer Pack)",
+   "valor_usd": "no verificado",
+   "plazo": "Mientras dure tu estatus de estudiante verificado; cuotas mensuales sin acumulación",
+   "url": "https://docs.cambercloud.com/docs/plans-pricing",
+   "verificado": "2026-12-29",
+   "alertas": "Requiere GitHub Student Developer Pack activo; sin GPU en plan Student según docs oficiales de Camber (otros listados citan 5 h GPU: no confirmado); tarjeta no confirmada en fuente oficial",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "camber-student-github-pack",
+   "usos": [
+    "Correr notebooks y análisis de datos sin cargar tu laptop",
+    "Jobs largos de CPU para tareas de estructuras de datos o estadística",
+    "Guardar datasets y proyectos (50 GB) en la nube",
+    "Usar su agente de IA para explorar datos de un proyecto escolar"
+   ],
+   "limite": "No rinde para: entrenar modelos con GPU; para eso Kaggle/Colab rinden más."
+  },
+  {
+   "nombre": "Wispr Flow Pro estudiantes — 3 meses gratis",
+   "proveedor": "Wispr Flow",
+   "categoria": "Estudiantil / Productividad",
+   "beneficio": "3 meses de Flow Pro gratis para estudiantes nuevos en Pro (dictado ilimitado), luego 50% off ($6 USD/mes anual)",
+   "valor_usd": "no verificado",
+   "plazo": "3 meses desde activación",
+   "url": "https://wisprflow.ai/students",
+   "verificado": "2026-12-29",
+   "alertas": "RENOVACIÓN AUTOMÁTICA al 50% off si no cancelas; activación automática con correo .edu, sin .edu se verifica con credencial/constancia vía soporte (TecNM no confirmado); solo estudiantes nuevos en Pro",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "wispr-flow-pro-estudiantes-3-meses",
+   "usos": [
+    "Dictar apuntes, correos y borradores de tareas hablando en vez de teclear",
+    "Transcribir ideas rápidas para proyectos sin abrir el teclado",
+    "Practicar redacción en inglés dictando y corrigiendo"
+   ],
+   "limite": "No rinde para: quien no cancele a tiempo; el cobro anual al 50% se activa solo."
+  },
+  {
+   "nombre": "The Survivalists gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Juego base completo gratis para conservar (Mystery Game 14 navideño), co-op de supervivencia de Team17; precio habitual citado $24.99 USD",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2026-12-30 08:00 Mexicali",
+   "url": "https://store.epicgames.com/es-MX/free-games",
+   "verificado": "2026-12-29",
+   "alertas": "No verificado en fuente oficial directa (Epic bloqueado para lectura); verificar $0.00 en tienda México; cuenta Epic, probablemente 2FA; sin tarjeta",
+   "nivel": "B",
+   "estado": "por_vencer",
+   "slug": "the-survivalists-gratis-en-epic-no-verificado",
+   "usos": [
+    "Co-op hasta 4 jugadores explorando y construyendo en una isla",
+    "Queda permanente en tu biblioteca tras reclamarlo",
+    "Corre en PC modesta"
+   ],
+   "limite": "No rinde para: quien no reclame en la ventana de 24 h."
   }
  ],
  "certificaciones": [

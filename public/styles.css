@@ -371,3 +371,21 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 18px 90px;out
   .row-main{gap:11px}
   .nivel-badge{font-size:11px;padding:1px 6px}
 }
+
+/* Rango intermedio 768-960px: filas compactas tipo móvil, pestañas en su fila */
+@media (min-width:768px) and (max-width:960px){
+  .list-head{display:none}
+  .row{grid-template-columns:minmax(0,1fr) 42px;padding:12px 4px}
+  .row-cat,.row-vig{display:none}
+  .row-sub{display:block}
+  .row-name{overflow-wrap:normal;word-break:normal}
+  .tabs-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;column-gap:8px}
+  .tabs{grid-column:1/-1;width:100%}
+  #filtrosBtn{grid-column:2}
+  .view-toggle{grid-column:3}
+}
+/* 320px: título y controles del carrusel en dos filas si no caben */
+@media (max-width:380px){
+  .dest-head{flex-wrap:wrap;row-gap:8px}
+  .dest-controls{flex-wrap:wrap}
+}

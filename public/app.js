@@ -337,11 +337,47 @@ const fechaAperturaEnPlazo = (plazo) => {
   }
   return null;
 };
-const destacadoVigente = (item, hoyMs) => {
+/* Instante UTC de una fecha+hora de pared en America/Tijuana (Mexicali). */
+const instanteMexicali = (y, mo, d, hh, mm) => {
+  let utc = Date.UTC(y, mo - 1, d, hh, mm);
+  for (let i = 0; i < 2; i++) {
+    const partes = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Tijuana',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(utc));
+    const v = {};
+    for (const parte of partes) v[parte.type] = +parte.value;
+    const comoUtc = Date.UTC(v.year, v.month - 1, v.day, v.hour % 24, v.minute, v.second);
+    utc += Date.UTC(y, mo - 1, d, hh, mm) - comoUtc;
+  }
+  return utc;
+};
+/* Hora explícita junto a una fecha del plazo, solo si dice Mexicali/PST:
+   «2026-12-29 08:00 PST (Mexicali)». Sin esa marca no se asume zona. */
+const horaMexicaliEnPlazo = (plazo, esApertura) => {
+  const texto = String(plazo || '');
+  for (const m of texto.matchAll(/(\d{4})-(\d{2})-(\d{2})/g)) {
+    const antes = texto.slice(Math.max(0, m.index - 24), m.index);
+    const apertura = /(abre|apertura|desde|inicia|inicio|comienza)[^0-9]{0,16}$/i.test(antes);
+    if (apertura !== esApertura) continue;
+    const despues = texto.slice(m.index, m.index + 48);
+    const h = despues.match(/(\d{1,2}):(\d{2})\s*(?:h\s*)?(?:PST|PDT|Mexicali)/i)
+      || despues.match(/(\d{1,2}):(\d{2})[^0-9]{0,24}Mexicali/i);
+    if (h) return instanteMexicali(+m[1], +m[2], +m[3], +h[1], +h[2]);
+  }
+  return null;
+};
+const destacadoVigente = (item, hoyMs, ahoraMs) => {
   const estado = norm(item.estado || '');
   if (/archiv|vencid|caduc|expir|no disponible|no_disponible/.test(estado)) return false;
+  const ahora = typeof ahoraMs === 'number' ? ahoraMs : null;
+  /* Cierre con hora de Mexicali: caduca a esa hora, no al fin del día. */
+  const cierreHora = horaMexicaliEnPlazo(item.plazo, false);
+  if (cierreHora !== null && ahora !== null && ahora >= cierreHora) return false;
   const limite = fechaEnPlazo(item.plazo);
   if (limite && limite.getTime() < hoyMs) return false;
+  const aperturaHora = horaMexicaliEnPlazo(item.plazo, true);
+  if (aperturaHora !== null && ahora !== null && ahora < aperturaHora) return false;
   const apertura = fechaAperturaEnPlazo(item.plazo);
   if (apertura && apertura.getTime() > hoyMs) return false;
   return true;
@@ -380,11 +416,11 @@ const rotarDiario = (items, hoyMs) => {
 };
 /* storage: {get(): string|null|undefined, set(v): boolean}
    undefined = sin almacenamiento -> solo S. null = primera visita. */
-function seleccionarDestacados(items, hoyMs, storage) {
+function seleccionarDestacados(items, hoyMs, storage, ahoraMs) {
   const porSlug = new Map();
   for (const i of items) if (i.slug && !porSlug.has(i.slug)) porSlug.set(i.slug, i);
   const unicos = [...porSlug.values()];
-  const vigentes = unicos.filter((i) => destacadoVigente(i, hoyMs));
+  const vigentes = unicos.filter((i) => destacadoVigente(i, hoyMs, ahoraMs));
   const hoy = isoDia(hoyMs);
 
   let registro = null, hayStorage = false, primeraVisita = false;
@@ -440,6 +476,23 @@ function seleccionarDestacados(items, hoyMs, storage) {
     vigentes.filter((i) => i.nivel === 'S' && !slugsNuevas.has(i.slug)), hoyMs);
   return [...nuevas, ...restoS.map((item) => ({ item, etiqueta: null, fecha: null }))];
 }
+/* Carrusel: el índice es el inicio de la ventana visible; el último inicio
+   válido es total - visibles (16 con 3 visibles -> 14 en 1-based). */
+const destMaxInicio = (total, visibles) => Math.max(0, total - Math.max(1, visibles));
+const destClampIndice = (idx, total, visibles) =>
+  Math.min(Math.max(0, idx), destMaxInicio(total, visibles));
+const destSiguiente = (idx, total, visibles) =>
+  idx >= destMaxInicio(total, visibles) ? 0 : idx + 1;
+const destAnterior = (idx, total, visibles) =>
+  idx <= 0 ? destMaxInicio(total, visibles) : Math.min(idx - 1, destMaxInicio(total, visibles));
+const destContador = (idx, total, visibles) => {
+  if (!total) return '0 / 0';
+  const i = destClampIndice(idx, total, visibles);
+  return visibles <= 1 ? `${i + 1} / ${total}`
+    : `${i + 1}–${Math.min(total, i + visibles)} / ${total}`;
+};
+/* Reduced-motion: rotación apagada de inicio; el usuario puede iniciarla. */
+const destRotacionInicial = (reducido) => !reducido;
 /* DESTACADOS-LOGIC-END */
 
 const CLAVE_DESTACADOS_VISTAS = 'corevia-destacados-vistas';
@@ -455,12 +508,15 @@ const storageDestacados = {
 let destacadosCache = null;
 function destacados() {
   const hoyMs = hoyMexicali();
-  if (destacadosCache && destacadosCache.datos === datos && destacadosCache.hoyMs === hoyMs) {
+  const ahoraMs = Date.now();
+  const minuto = Math.floor(ahoraMs / 60000);
+  if (destacadosCache && destacadosCache.datos === datos
+      && destacadosCache.hoyMs === hoyMs && destacadosCache.minuto === minuto) {
     return destacadosCache.lista;
   }
   const items = todosItems().filter((i) => i._seccion === 'suscripciones');
-  const lista = seleccionarDestacados(items, hoyMs, storageDestacados);
-  destacadosCache = { datos, hoyMs, lista };
+  const lista = seleccionarDestacados(items, hoyMs, storageDestacados, ahoraMs);
+  destacadosCache = { datos, hoyMs, minuto, lista };
   return lista;
 }
 const resumirBeneficio = (item) => {
@@ -501,22 +557,88 @@ function seccionDestacados(dest) {
   </section>`;
 }
 
-/* Carrusel: rotación cíclica cada 7 s, pausa en hover/foco/ficha/oculta. */
-let destTimer = null, destIndice = 0, destPausaUsuario = false;
+/* Carrusel: ventana visible con maxInicio = total - visibles.
+   Avance 14->1 y retroceso 1->14 (16 tarjetas, 3 visibles), igual en
+   flechas y temporizador. Solo las tarjetas a la vista reciben foco. */
+let destTimer = null, destIndice = 0;
+let destRotacionActiva = null; /* null = según reduced-motion */
+let destHover = false, destFoco = false;
+let destScrollProgramatico = false, destScrollTimer = null;
 const destPorVista = () => window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+const destReducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const destRotando = () => destRotacionActiva === null
+  ? destRotacionInicial(destReducido()) : destRotacionActiva;
+function destPintarContador(total) {
+  const contador = $('#destCount');
+  if (contador) contador.textContent = destContador(destIndice, total, destPorVista());
+}
+function destAplicarFoco(car) {
+  const visibles = destPorVista();
+  [...car.children].forEach((tarjeta, i) => {
+    const aLaVista = i >= destIndice && i < destIndice + visibles;
+    if ('inert' in tarjeta) tarjeta.inert = !aLaVista;
+    if (aLaVista) {
+      tarjeta.removeAttribute('aria-hidden');
+      tarjeta.tabIndex = 0;
+    } else {
+      tarjeta.setAttribute('aria-hidden', 'true');
+      tarjeta.tabIndex = -1;
+    }
+    tarjeta.querySelectorAll('button, a, [tabindex]').forEach((el) => {
+      if (aLaVista) el.removeAttribute('tabindex');
+      else el.tabIndex = -1;
+    });
+  });
+}
 function destIrA(idx, suave = true) {
   const car = $('#destCarousel');
   if (!car || !car.children.length) return;
   const total = car.children.length;
-  destIndice = ((idx % total) + total) % total;
+  destIndice = destClampIndice(idx, total, destPorVista());
   const tarjeta = car.children[destIndice];
-  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  car.scrollTo({ left: tarjeta.offsetLeft - car.offsetLeft, behavior: suave && !reducido ? 'smooth' : 'auto' });
-  const contador = $('#destCount');
-  if (contador) contador.textContent = `${destIndice + 1} / ${total}`;
+  const animar = suave && (!destReducido() || destRotacionActiva === true);
+  /* Bandera: los eventos del desplazamiento suave no pisan el índice. */
+  destScrollProgramatico = true;
+  clearTimeout(destScrollTimer);
+  destScrollTimer = setTimeout(() => { destScrollProgramatico = false; }, animar ? 900 : 80);
+  car.scrollTo({ left: tarjeta.offsetLeft - car.offsetLeft, behavior: animar ? 'smooth' : 'auto' });
+  destPintarContador(total);
+  destAplicarFoco(car);
+}
+const destAvanzar = () => {
+  const car = $('#destCarousel');
+  if (car) destIrA(destSiguiente(destIndice, car.children.length, destPorVista()));
+};
+const destRetroceder = () => {
+  const car = $('#destCarousel');
+  if (car) destIrA(destAnterior(destIndice, car.children.length, destPorVista()));
+};
+function destPintarBotonPausa(btn) {
+  if (!btn) return;
+  const activa = destRotando();
+  btn.hidden = false; /* con reduced-motion sigue visible: play a voluntad */
+  btn.setAttribute('aria-pressed', String(!activa));
+  btn.setAttribute('aria-label', activa
+    ? 'Pausar rotación automática' : 'Iniciar rotación automática');
+  btn.innerHTML = ic(activa ? 'pause' : 'play');
+}
+function destAsegurarTimer() {
+  if (destTimer) return;
+  destTimer = setInterval(() => {
+    const car = $('#destCarousel');
+    if (!car || !document.contains(car)) {
+      clearInterval(destTimer); destTimer = null; return;
+    }
+    if (!destRotando() || destHover || destFoco || document.hidden) return;
+    if (car.children.length <= destPorVista()) return;
+    const drawer = $('#drawer');
+    if (drawer && !drawer.hidden) return;
+    destAvanzar();
+  }, 7000);
 }
 function iniciarCarruselDestacados() {
   clearInterval(destTimer); destTimer = null;
+  destHover = false; destFoco = false;
   const sec = $('#destSec'), car = $('#destCarousel');
   if (!sec || !car) return;
   const total = car.children.length;
@@ -526,59 +648,64 @@ function iniciarCarruselDestacados() {
     if (controles) controles.hidden = cabeTodo;
     return cabeTodo;
   };
-  let hover = false, foco = false;
-  sec.addEventListener('mouseenter', () => { hover = true; });
-  sec.addEventListener('mouseleave', () => { hover = false; });
+  sec.addEventListener('mouseenter', () => { destHover = true; });
+  sec.addEventListener('mouseleave', () => { destHover = false; });
   sec.addEventListener('focusin', (e) => {
-    foco = true;
+    destFoco = true;
     const tarjeta = e.target.closest && e.target.closest('.dest-card');
-    if (tarjeta) { /* nunca dejar el foco en una tarjeta fuera de vista */
+    if (tarjeta) { /* solo mover si el foco cayó fuera de la ventana visible;
+                      guardar en una tarjeta visible nunca mueve el carrusel */
       const idx = [...car.children].indexOf(tarjeta);
-      if (idx >= 0 && idx !== destIndice) destIrA(idx);
+      const visibles = destPorVista();
+      if (idx >= 0 && (idx < destIndice || idx >= destIndice + visibles)) {
+        destIrA(destClampIndice(idx, total, visibles), false);
+      }
     }
   });
-  sec.addEventListener('focusout', (e) => { if (!sec.contains(e.relatedTarget)) foco = false; });
+  sec.addEventListener('focusout', (e) => { if (!sec.contains(e.relatedTarget)) destFoco = false; });
+  /* Interrupción manual del desplazamiento programático. */
+  ['pointerdown', 'touchstart', 'wheel'].forEach((ev) =>
+    car.addEventListener(ev, () => { destScrollProgramatico = false; }, { passive: true }));
   let scrollPendiente = false;
   car.addEventListener('scroll', () => {
+    if (destScrollProgramatico) {
+      /* Reprograma el fin: se asienta cuando dejan de llegar eventos. */
+      clearTimeout(destScrollTimer);
+      destScrollTimer = setTimeout(() => { destScrollProgramatico = false; }, 160);
+      return;
+    }
     if (scrollPendiente) return;
     scrollPendiente = true;
     requestAnimationFrame(() => {
       scrollPendiente = false;
+      if (destScrollProgramatico) return;
       let mejor = 0, dist = Infinity;
       [...car.children].forEach((t, i) => {
         const d = Math.abs((t.offsetLeft - car.offsetLeft) - car.scrollLeft);
         if (d < dist) { dist = d; mejor = i; }
       });
-      destIndice = mejor;
-      const contador = $('#destCount');
-      if (contador) contador.textContent = `${mejor + 1} / ${total}`;
+      destIndice = destClampIndice(mejor, total, destPorVista());
+      destPintarContador(total);
+      destAplicarFoco(car);
     });
   }, { passive: true });
+  car.addEventListener('scrollend', () => { destScrollProgramatico = false; });
 
   const cabeTodo = actualizarControles();
-  if (destIndice >= total) destIndice = 0;
-  if (destIndice > 0) destIrA(destIndice, false); /* conserva posición entre renders */
-  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const btnPausa = sec.querySelector('[data-dest-pause]');
-  if (btnPausa) {
-    btnPausa.hidden = reducido;
-    btnPausa.setAttribute('aria-pressed', String(destPausaUsuario));
-    btnPausa.setAttribute('aria-label', destPausaUsuario ? 'Reanudar rotación automática' : 'Pausar rotación automática');
-    btnPausa.innerHTML = ic(destPausaUsuario ? 'play' : 'pause');
-  }
-  if (cabeTodo || reducido) return;
-  destTimer = setInterval(() => {
-    if (destPausaUsuario || hover || foco || document.hidden) return;
-    const drawer = $('#drawer');
-    if (drawer && !drawer.hidden) return;
-    if (!document.contains(car)) { clearInterval(destTimer); destTimer = null; return; }
-    destIrA(destIndice + 1 >= total ? 0 : destIndice + 1);
-  }, 7000);
+  destIndice = destClampIndice(destIndice, total, destPorVista());
+  destIrA(destIndice, false); /* conserva posición entre renders, sin animar */
+  destPintarBotonPausa(sec.querySelector('[data-dest-pause]'));
+  if (!cabeTodo) destAsegurarTimer();
 }
 window.addEventListener('resize', () => {
   const car = $('#destCarousel'), controles = $('#destControls');
-  if (!car || !controles) return;
-  controles.hidden = car.children.length <= destPorVista() || car.scrollWidth <= car.clientWidth + 1;
+  if (!car) return;
+  const total = car.children.length;
+  const cabeTodo = total <= destPorVista() || car.scrollWidth <= car.clientWidth + 1;
+  if (controles) controles.hidden = cabeTodo;
+  /* Recalcula visibles/maxInicio y ajusta índice, contador y foco. */
+  destIrA(destClampIndice(destIndice, total, destPorVista()), false);
+  if (!cabeTodo) destAsegurarTimer();
 });
 function aplicarFiltros(items) {
   const q = norm(filtros.texto.trim());
@@ -1055,13 +1182,12 @@ document.addEventListener('click', (e) => {
     '[data-paleta],[data-reciente],[data-save],[data-tab-explorar],[data-dest-prev],[data-dest-next],[data-dest-pause],#limpiarFiltros,#exportarBtn,#borrarBtn,#filtrosBtn');
   if (!t) return;
   if (t.dataset.ir) return irA(t.dataset.ir);
-  if ('destPrev' in t.dataset) return destIrA(destIndice - 1);
-  if ('destNext' in t.dataset) return destIrA(destIndice + 1);
+  if ('destPrev' in t.dataset) return destRetroceder();
+  if ('destNext' in t.dataset) return destAvanzar();
   if ('destPause' in t.dataset) {
-    destPausaUsuario = !destPausaUsuario;
-    t.setAttribute('aria-pressed', String(destPausaUsuario));
-    t.setAttribute('aria-label', destPausaUsuario ? 'Reanudar rotación automática' : 'Pausar rotación automática');
-    t.innerHTML = ic(destPausaUsuario ? 'play' : 'pause');
+    destRotacionActiva = !destRotando();
+    destPintarBotonPausa(t);
+    if (destRotacionActiva) destAsegurarTimer();
     return;
   }
   if (t.dataset.save) return alternarGuardado(t.dataset.save);

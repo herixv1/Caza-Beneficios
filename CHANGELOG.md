@@ -3,6 +3,21 @@
 Historial de versiones de Corevia / Caza Beneficios. Las fechas son las de
 construcción/publicación registradas en la [bitácora](docs/bitacora.md).
 
+## [2.1.0] — Corevia 2.1 (en desarrollo, redesign-v2)
+
+- Explorador: carrusel S + novedades + próximos a vencer, insignias con
+  evidencia, filtros correo institucional/México/ilimitado, vista rápida de
+  requisitos, ficha con fuente/verificación, comparador hasta 3 y reporte
+  vía issue prellenado sin enviar.
+- Para ti con cuestionario local y recomendaciones explicadas; rutas
+  (web, IA, ciberseguridad, datos, videojuegos, cloud/DevOps) con progreso;
+  herramientas por tipo; bolsa con vacíos honestos; TecNM Mexicali ampliado.
+- Mi Stack por proyecto, calculadora de canjeados con monedas separadas,
+  alertas internas, historial diario por comparación de catálogo, perfiles
+  locales export/import validados y comunidad vía repositorio.
+- Fuera de public: `tools/patrulla-seca/` (dry-run offline con pruebas) y
+  `opcional/cuentas-sync/` (OIDC/sync desactivado, sin backend).
+
 ## [2.0.0] — Corevia (en desarrollo)
 
 Estado: en curso en la rama `redesign-v2`, **pendiente de autorización** para

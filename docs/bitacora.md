@@ -182,3 +182,11 @@ no puedas evidenciar. Sin datos personales ni credenciales.
 - Decisión: reescribir presentación (index/styles y render de Explorar/nav) conservando comportamiento V2, datos y claves locales; ilustraciones recortadas del arte de la maqueta recuperando el fondo bajo el botón.
 - Prueba: node --check, servidor local 14×200, lógica de destacados/sustitución/calendario en Node con datos reales, JSON intacto.
 - Resultado: listo para subir solo a redesign-v2 y revisar en vista previa. Aprendizaje: separar presentación de comportamiento permite rediseñar sin romper datos locales.
+
+## 2026-12-29 — Corevia 2.1 (interfaz + código opcional, redesign-v2)
+- Problema: la 2.0 era catálogo con destacados; faltaban personalización, rutas, stack, calculadora, historial y herramientas de patrulla verificables.
+- Decisión: implementar todo en cliente con datos reales del catálogo y localStorage (claves corevia-* nuevas, cbg-* intactas), sin servicios ni costos; secciones sin datos reales quedan con estado vacío honesto (calculadoras 0, hackatones/concursos/eventos/embajadores 0). Código de patrulla en seco y cuentas/sync fuera de public/, este último desactivado por defecto.
+- Cambio: public/app.js, public/styles.css, public/sw.js (shell-14); nuevos tools/patrulla-seca/ y opcional/cuentas-sync/ con README y pruebas. beneficios.json sin tocar (258 registros, md5 05aa3bee…).
+- Prueba: ver docs/pruebas.md, sección Corevia 2.1 (13 lógica + smoke DOM + 12 patrulla + 9 sync).
+- Resultado: listo para subir solo a redesign-v2; producción y main intactos. Aprendizaje: clasificar por palabras clave es heurística transparente, no curaduría; se declara en la UI.
+- Commit: pendiente de subida por el conector (interfaz primero, código opcional después).

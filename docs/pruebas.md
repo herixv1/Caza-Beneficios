@@ -219,3 +219,12 @@ actualización PWA en dispositivo con la versión anterior instalada.
 - Lógica probada en Node con DOM mínimo y datos reales: destacados = GitHub Student Developer Pack, Google AI Plus («Vence el 31 dic»), JetBrains; sustitución automática al quitar Google → Heroku for GitHub Students; Explorar renderiza 233 oportunidades y 168 filas; Calendario 17 vencimientos con fecha (incluye Alien, excluye Evoland por ser apertura).
 - Caché PWA `corevia-v2-shell-4`.
 - Pendiente visual honesto: comparación pixel a pixel con la maqueta en navegador real (escritorio y 320–767px), carrusel táctil/dots, tema claro, flujo Ctrl+K→ficha→Escape tras el rediseño.
+
+## Corevia 2.1 (2026-12-29, redesign-v2, caché corevia-v2-shell-14)
+- node --check public/app.js y public/sw.js: OK. Servidor local: /, index, app.js, styles.css, sw.js, beneficios.json, icon.svg, manifest → 200.
+- Catálogo intacto: 193+35+30=258 registros, md5 beneficios.json 05aa3bee2ba3bcbf32ae4b7e207faad4 (antes y después).
+- Lógica pura extraída de app.js en Node: 13 pruebas OK (comparador máx. 3, calculadora separa comprobado/manual/sin-moneda, historial primera visita sin falsos + diff, import inválido rechazado, recomendaciones explicadas, filtros México/ilimitado solo con evidencia, carrusel sin repetidos/vencidos, conteos rutas/herramientas/bolsa, stack, alertas, URL de reporte).
+- Smoke DOM con stub ejecutando app.js real: todas las secciones renderizan sin undefined/NaN; ficha, comparador, requisitos y stack funcionan.
+- Patrulla en seco: `node --test tools/patrulla-seca/patrulla.test.js` 12 pass / 0 fail; CLI con fixtures exit 0; `--online` rechazado exit 2.
+- Cuentas/sync opcional desactivado: `node --test opcional/cuentas-sync/cuentas-sync.test.js` 9 pass / 0 fail.
+- Pendiente honesto: revisión visual en Chromium real (320px, temas, carrusel de 32 tarjetas al 2026-12-29) tras desplegar la vista previa; sin navegador en el entorno de construcción.

@@ -1,0 +1,49 @@
+{
+  "nota": "Fixture de EJEMPLO para la patrulla en seco. Datos ficticios, no son beneficios reales.",
+  "suscripciones": [
+    {
+      "alertas": "Sin tarjeta; disponible en México",
+      "beneficio": "Créditos gratis por 12 meses",
+      "limite": "Solo servicios básicos; sin GPU",
+      "nombre": "Ejemplo Nube",
+      "plazo": "12 meses",
+      "proveedor": "Ejemplo",
+      "slug": "ejemplo-nube",
+      "url": "https://example.com/nube",
+      "valor_usd": 100
+    },
+    {
+      "alertas": "Requiere tarjeta de crédito para activar",
+      "beneficio": "Plan gratis para estudiantes",
+      "limite": "50 peticiones al mes",
+      "nombre": "Ejemplo IA",
+      "plazo": "6 meses",
+      "proveedor": "Ejemplo",
+      "slug": "ejemplo-ia",
+      "url": "https://example.com/ia",
+      "valor_usd": 0
+    },
+    {
+      "alertas": "México no confirmado explícitamente",
+      "beneficio": "Ya no es gratis: $10 USD/mes con certificado",
+      "limite": "Un curso por cuenta",
+      "nombre": "Ejemplo Curso",
+      "plazo": "Mensual",
+      "proveedor": "Ejemplo",
+      "slug": "ejemplo-curso",
+      "url": "https://example.com/curso",
+      "valor_usd": 0
+    },
+    {
+      "alertas": "Requiere correo institucional",
+      "beneficio": "Herramienta gratis recién incorporada",
+      "limite": "Uso personal",
+      "nombre": "Ejemplo Nuevo",
+      "plazo": "3 meses",
+      "proveedor": "Ejemplo",
+      "slug": "ejemplo-nuevo",
+      "url": "https://example.com/nuevo",
+      "valor_usd": 0
+    }
+  ]
+}

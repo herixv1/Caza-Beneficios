@@ -214,6 +214,7 @@ function chips(item) {
   if (sinTarjeta(item)) out.push('<span class="chip">Sin tarjeta</span>');
   if (esExclusiva(item)) out.push('<span class="chip exclusiva">Exclusiva</span>');
   if (esEstudiantil(item)) out.push('<span class="chip">Estudiantil</span>');
+  if (esNoVerificado(item)) out.push('<span class="chip warn">No verificado</span>');
   return out.join('');
 }
 /* Insignias compactas para filas (misma evidencia que chips()). */
@@ -225,6 +226,7 @@ function insigniasFila(item, enDestacada = false) {
   else if (esPermanente(item)) out.push('<span class="badge-mini">Permanente</span>');
   if (sinTarjeta(item)) out.push('<span class="badge-mini">Sin tarjeta</span>');
   if (esExclusiva(item)) out.push('<span class="badge-mini">Exclusiva</span>');
+  if (esNoVerificado(item)) out.push('<span class="badge-mini warn">No verificado</span>');
   return out.length ? `<span class="row-badges">${out.join('')}</span>` : '';
 }
 function tarjeta(item, opts = {}) {
@@ -593,14 +595,29 @@ const esEstudiantilDato = (i) => coincideAlguno(textoCompleto(i),
 /* Filtros con evidencia textual en campos reales del registro. */
 const esCorreoInstitucional = (i) => /correo institucional|email institucional|cuenta institucional|correo universitario/.test(
   norm(`${i.alertas || ''} ${i.beneficio || ''} ${i.categoria || ''} ${i.plazo || ''} ${i.limite || ''}`));
+/* México solo con evidencia afirmativa. No cuentan negaciones ni dudas
+   («México no confirmado», «Confirmar México», «verificar en México»),
+   ni meras menciones de hora («09:00 Mexicali», «centro de México» en el
+   plazo): el plazo nunca es evidencia de disponibilidad. */
+const DUDA_MEXICO = /no confirmad|sin confirmar|confirmar|por verificar|verificar[^;]*\b(mexico|mexicali)\b|no verificad|no disponible|no aplica|excepto|excluid|fuera de mexico|no valido|sin vacante|no excluido|depende/;
+const AFIRMA_MEXICO = /mexico confirmado|confirmado en mexico|mexico si aplica|si aplica[^;.]*mexico|disponible en mexico|canjeable (en|desde) mexico|valido (en|desde) mexico|aplica en mexico|incluye mexico|en mexico|desde mexico|para mexico|solo mexico|pagina (oficial )?mexico|tienda mexico|remoto[^;.]*mexico|presencial mexicali|^mexicali\b|mexico:|gratis mexico/;
+const esNoVerificado = (i) => /\bno verificado\b/.test(norm(i.nombre || ''));
 const esMexico = (i) => {
-  const texto = norm([i.nombre, i.proveedor, i.categoria, i.beneficio, i.alertas, i.plazo]
-    .map((v) => v || '').join('; '));
-  /* Por cláusulas: «México no confirmado» NO es evidencia de México. */
-  return texto.split(/[;.\n]/).some((clausula) =>
-    /\b(mexico|mexicali)\b/.test(clausula)
-    && !/no confirmado|sin confirmar|no disponible|no aplica|excepto|excluid|fuera de mexico|no valido|no verificado/.test(clausula));
+  if (esNoVerificado(i)) return false;
+  /* Nombre/proveedor/categoría: la mención es de lugar o de la oferta
+     (p. ej. «Practicante … Mexicali», «Movistar México»), salvo duda. */
+  const identidad = norm([i.nombre, i.proveedor, i.categoria].map((v) => v || '').join('; '));
+  if (identidad.split(/[;.\n]/).some((c) => /\b(mexico|mexicali)\b/.test(c) && !DUDA_MEXICO.test(c))) return true;
+  /* Beneficio/alertas: se exige patrón afirmativo por cláusula. */
+  const texto = norm([i.beneficio, i.alertas].map((v) => v || '').join('; '));
+  return texto.split(/[;.\n]/).some((c) => /\b(mexico|mexicali)\b/.test(c)
+    && !DUDA_MEXICO.test(c) && AFIRMA_MEXICO.test(c.trim()));
 };
+/* «No verificado» explícito en el título prevalece sobre la fecha de
+   revisión: el estado mostrado es no verificado aunque haya fecha. */
+const estadoVerificacion = (i) => esNoVerificado(i)
+  ? 'No verificado'
+  : (i.verificado ? `Verificado el ${i.verificado}` : 'Sin fecha de verificación');
 const esIlimitado = (i) => /ilimitad|sin limite/.test(norm(`${i.beneficio || ''} ${i.limite || ''}`));
 const esExclusiva = (i) => {
   const texto = norm(`${i.nombre || ''} ${i.beneficio || ''} ${i.alertas || ''}`);
@@ -628,7 +645,7 @@ const RUTAS = [
   { id: 'ia', label: 'Inteligencia artificial', kw: ['ia', 'inteligencia artificial', 'llm', 'modelo', 'machine learning', 'gpu', 'chatbot', 'tokens', 'copilot'] },
   { id: 'ciberseguridad', label: 'Ciberseguridad', kw: ['seguridad', 'ciberseguridad', 'vpn', 'pentest', 'firewall', 'soc', 'networking', 'redes'] },
   { id: 'datos', label: 'Ciencia de datos', kw: ['datos', 'base de datos', 'sql', 'analytics', 'estadistica', 'excel', 'dashboard', 'power bi', 'tableau'] },
-  { id: 'videojuegos', label: 'Videojuegos', kw: ['juego', 'videojuego', 'steam', 'game', 'unity', 'unreal', 'epic', 'itch'] },
+  { id: 'videojuegos', label: 'Videojuegos', kw: ['videojuego', 'unity', 'unreal', 'godot', 'game dev', 'desarrollo de juegos', 'motor de juego'] },
   { id: 'cloud', label: 'Cloud / DevOps', kw: ['nube', 'cloud', 'hosting', 'servidor', 'devops', 'kubernetes', 'docker', 'azure', 'aws', 'terraform'] },
 ];
 /* Nivel de ruta por palabras del propio dato; sin marca de nivel se ubica
@@ -639,12 +656,27 @@ const nivelRuta = (i) => {
   if (coincideAlguno(t, ['intermedio', 'intermediate', 'associate', 'developer', 'practitioner'])) return 'intermedio';
   return 'principiante';
 };
-function clasificarRuta(items, rutaId) {
+/* Complemento de ruta solo pertinente: fuera juegos regalados/cupones
+   (no son recurso formativo), electrónica/CAD en web y expirados.
+   Se clasifica por nombre/categoría/beneficio, no por alertas: el
+   «dominio TecNM por confirmar» de Altium no lo hace recurso web. */
+const esJuegoRegalado = (i) => /juego|cupon/.test(norm(i.categoria || ''))
+  || /gratis en (epic|steam|gog|itch)|juego completo gratis|dlc .*gratis/.test(norm(`${i.nombre || ''} ${i.beneficio || ''}`));
+const esElectronicaCad = (i) => /altium|orcad|solidworks|ansys|keysight|labview|pspice|cad 3d|diseno pcb/.test(
+  norm(`${i.nombre || ''} ${i.proveedor || ''} ${i.beneficio || ''}`));
+function clasificarRuta(items, rutaId, hoyMs) {
   const ruta = RUTAS.find((r) => r.id === rutaId) || RUTAS[0];
   const out = { principiante: [], intermedio: [], avanzado: [], total: 0 };
   for (const i of items) {
     if (i._seccion === 'pasantias') continue;
-    if (!coincideAlguno(textoCompleto(i), ruta.kw)) continue;
+    if (esJuegoRegalado(i)) continue;
+    if (ruta.id === 'web' && esElectronicaCad(i)) continue;
+    if (typeof hoyMs === 'number' && !vigenteCatalogo(i, hoyMs)) continue;
+    const textoRuta = norm(`${i.nombre || ''} ${i.proveedor || ''} ${i.categoria || ''} ${i.beneficio || ''}`);
+    /* Palabra completa para motores: «Community» no es Unity. */
+    const coincideRuta = ruta.kw.some((kw) => ['unity', 'unreal', 'godot'].includes(kw)
+      ? new RegExp(`\\b${kw}\\b`).test(textoRuta) : coincideKw(textoRuta, kw));
+    if (!coincideRuta) continue;
     out[nivelRuta(i)].push(i);
     out.total += 1;
   }
@@ -677,7 +709,7 @@ function clasificarHerramientas(items) {
 
 const BOLSA_TIPOS = [
   { id: 'hackatones', label: 'Hackatones', kw: ['hackathon', 'hackaton'] },
-  { id: 'becas', label: 'Becas', kw: ['beca', 'becario'] },
+  { id: 'becas', label: 'Becas', kw: ['beca'] },
   { id: 'concursos', label: 'Concursos', kw: ['concurso', 'competencia', 'challenge', 'torneo'] },
   { id: 'eventos', label: 'Eventos', kw: ['evento', 'conferencia', 'webinar', 'meetup', 'summit'] },
   { id: 'embajadores', label: 'Embajadores', kw: ['embajador', 'ambassador', 'campus expert'] },
@@ -685,9 +717,93 @@ const BOLSA_TIPOS = [
 function clasificarBolsa(items) {
   return BOLSA_TIPOS.map((tipo) => ({
     ...tipo,
-    items: items.filter((i) => coincideAlguno(textoCompleto(i), tipo.kw)),
+    /* Becas solo con evidencia real de beca: «becario/becarios» es un
+       puesto laboral (KPMG Becarios, Nu Becarios), no una beca. */
+    items: items.filter((i) => tipo.id === 'becas'
+      ? /\bbecas?\b/.test(textoCompleto(i))
+      : coincideAlguno(textoCompleto(i), tipo.kw)),
   }));
 }
+
+/* Fuentes consultables curadas (enlaces directos, sin fechas inventadas),
+   separadas de las convocatorias abiertas del catálogo. */
+const FUENTES_BOLSA = {
+  hackatones: [
+    { nombre: 'MLH — Eventos 2027', url: 'https://www.mlh.com/seasons/2027/events', desc: 'Calendario oficial de hackatones de Major League Hacking.' },
+    { nombre: 'HackerEarth — Hackathons', url: 'https://www.hackerearth.com/challenges/hackathon/', desc: 'Listado de hackatones abiertos en HackerEarth.' },
+  ],
+  concursos: [
+    { nombre: 'Microsoft Imagine Cup', url: 'https://imaginecup.microsoft.com/', desc: 'Concurso global de innovación para estudiantes de Microsoft.' },
+  ],
+  eventos: [
+    { nombre: 'Google Developer Groups', url: 'https://gdg.community.dev/', desc: 'Comunidades y eventos GDG para buscar capítulos y sesiones.' },
+  ],
+  embajadores: [
+    { nombre: 'GitHub Campus Experts', url: 'https://github.com/education/students', desc: 'Programa de estudiantes embajadores de GitHub en su campus.' },
+  ],
+  becas: [
+    { nombre: 'Santander Open Academy — Becas', url: 'https://www.santanderopenacademy.com/es/scholarships.html', desc: 'Becas y cursos de Santander Open Academy.' },
+    { nombre: 'TecNM Mexicali — Becas', url: 'https://mexicali.tecnm.mx/departamentos/becas/', desc: 'Departamento de becas del campus Mexicali.' },
+  ],
+};
+const FUENTES_TECNM = [
+  { nombre: 'Residencias profesionales', url: 'https://mexicali.tecnm.mx/departamentos/Residencia/residencias.html', desc: 'Información oficial de residencias del campus.' },
+  { nombre: 'Servicio social', url: 'https://mexicali.tecnm.mx/departamentos/ss/ss.html', desc: 'Información oficial de servicio social del campus.' },
+  { nombre: 'Correo institucional', url: 'https://mexicali.tecnm.mx/departamentos/ccomputo/correo/', desc: 'Centro de cómputo: correo institucional del campus.' },
+  { nombre: 'División de Estudios Profesionales', url: 'https://mexicali.tecnm.mx/departamentos/dep/', desc: 'Trámites y avisos de la división.' },
+  { nombre: 'Avisos del campus', url: 'https://mexicali.tecnm.mx/', desc: 'Página principal y avisos de TecNM Mexicali.' },
+  { nombre: 'Becas del campus', url: 'https://mexicali.tecnm.mx/departamentos/becas/', desc: 'Departamento de becas de TecNM Mexicali.' },
+];
+const FUENTES_HERRAMIENTAS = {
+  calculadoras: [
+    { nombre: 'Desmos — Calculadora científica', url: 'https://www.desmos.com/scientific', desc: 'Calculadora científica en línea de Desmos.' },
+    { nombre: 'GeoGebra — Calculadora científica', url: 'https://www.geogebra.org/scientific', desc: 'Calculadora científica de GeoGebra.' },
+  ],
+  editores: [
+    { nombre: 'Visual Studio Code', url: 'https://code.visualstudio.com/', desc: 'Editor de código de Microsoft, descarga oficial.' },
+  ],
+  simuladores: [
+    { nombre: 'Wokwi', url: 'https://wokwi.com/', desc: 'Simulador en línea de Arduino, ESP32 y electrónica.' },
+  ],
+  documentacion: [
+    { nombre: 'MDN Web Docs', url: 'https://developer.mozilla.org/es/', desc: 'Documentación web de Mozilla en español.' },
+  ],
+};
+
+/* Itinerario formativo curado por ruta: 3 etapas con acción, resultado,
+   enlace oficial de aprendizaje y check persistente propio. */
+const ITINERARIOS = {
+  web: [
+    { etapa: 'Fundamentos', accion: 'Completa la guía de HTML, CSS y JavaScript de MDN y recrea una página estática accesible.', resultado: 'Una página publicada con HTML semántico y CSS responsive.', enlace: 'https://developer.mozilla.org/es/docs/Learn', fuente: 'MDN Learn' },
+    { etapa: 'Práctica', accion: 'Sigue el aprendizaje de desarrollo web de Microsoft Learn y añade interactividad con fetch a una API pública.', resultado: 'Una app web que consume datos reales y maneja errores.', enlace: 'https://learn.microsoft.com/es-es/training/paths/build-web-apps-with-blazor/', fuente: 'Microsoft Learn' },
+    { etapa: 'Proyecto', accion: 'Construye y despliega tu portafolio con un proyecto completo (formulario, datos y despliegue).', resultado: 'Portafolio en línea enlazable en tu CV.', enlace: 'https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web', fuente: 'MDN' },
+  ],
+  ia: [
+    { etapa: 'Fundamentos', accion: 'Haz el curso de intro a machine learning de Kaggle Learn y repasa Python aplicado a datos.', resultado: 'Un modelo básico entrenado y evaluado por ti.', enlace: 'https://www.kaggle.com/learn/intro-to-machine-learning', fuente: 'Kaggle Learn' },
+    { etapa: 'Práctica', accion: 'Completa la ruta de IA de Microsoft Learn y prueba una API de modelos con un caso real acotado.', resultado: 'Un prototipo que usa un modelo vía API con límites claros.', enlace: 'https://learn.microsoft.com/es-es/training/paths/get-started-with-artificial-intelligence-on-azure/', fuente: 'Microsoft Learn' },
+    { etapa: 'Proyecto', accion: 'Publica un proyecto de IA con datos, evaluación y explicación de limitaciones (sin datos sensibles).', resultado: 'Repositorio con demo, métricas y limitaciones documentadas.', enlace: 'https://www.kaggle.com/learn', fuente: 'Kaggle Learn' },
+  ],
+  ciberseguridad: [
+    { etapa: 'Fundamentos', accion: 'Estudia fundamentos de seguridad y redes en Microsoft Learn (conceptos, identidad y amenazas).', resultado: 'Mapa propio de amenazas y controles básicos.', enlace: 'https://learn.microsoft.com/es-es/training/paths/describe-concepts-of-cybersecurity/', fuente: 'Microsoft Learn' },
+    { etapa: 'Práctica', accion: 'Practica en laboratorios guiados y documenta hallazgos con evidencia y mitigación.', resultado: 'Bitácora de laboratorio con hallazgos reproducibles.', enlace: 'https://learn.microsoft.com/es-es/training/browse/?products=azure&roles=security-engineer', fuente: 'Microsoft Learn' },
+    { etapa: 'Proyecto', accion: 'Endurece un proyecto propio: autenticación, secretos fuera del repo, dependencias y registro de eventos.', resultado: 'Checklist de seguridad aplicada y verificable en tu repo.', enlace: 'https://cheatsheetseries.owasp.org/', fuente: 'OWASP Cheat Sheets' },
+  ],
+  datos: [
+    { etapa: 'Fundamentos', accion: 'Completa Pandas y visualización en Kaggle Learn con un dataset público.', resultado: 'Análisis exploratorio con gráficos y conclusiones.', enlace: 'https://www.kaggle.com/learn/pandas', fuente: 'Kaggle Learn' },
+    { etapa: 'Práctica', accion: 'Aprende SQL en Kaggle Learn y responde preguntas reales sobre una base de datos.', resultado: 'Consultas SQL documentadas con resultados.', enlace: 'https://www.kaggle.com/learn/intro-to-sql', fuente: 'Kaggle Learn' },
+    { etapa: 'Proyecto', accion: 'Publica un tablero o informe de datos de tu entorno (campus o ciudad) con fuentes citadas.', resultado: 'Informe reproducible con datos, método y límites.', enlace: 'https://www.kaggle.com/learn/data-visualization', fuente: 'Kaggle Learn' },
+  ],
+  videojuegos: [
+    { etapa: 'Fundamentos', accion: 'Sigue «Primeros pasos» de la documentación de Godot y crea tu primera escena jugable.', resultado: 'Un prototipo 2D que se mueve y colisiona.', enlace: 'https://docs.godotengine.org/es/4.x/getting_started/step_by_step/index.html', fuente: 'Godot docs' },
+    { etapa: 'Práctica', accion: 'Completa el tutorial «Tu primer juego 2D» de Godot y añade puntuación y pantallas.', resultado: 'Un minijuego completo con inicio, juego y fin.', enlace: 'https://docs.godotengine.org/es/4.x/getting_started/first_2d_game/index.html', fuente: 'Godot docs' },
+    { etapa: 'Proyecto', accion: 'Publica tu juego con página, controles y créditos; recoge retroalimentación de jugadores.', resultado: 'Juego publicado y enlazable en tu portafolio.', enlace: 'https://docs.godotengine.org/es/4.x/tutorials/export/index.html', fuente: 'Godot docs' },
+  ],
+  cloud: [
+    { etapa: 'Fundamentos', accion: 'Completa los fundamentos de Azure en Microsoft Learn (nube, servicios y costos).', resultado: 'Mapa de servicios y estimación de costos de un despliegue.', enlace: 'https://learn.microsoft.com/es-es/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/', fuente: 'Microsoft Learn' },
+    { etapa: 'Práctica', accion: 'Despliega una app con base de datos y variables de entorno en un servicio del catálogo.', resultado: 'App en línea con despliegue repetible documentado.', enlace: 'https://learn.microsoft.com/es-es/training/paths/azure-fundamentals-describe-azure-architecture-services/', fuente: 'Microsoft Learn' },
+    { etapa: 'Proyecto', accion: 'Automatiza despliegue con CI, monitoreo básico y alertas de costo en un proyecto propio.', resultado: 'Pipeline funcionando y bitácora de operación.', enlace: 'https://learn.microsoft.com/es-es/training/paths/introduction-to-devops/', fuente: 'Microsoft Learn' },
+  ],
+};
 
 /* «Para ti»: recomendaciones con explicación por coincidencia real. */
 function recomendar(items, perfil, hoyMs, limite = 12) {
@@ -819,10 +935,19 @@ function sugerirStack(rolId, items, hoyMs) {
   });
 }
 
-/* Calculadora: comprobado USD, sin moneda verificada y manual, separados. */
+/* Calculadora: ahorro confirmado solo con precio comprobado. Créditos,
+   techos de uso («hasta $X») y precios comparables son valor de
+   referencia y se suman aparte, nunca como ahorro confirmado. */
+const esValorReferencia = (i) => {
+  const t = norm(`${i.nombre || ''} ${i.beneficio || ''} ${i.limite || ''}`);
+  if (/credito|hasta \$|comparable|valorada|valor \$|precio esperado|de uso|uso mensual|incluido|recursos|tokens|techo/.test(t)) return true;
+  /* Sin precio explícito comprobable, el valor_usd es referencia. */
+  return !/(precio|antes|normal|cuesta|habitual)[^;.]*\$|-100%|\(\$\d/.test(t);
+};
 function calcularAhorro(itemsCanjeados, manual) {
   const estimaciones = manual && typeof manual === 'object' ? manual : {};
   let comprobadoUSD = 0;
+  let referenciaUSD = 0;
   let manualUSD = 0;
   const sinMoneda = [];
   const sinValor = [];
@@ -831,7 +956,8 @@ function calcularAhorro(itemsCanjeados, manual) {
     const valor = valorNum(i);
     const mencionaMXN = /\bmxn\b/.test(norm(i.beneficio || ''));
     let tipo = 'sin-valor';
-    if (valor > 0 && mencionaMXN) { tipo = 'sin-moneda'; sinMoneda.push({ item: i, valor }); }
+    if (valor > 0 && esValorReferencia(i)) { tipo = 'referencia'; referenciaUSD += valor; }
+    else if (valor > 0 && mencionaMXN) { tipo = 'sin-moneda'; sinMoneda.push({ item: i, valor }); }
     else if (valor > 0) { tipo = 'comprobado'; comprobadoUSD += valor; }
     else sinValor.push(i);
     const m = Number(estimaciones[i._key]);
@@ -840,7 +966,7 @@ function calcularAhorro(itemsCanjeados, manual) {
     detalle.push({ item: i, valor, tipo, manual: manualItem });
   }
   const redondea = (n) => Math.round(n * 100) / 100;
-  return { comprobadoUSD: redondea(comprobadoUSD), manualUSD: redondea(manualUSD),
+  return { comprobadoUSD: redondea(comprobadoUSD), referenciaUSD: redondea(referenciaUSD), manualUSD: redondea(manualUSD),
     sinMoneda, sinValor, detalle };
 }
 
@@ -861,7 +987,7 @@ function urlReporte(item) {
     `- Clave: ${item._key || item.slug || ''}`,
     `- Proveedor: ${item.proveedor || 'sin dato'}`,
     `- Fuente oficial: ${item.url || 'sin url en el catálogo'}`,
-    `- Verificado: ${item.verificado || 'Sin fecha de verificación'}`,
+    `- Verificación: ${estadoVerificacion(item)}`,
     '', '## Qué hay que revisar',
     'Describe aquí el dato incorrecto o desactualizado y, si puedes, enlaza la fuente oficial.',
   ].join('\n');
@@ -1129,27 +1255,47 @@ function secParaTi() {
     ${cuerpo}`;
 }
 
+/* Tarjetas compactas de fuentes curadas (enlaces directos). */
+const tarjetaFuente = (f) => `<a class="fuente-card" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">
+    <span class="fuente-nombre">${esc(f.nombre)} ${ic('ext')}</span>
+    <span class="fuente-desc">${esc(f.desc)}</span></a>`;
+const bloqueFuentes = (titulo, fuentes) => fuentes && fuentes.length
+  ? `<div class="panel"><h3>${esc(titulo)}</h3><div class="fuentes-grid">${fuentes.map(tarjetaFuente).join('')}</div></div>` : '';
+
 /* ---- Rutas y Herramientas (Aprender) ---- */
 function bloqueRutas() {
   const items = todosItems();
-  const conteos = RUTAS.map((r) => ({ ruta: r, datos: clasificarRuta(items, r.id) }));
+  const hoy = hoyMexicali();
+  const conteos = RUTAS.map((r) => ({ ruta: r, datos: clasificarRuta(items, r.id, hoy) }));
   const actual = conteos.find((c) => c.ruta.id === rutaActiva) || conteos[0];
   const niveles = [['principiante', 'Principiante'], ['intermedio', 'Intermedio'], ['avanzado', 'Avanzado']];
-  const hechos = niveles.reduce((acc, [n]) => acc
-    + actual.datos[n].filter((i) => progresoRutas[`${actual.ruta.id}:${i._key}`]).length, 0);
-  return `<p class="muted">Recursos reales del catálogo clasificados por palabras clave de categoría, nombre y beneficio.
-      Sin marca de nivel en el dato, el recurso se ubica en principiante como punto de entrada. Marca tu avance: se guarda en este dispositivo.</p>
+  const itinerario = ITINERARIOS[actual.ruta.id] || [];
+  const etapasHechas = itinerario.filter((_, idx) => progresoRutas[`etapa:${actual.ruta.id}:${idx}`]).length;
+  return `<p class="muted">Itinerario formativo en 3 etapas con recursos del catálogo como complemento. Marca tu avance: se guarda en este dispositivo.</p>
     <div class="filter-chips" role="group" aria-label="Rutas de aprendizaje">
       ${conteos.map(({ ruta, datos: d }) => `<button type="button" class="fchip" data-accion="ruta" data-valor="${ruta.id}"
         aria-pressed="${rutaActiva === ruta.id}">${esc(ruta.label)} <span class="n">${d.total}</span></button>`).join('')}
     </div>
-    <p class="results-count"><b>${actual.datos.total}</b> recursos en ${esc(actual.ruta.label)} · avance local ${hechos}/${actual.datos.total}</p>
+    <div class="panel"><h3>Itinerario · ${esc(actual.ruta.label)} <span class="muted">(${etapasHechas}/${itinerario.length} etapas)</span></h3>
+      <ol class="itinerario">${itinerario.map((e, idx) => `
+        <li class="etapa">
+          <label class="ruta-check">
+            <input type="checkbox" data-ruta-progreso="etapa:${esc(actual.ruta.id)}:${idx}"
+              ${progresoRutas[`etapa:${actual.ruta.id}:${idx}`] ? 'checked' : ''}
+              aria-label="Marcar etapa ${esc(e.etapa)} de ${esc(actual.ruta.label)} como hecha">
+          </label>
+          <div class="etapa-cuerpo">
+            <b>${idx + 1}. ${esc(e.etapa)}</b>
+            <p>${esc(e.accion)}</p>
+            <p class="muted"><b>Resultado:</b> ${esc(e.resultado)}</p>
+            <a href="${esc(e.enlace)}" target="_blank" rel="noopener noreferrer">${esc(e.fuente)} ${ic('ext')}</a>
+          </div>
+        </li>`).join('')}</ol>
+    </div>
+    <p class="results-count"><b>${actual.datos.total}</b> recursos del catálogo para ${esc(actual.ruta.label)}</p>
     ${niveles.map(([nivel, label]) => {
       const lista = actual.datos[nivel];
-      if (!lista.length) {
-        return `<div class="panel"><h3>${label} (0)</h3>
-          <p class="muted" style="margin:0">Sin recursos de nivel ${label.toLowerCase()} en el catálogo para esta ruta.</p></div>`;
-      }
+      if (!lista.length) return '';
       const hechosNivel = lista.filter((i) => progresoRutas[`${actual.ruta.id}:${i._key}`]).length;
       return `<details class="panel ruta-nivel" ${nivel === 'principiante' ? 'open' : ''}>
         <summary><b>${label}</b> <span class="muted">(${lista.length} recursos · ${hechosNivel} hechos)</span></summary>
@@ -1171,37 +1317,33 @@ function bloqueRutas() {
 }
 function bloqueHerramientas() {
   const tipos = clasificarHerramientas(todosItems());
-  return `<p class="muted">Herramientas del catálogo agrupadas por tipo según palabras clave de categoría, nombre y beneficio.
-      Un tipo sin recursos se muestra vacío, sin inventar herramientas.</p>
-    ${tipos.map((tipo) => tipo.items.length
-      ? `<details class="panel ruta-nivel">
-          <summary><b>${esc(tipo.label)}</b> <span class="muted">(${tipo.items.length})</span></summary>
-          <div class="rows">${tipo.items.map(fila).join('')}</div>
-        </details>`
-      : `<div class="panel"><h3>${esc(tipo.label)} (0)</h3>
-          <p class="muted" style="margin:0">Sin recursos de este tipo en el catálogo todavía.</p></div>`).join('')}`;
+  return `<p class="muted">Herramientas del catálogo por tipo, con fuentes directas para consultar.</p>
+    ${tipos.map((tipo) => `<details class="panel ruta-nivel" ${tipo.items.length ? '' : 'open'}>
+        <summary><b>${esc(tipo.label)}</b> <span class="muted">(${tipo.items.length} en el catálogo)</span></summary>
+        ${tipo.items.length ? `<div class="rows">${tipo.items.map(fila).join('')}</div>` : ''}
+        ${FUENTES_HERRAMIENTAS[tipo.id] ? `<h4 class="fuentes-titulo">Fuentes directas</h4>
+          <div class="fuentes-grid">${FUENTES_HERRAMIENTAS[tipo.id].map(tarjetaFuente).join('')}</div>` : ''}
+        ${!tipo.items.length && !FUENTES_HERRAMIENTAS[tipo.id]
+          ? '<p class="muted" style="margin:8px 0 0">Sin recursos de este tipo todavía.</p>' : ''}
+      </details>`).join('')}`;
 }
-
 /* ---- Bolsa (Carrera) ---- */
 function bloqueBolsa() {
   const items = todosItems();
   const pasantias = items.filter((i) => i._seccion === 'pasantias');
   const tipos = clasificarBolsa(items);
-  return `<p class="muted">Pasantías reales del catálogo y, solo si el catálogo los contiene, hackatones, becas,
-      concursos, eventos y programas de embajadores. Sin datos no se inventan ofertas ni fechas.</p>
+  return `<p class="muted">Convocatorias abiertas del catálogo y fuentes para consultar por tu cuenta, separadas.</p>
     <div class="panel"><h3>Pasantías (${pasantias.length})</h3>
       <p class="muted">Están en la vista de lista de Carrera, con seguimiento local por estado.</p>
       <button type="button" class="btn" data-accion="bolsa-pasantias">Ver pasantías</button></div>
-    ${tipos.map((tipo) => tipo.items.length
-      ? `<details class="panel ruta-nivel" open>
-          <summary><b>${esc(tipo.label)}</b> <span class="muted">(${tipo.items.length} en el catálogo)</span></summary>
-          <div class="rows">${tipo.items.map(fila).join('')}</div>
-        </details>`
-      : `<div class="panel"><h3>${esc(tipo.label)} (0)</h3>
-          <p class="muted" style="margin:0">Sin ${esc(tipo.label.toLowerCase())} registrados en el catálogo.
-          ¿Conoces uno verificable? <a href="${REPO_URL}/issues/new" target="_blank" rel="noopener noreferrer">Propónlo en un issue del repositorio</a> (se abre GitHub; nada se envía solo).</p></div>`).join('')}`;
+    ${tipos.map((tipo) => `<details class="panel ruta-nivel" open>
+        <summary><b>${esc(tipo.label)}</b> <span class="muted">(${tipo.items.length} abiertas en el catálogo)</span></summary>
+        ${tipo.items.length ? `<div class="rows">${tipo.items.map(fila).join('')}</div>`
+          : '<p class="muted" style="margin:8px 0 0">Sin convocatorias abiertas registradas.</p>'}
+        ${FUENTES_BOLSA[tipo.id] ? `<h4 class="fuentes-titulo">Fuentes para consultar</h4>
+          <div class="fuentes-grid">${FUENTES_BOLSA[tipo.id].map(tarjetaFuente).join('')}</div>` : ''}
+      </details>`).join('')}`;
 }
-
 /* ---- TecNM Mexicali ampliado (Mi Universidad) ---- */
 function bloqueUniversidadExtra() {
   const items = todosItems();
@@ -1214,8 +1356,9 @@ function bloqueUniversidadExtra() {
     ? `<div class="rows">${lista.map(fila).join('')}</div>`
     : `<p class="muted" style="margin:0">${esc(vacioTxt)}</p>`;
   return `<h2>${ic('universidad')}TecNM Mexicali: convocatorias, residencias y servicio social</h2>
+    ${bloqueFuentes('Enlaces oficiales del campus', FUENTES_TECNM)}
     <div class="panel"><h3>Convocatorias</h3>
-      ${listaO(convocatorias, 'Sin convocatoria registrada en el catálogo. No mostramos fechas que no estén en los datos verificados.')}</div>
+      ${listaO(convocatorias, 'Sin convocatoria registrada en el catálogo.')}</div>
     <div class="panel"><h3>Residencias profesionales</h3>
       ${listaO(residencias, 'Sin residencias registradas en el catálogo.')}</div>
     <div class="panel"><h3>Servicio social</h3>
@@ -1302,22 +1445,25 @@ function bloqueCalculadora() {
   const items = ordenar(todosItems().filter((i) => canjeados.has(i._key)));
   if (!items.length) {
     return vacio('Sin canjeados todavía',
-      'Marca recursos como canjeados y aquí sumaremos solo el valor en USD que el catálogo sustenta.');
+      'Marca recursos como canjeados y aquí separaremos ahorro confirmado, valor de referencia y estimaciones manuales.');
   }
   const calc = calcularAhorro(items, manualCalc);
   const etiquetaTipo = {
-    comprobado: (d) => `$${d.valor} USD comprobado`,
+    comprobado: (d) => `$${d.valor} USD de ahorro confirmado (precio comprobado)`,
+    referencia: (d) => `$${d.valor} USD de valor de referencia (créditos, techo de uso o precio comparable; no es ahorro confirmado)`, 
     'sin-moneda': (d) => `$${d.valor} sin moneda verificada (el beneficio menciona MXN; no se mezcla con USD)`,
     'sin-valor': () => 'Sin valor comprobado en el catálogo',
   };
   return `<div class="stats">
-      <div class="stat"><b>$${calc.comprobadoUSD} USD</b><span>Comprobado (valor_usd &gt; 0 del catálogo)</span></div>
+      <div class="stat"><b>$${calc.comprobadoUSD} USD</b><span>Ahorro confirmado (precio comprobado)</span></div>
+      <div class="stat"><b>$${calc.referenciaUSD} USD</b><span>Valor de referencia (créditos/techos/comparables, aparte)</span></div>
       <div class="stat"><b>$${calc.manualUSD} USD</b><span>Estimaciones manuales tuyas (aparte, nunca mezcladas)</span></div>
       <div class="stat"><b>${calc.sinMoneda.length}</b><span>Sin moneda verificada (beneficio en MXN)</span></div>
       <div class="stat"><b>${calc.sinValor.length}</b><span>Canjeados sin valor comprobado</span></div>
     </div>
-    <p class="muted">Solo suma como comprobado el <span class="mono">valor_usd</span> mayor que cero del catálogo.
-      Si el beneficio menciona MXN, ese importe queda aparte como «sin moneda verificada».
+    <p class="muted">Solo suma como <b>ahorro confirmado</b> un precio comprobado. Los créditos, techos de uso
+      («hasta $X») y precios comparables se etiquetan <b>valor de referencia</b> y se suman aparte.
+      Si el beneficio menciona MXN, ese importe queda como «sin moneda verificada».
       Tus estimaciones se marcan «manual» y se suman por separado.</p>
     <div class="panel">
       ${calc.detalle.map((d) => `<div class="setting-row">
@@ -1515,7 +1661,7 @@ function abrirComparador() {
     ['Límite', (i) => i.limite || 'Sin dato'],
     ['Nivel', (i) => i.nivel ? `Nivel ${i.nivel}` : 'Sin dato'],
     ['Categoría', (i) => i.categoria || 'Sin dato'],
-    ['Verificado', (i) => i.verificado || 'Sin fecha de verificación'],
+    ['Verificación', (i) => estadoVerificacion(i)],
   ];
   const modal = document.createElement('div');
   modal.id = 'comparadorModal';
@@ -2094,7 +2240,7 @@ function abrirDetalle(key, focoRetorno) {
     ['Nivel', item.nivel ? `Nivel ${item.nivel}` : null],
     ['Valor', valorNum(item) ? `$${valorNum(item)} USD` : (item.valor_usd === 'no verificado' ? 'No verificado' : null)],
     ['Plazo', item.plazo], ['Estado', item.estado],
-    ['Verificado', item.verificado || 'Sin fecha de verificación'],
+    ['Verificación', estadoVerificacion(item)],
     ['Vencimiento', d !== null ? (d >= 0 ? `En ${d} día(s)` : `Venció hace ${-d} día(s)`) : null],
   ].filter(([, v]) => v);
   $('#drawerBody').innerHTML = `
@@ -2119,9 +2265,7 @@ function abrirDetalle(key, focoRetorno) {
         <dt>Fuente oficial</dt><dd>${item.url
           ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>`
           : 'Sin url en el catálogo'}</dd>
-        <dt>Verificación</dt><dd>${item.verificado
-          ? `Verificado el ${esc(item.verificado)}`
-          : 'Sin fecha de verificación'}</dd>
+        <dt>Verificación</dt><dd>${esc(estadoVerificacion(item))}</dd>
         <dt>Estado</dt><dd>${esc(item.estado || 'Sin dato')}</dd>
       </dl></div>
     <div class="drawer-cta">

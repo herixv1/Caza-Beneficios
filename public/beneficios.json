@@ -1,7 +1,67 @@
 {
- "actualizado": "2026-12-30T09:10:18-08:00",
+ "actualizado": "2026-12-30T14:50:02-08:00",
  "pais": "México",
  "suscripciones": [
+  {
+   "nombre": "Hoplite Free — 5 agentes de código en la nube",
+   "proveedor": "Hoplite",
+   "categoria": "GPU / cómputo",
+   "beneficio": "Plan Free $0 para siempre: 5 agentes corriendo a la vez en sandboxes de 2 vCPU y 8 GiB, 5 proyectos, 3 automatizaciones y uso mensual incluido (con límite diario) en todos los modelos de la plataforma sin cargo",
+   "valor_usd": "no verificado",
+   "plazo": "Gratis permanente; uso incluido se renueva cada mes",
+   "url": "https://hoplite.sh/pricing",
+   "verificado": "2026-12-30",
+   "alertas": "Monto del uso incluido no publicado; nada se cobra automáticamente: al llegar al límite el trabajo se pausa; uso extra solo con créditos prepagados que tú compres; conectar repos de GitHub implica compartir código con un tercero",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "hoplite-free-5-agentes-nube",
+   "usos": [
+    "Correr agentes de código sin cargar tu laptop",
+    "Probar cambios en repos escolares en sandboxes aislados",
+    "Automatizar tareas de repo cada hora como mínimo"
+   ],
+   "limite": "No rinde para: migraciones pesadas en paralelo; el uso incluido no se publica en dólares."
+  },
+  {
+   "nombre": "OpusClip Free — 60 créditos/mes para clips",
+   "proveedor": "OpusClip",
+   "categoria": "Música / video / diseño",
+   "beneficio": "Plan Free para siempre: 60 créditos al mes, subtítulos con IA, importar de YouTube o archivos locales y 1 plantilla de marca; créditos se reinician cada ciclo mensual sin acumularse",
+   "valor_usd": "no verificado",
+   "plazo": "Gratis permanente; créditos mensuales no acumulables",
+   "url": "https://help.opus.pro/docs/article/plans-and-credits",
+   "verificado": "2026-12-30",
+   "alertas": "Videos con marca de agua en plan gratis; sin edición en Free según página de precios citada en su blog; no subas material sensible",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "opusclip-free-60-creditos-mes",
+   "usos": [
+    "Sacar clips cortos de exposiciones o clases grabadas",
+    "Subtitular videos para redes sin editar a mano",
+    "Probar ideas de contenido antes de pagar"
+   ],
+   "limite": "No rinde para: publicación profesional sin marca de agua."
+  },
+  {
+   "nombre": "Courier of the Dead gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Juego completo de horror psicológico para Windows gratis para conservar; precio habitual citado $6.99 USD",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2027-01-03 15:00 Mexicali",
+   "url": "https://store.epicgames.com/es-MX/",
+   "verificado": "2026-12-30",
+   "alertas": "No verificado en fuente oficial directa (Epic bloquea lectura); confirmar $0 en la tienda antes de reclamar; requiere cuenta Epic con 2FA; sin tarjeta",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "courier-of-the-dead-gratis-epic-no-verificado",
+   "usos": [
+    "Horror narrativo en primera persona, un jugador",
+    "Queda en tu biblioteca Epic para siempre",
+    "Pide GTX 1050 / 8 GB RAM, corre en tu PC"
+   ],
+   "limite": "No rinde para: quien busque acción rápida; es lento y de atmósfera."
+  },
   {
    "nombre": "FreeModel — 1M tokens/mes gratis",
    "proveedor": "FreeModel",

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T14:50:59-08:00",
+ "actualizado": "2026-12-29T20:30:49-08:00",
  "pais": "México",
  "suscripciones": [
   {
@@ -3912,6 +3912,66 @@
     "Sumar una credencial verificable sin pagar examen"
    ],
    "limite": "No rinde para: acreditar nivel técnico profundo; es fundamentos, no programación de modelos."
+  },
+  {
+   "nombre": "Buffy by Freebuff — asistente IA $0 con anuncios",
+   "proveedor": "Freebuff",
+   "categoria": "Software gratis",
+   "beneficio": "Asistente personal IA a $0 con uso ilimitado financiado por anuncios, sin tarjeta ni API key, con computadora en la nube y navegador en vivo (web, macOS, Windows, Linux, iOS, Android)",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de fin publicada",
+   "url": "https://freebuff.com/blog/how-buffy-by-freebuff-stays-free-and-unlimited-pricing-and-ads-2026",
+   "verificado": "2026-12-29",
+   "alertas": "Financiado con anuncios etiquetados; conecta Gmail/Calendar solo si tú lo autorizas — no compartir datos sensibles sin revisar su política; México no confirmado explícitamente; fuentes secundarias citan un posible límite de 1 h/día de trabajo IA no verificado en la página oficial leída",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "buffy-freebuff-gratis-anuncios",
+   "usos": [
+    "Resúmenes de correo y calendario para la escuela sin pagar suscripción",
+    "Vigilar precios o fechas en sitios reales con alertas recurrentes",
+    "Delegar tareas web repetitivas y revisarlas desde el celular"
+   ],
+   "limite": "No rinde para: datos confidenciales o código sensible; es un servicio de terceros financiado con anuncios."
+  },
+  {
+   "nombre": "Gamma Free — presentaciones IA sin tarjeta",
+   "proveedor": "Gamma",
+   "categoria": "Diseño",
+   "beneficio": "Plan Free $0 sin tarjeta: hasta 10 diapositivas por prompt, presentaciones/docs/webs/social/imágenes simples, importar PDF/PPTX y exportar a PDF, PPTX, PNG y Google Slides",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente (plan Free)",
+   "url": "https://gamma.app/pricing",
+   "verificado": "2026-12-29",
+   "alertas": "Sin tarjeta según página oficial de precios; los 400 créditos iniciales sin refresco que citan fuentes secundarias no aparecieron en la página oficial leída hoy (no verificado); marca Gamma en exportaciones del plan Free según secundarios",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "gamma-free-presentaciones",
+   "usos": [
+    "Armar la presentación de una exposición en minutos y exportarla a PPTX",
+    "Convertir apuntes en diapositivas para estudiar",
+    "Prototipar una web o documento simple para un proyecto"
+   ],
+   "limite": "No rinde para: presentaciones largas o sin marca; el plan Free topa a 10 diapositivas por prompt."
+  },
+  {
+   "nombre": "Meshy Free — 100 créditos/mes de 3D con IA",
+   "proveedor": "Meshy",
+   "categoria": "Diseño",
+   "beneficio": "Plan Free $0/mes sin tarjeta: 100 créditos mensuales (se reinician el día 1 a las 00:00 UTC), hasta 10 assets, 1 tarea concurrente, licencia CC BY 4.0",
+   "valor_usd": "no verificado",
+   "plazo": "Permanente (plan Free, créditos mensuales)",
+   "url": "https://www.meshy.ai/pricing?cycle=monthly",
+   "verificado": "2026-12-29",
+   "alertas": "Sin tarjeta según precios oficiales; salidas bajo CC BY 4.0 (uso comercial con atribución); cola de baja prioridad; México no confirmado explícitamente",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "meshy-free-100-creditos-mes",
+   "usos": [
+    "Generar modelos 3D desde texto o imagen para un juego o proyecto",
+    "Prototipar assets para Unity/Unreal sin modelar desde cero",
+    "Crear piezas para impresión 3D o visualización de ideas"
+   ],
+   "limite": "No rinde para: producción 3D intensiva; 100 créditos/mes alcanzan para pocos modelos con textura."
   }
  ],
  "certificaciones": [

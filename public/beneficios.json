@@ -1,7 +1,87 @@
 {
- "actualizado": "2026-12-30T14:50:02-08:00",
+ "actualizado": "2026-12-30T20:32:29-08:00",
  "pais": "México",
  "suscripciones": [
+  {
+   "nombre": "Rappi México — ChatGPT Go gratis 3 o 6 meses",
+   "proveedor": "Rappi",
+   "categoria": "IA / suscripciones",
+   "beneficio": "ChatGPT Go gratis para usuarios nuevos: 3 meses con Rappi Pro ($69 MXN/mes, prueba 30 días si nunca fuiste Pro) o 6 meses con Pro Black ($179 MXN/mes), según página oficial de Rappi México",
+   "valor_usd": "no verificado",
+   "plazo": "Canje hasta 2026-12-31 según términos citados por terceros (no verificado en la página oficial leída) o hasta agotar cupones",
+   "url": "https://pro.rappi.com/mexico",
+   "verificado": "2026-12-30",
+   "alertas": "⚠️ Solo usuarios nuevos de ChatGPT Go; la página oficial advierte que no aplica si ya tuviste cuenta paga de ChatGPT (Plus/Pro), aunque esté inactiva; requiere membresía Rappi Pro/Pro Black pagada tras la prueba; Go se renovaría cobrando si no cancelas (no verificado en oficial)",
+   "nivel": "B",
+   "estado": "por_vencer",
+   "slug": "rappi-mexico-chatgpt-go-3-6-meses",
+   "usos": [
+    "ChatGPT Go sin pagar varios meses si ya usas Rappi Pro",
+    "Estudiar y programar con límites mayores que el plan gratis",
+    "Probar Go antes de decidir si vale $110 MXN/mes"
+   ],
+   "limite": "No rinde para: quien ya tuvo ChatGPT Plus/Pro o no usa Rappi; la membresía cuesta."
+  },
+  {
+   "nombre": "UpCloud — $200 USD en créditos nube (30 días)",
+   "proveedor": "UpCloud",
+   "categoria": "Nube",
+   "beneficio": "Página oficial anuncia $200 USD en créditos al registrarse, válidos los primeros 30 días, para servidores, Kubernetes y almacenamiento",
+   "valor_usd": 200,
+   "plazo": "Créditos válidos primeros 30 días según página oficial",
+   "url": "https://upcloud.com/global/",
+   "verificado": "2026-12-30",
+   "alertas": "⚠️ Requiere tarjeta para verificación (autorización temporal 0/1); la documentación estándar habla de trial más corto con límites (2 CPU/4 GiB) y recursos que se borran si no hay depósito mínimo de $10: confirma el monto real en tu cuenta antes de desplegar; sin depósito se pierden los recursos al terminar",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "upcloud-200-creditos-30-dias",
+   "usos": [
+    "Levantar un VPS Linux para practicar despliegues y Docker",
+    "Probar Kubernetes administrado sin pagar el primer mes",
+    "Montar almacenamiento de objetos para un proyecto"
+   ],
+   "limite": "No rinde para: servicios permanentes gratis; es trial corto y con tarjeta."
+  },
+  {
+   "nombre": "Sevalla — $20 USD de crédito para cuentas nuevas",
+   "proveedor": "Sevalla",
+   "categoria": "Hosting",
+   "beneficio": "$20 USD de crédito válido 30 días al agregar método de pago; hosting de apps, bases de datos, object storage y sitios estáticos (de Kinsta)",
+   "valor_usd": 20,
+   "plazo": "Crédito válido 30 días desde que se aplica",
+   "url": "https://sevalla.com/get-started/",
+   "verificado": "2026-12-30",
+   "alertas": "⚠️ Requiere método de pago válido (sin cargo al agregarlo); al agotarse/expirar el crédito los servicios siguen corriendo y se cobra el uso el día 1 de cada mes: apagar/borrar antes si no quieres cobro",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "sevalla-20-credito-nuevos",
+   "usos": [
+    "Desplegar una app escolar desde GitHub o Docker un mes gratis",
+    "Probar una base de datos administrada sin montar servidor",
+    "Publicar un sitio estático de portafolio"
+   ],
+   "limite": "No rinde para: quien no quiera registrar tarjeta; el crédito dura solo 30 días."
+  },
+  {
+   "nombre": "Epochal Education — $100 USD en créditos API para estudiantes",
+   "proveedor": "Epochal",
+   "categoria": "API IA",
+   "beneficio": "$100 USD en créditos API para estudiantes (instantáneo en universidades calificadas; si no, tras revisión), más $10 USD/mes para toda cuenta sin tarjeta; créditos promocionales expiran 12 meses tras otorgarse",
+   "valor_usd": 100,
+   "plazo": "Sin fecha de cierre publicada; créditos vencen 12 meses tras otorgarse",
+   "url": "https://epochal.com/education",
+   "verificado": "2026-12-30",
+   "alertas": "Requiere correo escolar .edu u otro calificado y describir proyecto/institución; que TecNM califique para emisión instantánea no verificado; sin tarjeta para el crédito mensual según oficial; México no confirmado expresamente",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "epochal-education-100-estudiantes",
+   "usos": [
+    "Búsqueda web en vivo para agentes y proyectos escolares",
+    "Consultar páginas históricas con Time Portal para investigación",
+    "Correr sandboxes de código pagados con crédito"
+   ],
+   "limite": "No rinde para: quien no tenga correo escolar calificado o necesite LLM de chat; es API de búsqueda/sandboxes."
+  },
   {
    "nombre": "Hoplite Free — 5 agentes de código en la nube",
    "proveedor": "Hoplite",
@@ -1133,7 +1213,7 @@
    "verificado": "2026-12-27",
    "alertas": "Renovación automática con cobro; tarjeta no verificado; página oficial México; valor no verificado",
    "nivel": "B",
-   "estado": "hoy",
+   "estado": "por_vencer",
    "slug": "spotify-premium-mx",
    "usos": [
     "3 meses sin anuncios y offline",
@@ -1323,7 +1403,7 @@
    "verificado": "2026-12-27",
    "alertas": "URGENTE: canje vence 2026-12-31; requiere forma de pago y renueva cobrando si no cancelas; México sí aplica",
    "nivel": "A",
-   "estado": "hoy",
+   "estado": "por_vencer",
    "slug": "google-ai-plus-estudiantes",
    "usos": [
     "Estudiar con Gemini límites 2x",

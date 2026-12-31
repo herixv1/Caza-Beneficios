@@ -1,7 +1,67 @@
 {
- "actualizado": "2026-12-30T20:32:29-08:00",
+ "actualizado": "2026-12-31T09:11:13-08:00",
  "pais": "México",
  "suscripciones": [
+  {
+   "nombre": "System Duo (vLLM Semantic Router) — API gratis sin cuenta",
+   "proveedor": "vLLM Semantic Router",
+   "categoria": "APIs / tokens IA",
+   "beneficio": "Clave gratis con un clic, sin cuenta ni tarjeta: chat compatible con OpenAI (vllm-sr/auto) con límites oficiales publicados de hasta 2,000,000 de solicitudes y 10,000,000,000 de tokens al día por clave (720 solicitudes/min, 30M tokens/min, 16 simultáneas), más API de decisiones System One",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de cierre publicada; límites y modelos pueden cambiar en cualquier momento",
+   "url": "https://app.vllm-sr.ai/docs/limits",
+   "verificado": "2026-12-31",
+   "alertas": "Solo investigación y evaluación, uso comercial prohibido; solicitudes y respuestas se registran y pueden usarse para entrenar/evaluar modelos: no enviar código sensible, secretos ni datos personales; 18+; la clave se muestra una sola vez; límites por red compartidos",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "system-duo-vllm-api-gratis-sin-cuenta",
+   "usos": [
+    "Probar agentes de código y chat sin gastar tu cuota de otros proveedores",
+    "Clasificar texto, imágenes, video o PDF con la API de decisiones",
+    "Experimentar enrutamiento entre modelos abiertos con una sola clave"
+   ],
+   "limite": "No rinde para: producción ni uso comercial; tampoco para código privado o datos sensibles por el registro de solicitudes."
+  },
+  {
+   "nombre": "CLōD Free — 50 solicitudes, 5 imágenes y 3 videos al día",
+   "proveedor": "CLōD",
+   "categoria": "APIs / tokens IA",
+   "beneficio": "Uso gratis diario con una clave compatible con OpenAI: modelos de texto gratuitos con 50 solicitudes y 200,000 tokens al día (máx. 8,000 de entrada y 2,000 de salida por solicitud), 5 imágenes al día más 5 premium de por vida y 3 videos al día",
+   "valor_usd": "no verificado",
+   "plazo": "Gratis diario sin fecha de cierre publicada; los precios de lanzamiento de video de pago vencen 2026-12-31 23:59 PT, el nivel gratis no",
+   "url": "https://clod.io/pricing",
+   "verificado": "2026-12-31",
+   "alertas": "Sin tarjeta para empezar; las solicitudes gratis nunca se cobran: al llegar al límite devuelve error, no respuesta de pago; los modelos gratis pueden cambiar; no enviar datos sensibles a un gateway de terceros",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "clod-free-50-solicitudes-imagenes-videos-dia",
+   "usos": [
+    "Prototipar texto, imagen y video con una sola clave",
+    "Generar clips e imágenes diarias para proyectos escolares",
+    "Probar tool calling en modelos abiertos sin pagar"
+   ],
+   "limite": "No rinde para: contextos largos por solicitud (8K de entrada) ni modelos frontera en el nivel gratis."
+  },
+  {
+   "nombre": "PAYDAY 3 gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Juego completo cooperativo de atracos para PC gratis para conservar; precio habitual citado $13.99 USD",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2027-01-07 08:00 Mexicali",
+   "url": "https://store.epicgames.com/es-MX/",
+   "verificado": "2026-12-31",
+   "alertas": "No verificado en fuente oficial directa (Epic bloquea lectura); confirmar $0 en la tienda antes de reclamar; requiere cuenta Epic; sin tarjeta; mínimo GTX 1650 y 16 GB RAM según terceros",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "payday-3-gratis-epic-no-verificado",
+   "usos": [
+    "Cooperativo de atracos con hasta 3 amigos",
+    "Queda en tu biblioteca Epic para siempre",
+    "Corre en tu PC con la RX 6500 XT según requisitos citados"
+   ],
+   "limite": "No rinde para: jugar sin conexión; es un shooter cooperativo en línea."
+  },
   {
    "nombre": "Rappi México — ChatGPT Go gratis 3 o 6 meses",
    "proveedor": "Rappi",
@@ -193,7 +253,7 @@
    "verificado": "2026-12-30",
    "alertas": "No verificado en fuente oficial directa (Epic no mostró el título en lectura); verificar $0.00 en tienda México; cuenta Epic, probablemente 2FA; sin tarjeta",
    "nivel": "B",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "another-crabs-treasure-gratis-en-epic-no-verificado",
    "usos": [
     "Soulslike indie con cangrejo ermitaño y conchas como armadura",
@@ -2317,9 +2377,9 @@
    "categoria": "Juegos",
    "beneficio": "Hoy gratis; quien lo obtenga antes del cambio se queda el juego completo y actualizaciones futuras. Precio esperado $1.99 USD.",
    "valor_usd": 1.99,
-   "plazo": "Cambio a pago tentativo 2026-12-29",
+   "plazo": "Gratis en Steam; cambio a pago pospuesto aprox. 2027-01-05 a 2027-01-08 según terceros (no verificado en anuncio oficial leído)",
    "url": "https://store.steampowered.com/app/3751810",
-   "verificado": "2026-12-27",
+   "verificado": "2026-12-31",
    "alertas": "Cuenta Steam; añadir a biblioteca, no basta wishlist. Early Access incompleto.",
    "nivel": "C",
    "estado": "por_vencer",
@@ -3902,7 +3962,7 @@
    "verificado": "2026-12-28",
    "alertas": "No verificado en fuente oficial directa; Android 11+; iOS según región",
    "nivel": "C",
-   "estado": "hoy",
+   "estado": "archivado",
    "slug": "calico-movil-gratis-en-epic-no-verificado",
    "usos": [
     "Juego relajante en teléfono",
@@ -3921,7 +3981,7 @@
    "verificado": "2026-12-28",
    "alertas": "No verificado directamente en ficha oficial; verificar $0.00, pago voluntario no obligatorio; no entrega clave Steam",
    "nivel": "C",
-   "estado": "hoy",
+   "estado": "archivado",
    "slug": "rulebound-gratis-en-itch-io-no-verificado",
    "usos": [
     "Partida corta de horror",

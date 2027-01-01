@@ -1,7 +1,107 @@
 {
- "actualizado": "2026-12-31T09:11:13-08:00",
+ "actualizado": "2026-12-31T20:30:40-08:00",
  "pais": "México",
  "suscripciones": [
+  {
+   "nombre": "ScaleDown — 50M tokens gratis para empezar sin tarjeta",
+   "proveedor": "ScaleDown",
+   "categoria": "API IA",
+   "beneficio": "50M tokens gratis al crear cuenta, sin tarjeta, para sus 4 modelos de tarea (Compress, Summarize, Extract, Classify) con ventana de contexto de 1M; después $0.05 USD por 1M tokens",
+   "valor_usd": 2.5,
+   "plazo": "Sin fecha de cierre publicada en la página oficial de precios; cuota inicial única, no mensual",
+   "url": "https://scaledown.ai/pricing",
+   "verificado": "2026-12-31",
+   "alertas": "Sin tarjeta según página oficial; valor real bajo (~$2.50 USD a precio de lista); modelos especializados, no chat general; no enviar datos sensibles sin revisar su política",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "scaledown-50m-tokens-gratis",
+   "usos": [
+    "Resumir documentos largos de estudio vía API con contexto de 1M",
+    "Extraer datos estructurados de textos para un proyecto escolar",
+    "Clasificar o comprimir textos en lote sin gastar cuota de otros servicios"
+   ],
+   "limite": "No rinde para: chat general ni código; son 4 modelos de tarea y la cuota no se renueva cada mes."
+  },
+  {
+   "nombre": "Mark of the Deep móvil gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Versión móvil (Android mundial; iOS solo países selectos) gratis para conservar según anuncio de Epic citado por terceros; precio habitual citado $19.99 USD",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2027-01-07 08:00 Mexicali",
+   "url": "https://store.epicgames.com/es-MX/",
+   "verificado": "2026-12-31 (no verificado en fuente oficial directa)",
+   "alertas": "NO VERIFICADO en fuente oficial directa; confirmar $0 en la app de Epic antes de reclamar; requiere cuenta Epic; sin tarjeta; en iOS puede no estar disponible en México",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "mark-of-the-deep-movil-gratis-epic-no-verificado",
+   "usos": [
+    "Metroidvania pirata isométrico en el celular",
+    "Queda en tu biblioteca Epic móvil para siempre si lo reclamas a tiempo",
+    "Reclamarlo aparte de la versión PC, no se comparte la licencia"
+   ],
+   "limite": "No rinde para: jugar en PC con esta licencia; es solo móvil y en iOS la disponibilidad por país no está confirmada."
+  },
+  {
+   "nombre": "Adaption Labs — 1,000 créditos para cuentas nuevas (no verificado)",
+   "proveedor": "Adaption Labs",
+   "categoria": "Créditos IA / API",
+   "beneficio": "Según terceros que probaron el registro el 2026-12-30: cuentas nuevas reciben 1,000 créditos (1 crédito = $1 según página de planes citada) sin tarjeta, para inferencia API de modelos abiertos (GLM, DeepSeek, Qwen), datasets y entrenamiento; sin fecha de cierre publicada",
+   "valor_usd": "no verificado",
+   "plazo": "Sin fecha de cierre publicada según terceros; puede terminar o reducirse sin aviso",
+   "url": "https://www.adaptionlabs.ai/",
+   "verificado": "2026-12-31 (no verificado en fuente oficial directa)",
+   "alertas": "NO VERIFICADO: el monto no aparece en la página oficial pública leída, solo en anuncio citado y pruebas de terceros; sin tarjeta según terceros; plan Free sin uso comercial y exportaciones públicas por defecto: no subir datos sensibles; producto en beta",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "adaption-labs-1000-creditos-no-verificado",
+   "usos": [
+    "Probar inferencia API de GLM/DeepSeek/Qwen con una sola clave si el saldo aparece",
+    "Generar o mejorar un dataset de práctica para un proyecto escolar",
+    "Experimentar entrenamiento de un modelo abierto sin GPU propia"
+   ],
+   "limite": "No rinde para: uso comercial en Free ni datos privados (exportaciones públicas); confirma el saldo en tu cuenta antes de planear uso."
+  },
+  {
+   "nombre": "Capy Free — agente de código local con Particle-1 ilimitado",
+   "proveedor": "Capy",
+   "categoria": "IA / código",
+   "beneficio": "Plan Free $0 sin tarjeta: agente de código local (desktop macOS/Windows/Linux o Dock CLI) con Particle-1 ilimitado en todo el mundo, 100 créditos de revisión de PR al mes y conexión de tus propias suscripciones/claves con 0% de recargo",
+   "valor_usd": "no verificado",
+   "plazo": "Gratis permanente sin fecha de cierre publicada",
+   "url": "https://capy.ai/llm-info",
+   "verificado": "2026-12-31",
+   "alertas": "Sin tarjeta en Free; los otros 3 modelos gratis ilimitados (DeepSeek V4.1 Flash x2 y GLM-5.3-Flash) solo en EE. UU., Canadá, Reino Unido y Australia según oficial, no México; modelos gratis sin retención cero (ZDR): no enviar código sensible; cómputo en tu propia computadora",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "capy-free-agente-codigo-local-particle-1",
+   "usos": [
+    "Programar con un agente local sin gastar cuota de otros proveedores",
+    "Revisar pull requests de tus repos de GitHub con los 100 créditos mensuales",
+    "Conectar tu Copilot/claves propias sin recargo en un solo cliente"
+   ],
+   "limite": "No rinde para: los modelos DeepSeek/GLM gratis desde México (región) ni código privado sensible en modelos sin ZDR."
+  },
+  {
+   "nombre": "Rime Free — $50 USD de voz IA cada mes sin tarjeta",
+   "proveedor": "Rime",
+   "categoria": "Voz / audio IA",
+   "beneficio": "Plan Free $0/mes sin tarjeta: $50 USD de uso cada mes (se renueva mensual, no se acumula) en Prism (voz a voz), Mist v3 y Coda v2 (texto a voz, con español) y Rime STT (voz a texto); ~1,000-1,600 min/mes según modelo a tarifas Flex oficiales",
+   "valor_usd": 50,
+   "plazo": "Gratis permanente mensual sin fecha de cierre publicada; el uso no usado no se acumula",
+   "url": "https://www.rime.ai/pricing",
+   "verificado": "2026-12-31",
+   "alertas": "Sin tarjeta y sin renovación automática en Free; al agotar los $50 hay que pasar a Flex agregando tarjeta (pago por minuto) si quieres seguir; México no mencionado en la página oficial leída; uso comercial no confirmado en la página de precios",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "rime-free-50-usd-voz-mes-sin-tarjeta",
+   "usos": [
+    "Narrar videos o presentaciones en español con Coda v2/Mist v3 sin gastar ElevenLabs",
+    "Prototipar un agente de voz con Prism por WebSockets",
+    "Transcribir audios de clase con Rime STT dentro del uso incluido"
+   ],
+   "limite": "No rinde para: producción de alto volumen ni clonación de voz (Enterprise); el saldo mensual no se acumula."
+  },
   {
    "nombre": "System Duo (vLLM Semantic Router) — API gratis sin cuenta",
    "proveedor": "vLLM Semantic Router",
@@ -3922,7 +4022,7 @@
    "verificado": "2026-12-28",
    "alertas": "No verificado en fuente oficial directa; verificar $0.00 en México",
    "nivel": "C",
-   "estado": "hoy",
+   "estado": "archivado",
    "slug": "bunnyhop-gratis-en-epic-no-verificado",
    "usos": [
     "Juego ligero para sesiones cortas",

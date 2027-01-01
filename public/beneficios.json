@@ -1,7 +1,47 @@
 {
- "actualizado": "2026-12-31T20:30:40-08:00",
+ "actualizado": "2027-01-01T09:09:27-08:00",
  "pais": "México",
  "suscripciones": [
+  {
+   "nombre": "Freepi Free — Particle-1 ilimitado en terminal sin tarjeta",
+   "proveedor": "Freepi",
+   "categoria": "IA / código",
+   "beneficio": "Plan Free $0 sin tarjeta ni clave API: Particle-1 ilimitado por tiempo limitado para usuarios con sesión en CLI/Desktop, más cuota diaria gratis para otros modelos (DeepSeek V4.1 Flash y GLM 5.3 Flash según oficial); hasta 4 sesiones en paralelo; CLI en macOS/Linux/Windows con Node.js 22.15+ (npx free-pi-cli)",
+   "valor_usd": "no verificado",
+   "plazo": "Gratis sin fecha de cierre publicada; Particle-1 ilimitado es por tiempo limitado y el servidor puede cambiarlo",
+   "url": "https://freepi.ai/pricing",
+   "verificado": "2027-01-01",
+   "alertas": "Sin tarjeta en Free; anuncios en terminal; ⚠️ las trazas del nivel gratis se almacenan y pueden usarse para entrenamiento/compartirse/venderse según oficial, filtrado de secretos/PII solo best-effort: no enviar código sensible; cuota diaria de otros modelos no publicada; México no mencionado en la página oficial leída",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "freepi-free-particle-1-ilimitado-terminal",
+   "usos": [
+    "Programar en terminal con un agente gratis cuando se acabe la cuota de otros servicios",
+    "Probar DeepSeek/GLM dentro de la cuota diaria sin clave API",
+    "Correr hasta 4 sesiones en paralelo en proyectos escolares"
+   ],
+   "limite": "No rinde para: código privado sensible en Free (trazas para entrenamiento) ni modelos frontera, que piden créditos de pago."
+  },
+  {
+   "nombre": "Isaacus — $100 USD en créditos API para usuarios nuevos",
+   "proveedor": "Isaacus",
+   "categoria": "API IA",
+   "beneficio": "$100 USD en créditos gratis para usuarios nuevos de su API (embeddings, reranking, clasificación y extracción Kanon, enfoque legal; embedder/reranker $0.35 USD por 1M tokens según oficial)",
+   "valor_usd": 100,
+   "plazo": "Sin fecha de cierre publicada en la página oficial de precios; vigencia del crédito no publicada en esa página (terceros citan 2 meses, no verificado en oficial directa)",
+   "url": "https://isaacus.com/pricing",
+   "verificado": "2027-01-01",
+   "alertas": "⚠️ Requiere agregar método de pago para reclamar los créditos según docs oficiales (quickstart); después cobra por token, vigila el consumo; modelos especializados en texto legal; México no confirmado expresamente",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "isaacus-100-creditos-api-nuevos",
+   "usos": [
+    "Embeddings y reranking para un buscador sobre documentos de un proyecto",
+    "Clasificar o extraer respuestas de textos largos vía API",
+    "Prototipar RAG con modelos Kanon sin montar GPU"
+   ],
+   "limite": "No rinde para: chat general ni quien no quiera registrar tarjeta; es API especializada y el crédito es único."
+  },
   {
    "nombre": "ScaleDown — 50M tokens gratis para empezar sin tarjeta",
    "proveedor": "ScaleDown",
@@ -173,7 +213,7 @@
    "verificado": "2026-12-30",
    "alertas": "⚠️ Solo usuarios nuevos de ChatGPT Go; la página oficial advierte que no aplica si ya tuviste cuenta paga de ChatGPT (Plus/Pro), aunque esté inactiva; requiere membresía Rappi Pro/Pro Black pagada tras la prueba; Go se renovaría cobrando si no cancelas (no verificado en oficial)",
    "nivel": "B",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "rappi-mexico-chatgpt-go-3-6-meses",
    "usos": [
     "ChatGPT Go sin pagar varios meses si ya usas Rappi Pro",
@@ -333,7 +373,7 @@
    "verificado": "2026-12-30",
    "alertas": "No verificado en fuente oficial directa (el banner no apareció en la lectura de gog.com); buscar banner en portada con sesión iniciada; sin tarjeta; reclamar puede suscribir a correos de GOG",
    "nivel": "C",
-   "estado": "hoy",
+   "estado": "por_vencer",
    "slug": "annas-quest-gratis-en-gog-no-verificado",
    "usos": [
     "Aventura gráfica dibujada a mano, cuento oscuro",
@@ -1373,7 +1413,7 @@
    "verificado": "2026-12-27",
    "alertas": "Renovación automática con cobro; tarjeta no verificado; página oficial México; valor no verificado",
    "nivel": "B",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "spotify-premium-mx",
    "usos": [
     "3 meses sin anuncios y offline",
@@ -1563,7 +1603,7 @@
    "verificado": "2026-12-27",
    "alertas": "URGENTE: canje vence 2026-12-31; requiere forma de pago y renueva cobrando si no cancelas; México sí aplica",
    "nivel": "A",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "google-ai-plus-estudiantes",
    "usos": [
     "Estudiar con Gemini límites 2x",
@@ -2443,7 +2483,7 @@
    "verificado": "2026-12-27",
    "alertas": "⚠️ Requiere Infinitum residencial + domiciliación; renovación automática al mes 7. Planes con anuncios, una vez por servicio.",
    "nivel": "A",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "telnor-netflix-hbomax-6-meses",
    "usos": [
     "Series/películas en 2 dispositivos",
@@ -2538,7 +2578,7 @@
    "verificado": "2026-12-27",
    "alertas": "⚠️ Solo colaborador/dependiente de empresa con TotalPass (excluye varias). Renovación automática a precio regular desde el mes 2.",
    "nivel": "C",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "totalpass-primer-mes-cero",
    "usos": [
     "Probar gimnasios un mes",
@@ -3552,7 +3592,7 @@
    "verificado": "2026-12-27",
    "alertas": "Cuenta gratuita de itch.io; sin tarjeta (reclamo $0 sin aporte opcional); solo Windows",
    "nivel": "C",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "xeno-pulse-itchio-gratis",
    "usos": [
     "Carreras antigravedad tipo F-Zero/Wipeout",
@@ -3673,7 +3713,7 @@
    "verificado": "2026-12-28",
    "alertas": "Sin tarjeta confirmada en página oficial; México no confirmado; las peticiones no pagadas pueden almacenarse durante la promo: no enviar datos sensibles",
    "nivel": "A",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "sybil-modelos-gratis-hasta-2027-01-01",
    "usos": [
     "Probar DeepSeek, GLM, Qwen y gpt-oss con una sola API compatible con OpenAI",
@@ -4042,7 +4082,7 @@
    "verificado": "2026-12-28",
    "alertas": "No verificado en fuente oficial directa; cada amigo reclama su copia",
    "nivel": "C",
-   "estado": "hoy",
+   "estado": "por_vencer",
    "slug": "together-after-dark-gratis-en-epic-no-verificado",
    "usos": [
     "Noche cooperativa con amigos",
@@ -4264,7 +4304,7 @@
    "verificado": "2026-12-29",
    "alertas": "Sin costo de examen/certificación/insignia según oficial; registro con nombre y correo; cupo de 200,000; aprobar con 80%",
    "nivel": "B",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "certiprof-aifm-gratis-2026-12-31",
    "usos": [
     "Insignia de fundamentos de IA para LinkedIn/CV en una tarde",

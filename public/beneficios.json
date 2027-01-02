@@ -1,7 +1,67 @@
 {
- "actualizado": "2027-01-01T09:09:27-08:00",
+ "actualizado": "2027-01-01T20:31:31-08:00",
  "pais": "México",
  "suscripciones": [
+  {
+   "nombre": "Wondering Heart y PInlody Midnight Gold gratis en Epic (no verificado)",
+   "proveedor": "Epic Games Store",
+   "categoria": "Juegos",
+   "beneficio": "Dos juegos indie gratis para conservar en Epic según rastreadores (promos de desarrollador, precio habitual citado ~$4.49–$4.99 USD cada uno)",
+   "valor_usd": "no verificado",
+   "plazo": "Reclamar antes de 2027-01-08 ~17:27 Mexicali según rastreadores (citan 2027-01-09 01:27 UTC)",
+   "url": "https://store.epicgames.com/es-MX/",
+   "verificado": "2027-01-01 (no verificado en fuente oficial directa)",
+   "alertas": "No verificado en fuente oficial directa (Epic bloquea lectura); confirmar $0 en la tienda antes de reclamar cada uno por separado; requiere cuenta Epic; sin tarjeta",
+   "nivel": "C",
+   "estado": "hoy",
+   "slug": "wondering-heart-pinlody-gratis-epic-no-verificado",
+   "usos": [
+    "Sumar dos juegos indie a tu biblioteca Epic para siempre",
+    "Probarlos sin costo cuando quieras"
+   ],
+   "limite": "No rinde para: quien busca juegos grandes; son títulos indie pequeños."
+  },
+  {
+   "nombre": "Inference.net — hasta $10,000 USD en cómputo para proyectos open source",
+   "proveedor": "Inference.net",
+   "categoria": "GPU / cómputo IA",
+   "beneficio": "Programa de grants: hasta $10,000 USD en recursos de cómputo gratis para desarrolladores e investigadores con proyectos de IA open source (aplicaciones novedosas, optimización de inferencia o herramientas de desarrollo), con API compatible con SDKs de OpenAI y Anthropic; revisión continua sin fecha límite fija; el monto lo decide la revisión, no es al registrarse",
+   "valor_usd": "hasta 10000 (según revisión, no garantizado)",
+   "plazo": "Aplicaciones abiertas sin fecha límite publicada; revisión continua",
+   "url": "https://inference.net/grants/",
+   "verificado": "2027-01-01",
+   "alertas": "Requiere proyecto open source con repositorio GitHub y formulario de aplicación; monto no garantizado; sin tarjeta según terceros (oficial no lo menciona en la página leída); México no mencionado en la página oficial leída; no se envió ninguna aplicación",
+   "nivel": "A",
+   "estado": "hoy",
+   "slug": "inference-net-grants-open-source-10000",
+   "usos": [
+    "Financiar la inferencia de un proyecto open source propio sin pagar API",
+    "Probar modelos abiertos grandes con SDK compatible con OpenAI",
+    "Darle cómputo a una herramienta de desarrollo pública de tu portafolio"
+   ],
+   "limite": "No rinde para: proyectos privados o sin repo público, ni como crédito inmediato: depende de aprobación."
+  },
+  {
+   "nombre": "Tesseract Plus gratis 12 meses para estudiantes",
+   "proveedor": "Tesseract",
+   "categoria": "Estudiantil / IA",
+   "beneficio": "Plan Estudiante = Tesseract Plus gratis 12 meses (renovable mientras estudies): misma cuota mensual de IA que Plus, con Claude Code y Codex incluidos dentro de la cuota (parte diaria para modelos premium; oficial cita ~9 h/mes de programación con Claude y ~150 h/mes con el modelo de diario), equipos ilimitados, tareas programadas, plugins y voz. Para estudiantes de universidades de todo el mundo con correo institucional; sin tarjeta nunca y al terminar vuelve al plan gratis sin cobro",
+   "valor_usd": "no verificado",
+   "plazo": "12 meses desde la activación, renovable en los últimos 30 días reconfirmando correo institucional; sin fecha de cierre de la oferta publicada",
+   "url": "https://tesseract.dev/es/students/",
+   "verificado": "2027-01-01",
+   "alertas": "Sin tarjeta y sin renovación con cobro según oficial; requiere correo institucional funcional; ⚠️ el reconocimiento automático cita terminaciones .edu, .edu.<país> y .ac.<país>: un dominio tipo .tecnm.mx podría no reconocerse y tocaría escribir a el soporte de Tesseract (correo en su página oficial) (oficial lo indica); puede aparecer una breve línea patrocinada; una activación por correo y por cuenta",
+   "nivel": "S",
+   "estado": "destacado",
+   "slug": "tesseract-plus-estudiantes-12-meses",
+   "usos": [
+    "Programar con Claude Code y Codex dentro de la cuota para tareas y proyectos de Sistemas",
+    "Trabajar con tus archivos del curso: resúmenes, presentaciones, hojas de cálculo y documentos",
+    "Usar la misma IA en laptop, PC y laboratorio con ajustes sincronizados",
+    "Automatizar tareas programadas y revisiones de seguridad de tu proyecto"
+   ],
+   "limite": "No rinde para: uso ilimitado de modelos premium (hay cuota mensual y parte diaria) ni si tu correo institucional no se reconoce y soporte no lo habilita."
+  },
   {
    "nombre": "Freepi Free — Particle-1 ilimitado en terminal sin tarjeta",
    "proveedor": "Freepi",
@@ -4082,7 +4142,7 @@
    "verificado": "2026-12-28",
    "alertas": "No verificado en fuente oficial directa; cada amigo reclama su copia",
    "nivel": "C",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "together-after-dark-gratis-en-epic-no-verificado",
    "usos": [
     "Noche cooperativa con amigos",
@@ -4372,6 +4432,46 @@
     "Crear piezas para impresión 3D o visualización de ideas"
    ],
    "limite": "No rinde para: producción 3D intensiva; 100 créditos/mes alcanzan para pocos modelos con textura."
+  },
+  {
+   "nombre": "Revolut México — ChatGPT Go gratis 3 meses (Estándar)",
+   "proveedor": "Revolut / OpenAI",
+   "categoria": "Suscripción IA",
+   "beneficio": "Prueba gratuita de 3 meses de ChatGPT Go para clientes Revolut Estándar residentes en México, canjeable solo desde el enlace de la app/correo/push de Revolut",
+   "valor_usd": "no verificado",
+   "plazo": "Promoción vigente por tiempo indefinido desde 2026-07-30 hasta que Revolut la termine (términos oficiales)",
+   "url": "https://help.revolut.com/es-MX/help/profile-and-plan/my-plan-benefits/promotions-and-free-trials/question-chatgpt-3m-promotion/",
+   "verificado": "2027-01-01",
+   "alertas": "Requiere cuenta Revolut Estándar en México, 18+, y NO tener ni haber tenido suscripción ChatGPT en los 3 meses anteriores; al terminar se convierte automáticamente a plan de pago si no cancelas; un solo código por plan",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "revolut-mexico-chatgpt-go-3-meses",
+   "usos": [
+    "Usar ChatGPT Go con límites más altos para estudiar y programar sin pagar Plus",
+    "Probar el plan Go antes de decidir una suscripción",
+    "Tener una opción de respaldo cuando venza tu mes gratis de Plus (ojo: la regla de 3 meses sin suscripción aplica)"
+   ],
+   "limite": "No rinde para: canje inmediato si tienes Plus activo o reciente; hay que esperar 3 meses desde que terminó tu última suscripción ChatGPT."
+  },
+  {
+   "nombre": "Cyberiad Labs — Introduction to AI and LLMs gratis (inicia 2027-01-11)",
+   "proveedor": "Cyberiad Labs",
+   "categoria": "Cursos",
+   "beneficio": "Curso online gratuito de 4 semanas sobre cómo funciona la IA/LLMs, sin programar, en inglés o francés, con certificado de finalización verificable",
+   "valor_usd": "no verificado",
+   "plazo": "Registro hasta 2027-01-09 09:00 UTC (01:00 Mexicali); clase inicia 2027-01-11",
+   "url": "https://cyberiadlabs.com/",
+   "verificado": "2027-01-01",
+   "alertas": "Gratis según sitio oficial; ~90 min/día, 5 días/semana por 4 semanas; certificado de finalización no acreditado; cupos públicos limitados; en inglés/francés, no español",
+   "nivel": "B",
+   "estado": "hoy",
+   "slug": "cyberiad-labs-introduction-ai-llms-2027-01-11",
+   "usos": [
+    "Entender tokens, contexto y alucinaciones para usar mejor tus herramientas de IA",
+    "Instalar Gemma 3 1B y probar un modelo local sin internet",
+    "Sumar un certificado verificable a LinkedIn/CV"
+   ],
+   "limite": "No rinde para: crédito complementario TecNM ni certificación técnica; es alfabetización en IA, en inglés/francés."
   }
  ],
  "certificaciones": [
@@ -4386,7 +4486,7 @@
    "verificado": "2026-12-27",
    "alertas": "Sin tarjeta ni renovación; sin restricción de geografía (válido desde México). Al activar la práctica corren 24 h para ejercicios + examen; un solo intento.",
    "nivel": "A",
-   "estado": "por_vencer",
+   "estado": "archivado",
    "slug": "sap-joule-studio-certificacion-gratis",
    "usos": [
     "Construir agentes empresariales en Joule Studio",
